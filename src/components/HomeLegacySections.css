@@ -116,12 +116,14 @@
 .home-footer .home-continuation-container { width: min(100% - 96px, 1280px); }
 
 .home-footer-main {
+  /* 2026-11-29：不再「窄栏描述 + 五栏链接」并排（那样描述会被挤成八行），
+     改成图标行、描述通栏、五栏链接，一个段落一行读下来。 */
   display: block;
-  padding-top: clamp(72px, 8vw, 104px);
-  padding-bottom: clamp(56px, 6vw, 80px);
+  padding-top: clamp(20px, 2.4vw, 30px);
+  padding-bottom: clamp(32px, 3.6vw, 44px);
 }
 
-.home-footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 26px; width: 100%; }
+.home-footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; width: 100%; }
 .home-footer-topline { display: flex; align-items: center; gap: clamp(20px, 2.4vw, 34px); width: 100%; }
 .home-footer-wordmark { display: block; width: clamp(168px, 16vw, 214px); height: auto; filter: brightness(0) invert(1); }
 .home-footer-quick { display: flex; align-items: center; gap: 22px; }
@@ -215,7 +217,7 @@
 .home-footer-lang-panel button:hover { background: #f1f1ee; }
 .home-footer-lang-panel button[aria-selected="true"] { font-weight: 600; }
 
-.home-footer-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px); align-content: start; margin-top: clamp(56px, 6vw, 80px); }
+.home-footer-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 34px); align-content: start; margin-top: clamp(36px, 4vw, 52px); }
 .home-footer-group { display: grid; align-content: start; }
 .home-footer-group summary {
   display: flex;
@@ -288,7 +290,9 @@
   transform: translateX(-50%);
 }
 .home-footer-bottom p { margin: 0; color: rgba(255, 255, 255, 0.5); font-family: var(--font-sans); font-size: 11px; line-height: 1.5; font-weight: 400; }
-.home-footer-bottom div { display: flex; gap: 22px; }
+/* 2026-11-29：原来写成 .home-footer-bottom div，会把语言下拉菜单也变成常显，
+   改成只作用于法务那一组。 */
+.home-footer-bottom .home-footer-legal { display: flex; gap: 22px; }
 .home-footer-bottom a { color: rgba(255, 255, 255, 0.62); font-family: var(--font-sans); font-size: 11px; line-height: 1.5; font-weight: 400; text-decoration: none; text-underline-offset: 3px; }
 .home-footer-bottom a {
   background-image: linear-gradient(currentColor, currentColor);
@@ -952,3 +956,129 @@
 .home-footer-top-label { color: #5e5e5e; }
 .home-footer-top-track { stroke: rgba(0, 0, 0, .12); }
 .home-footer-top-bar { stroke: rgba(0, 0, 0, .45); }
+
+
+/* 2026-11-29：页脚最底部的巨型字标（oversized wordmark footer）。
+   类名要避开 .home-footer-mark（88px 小标）和 .home-footer-wordmark（顶部 logo）。
+   字号不用定，直接按宽度撑满；左右各溢出 2%，字母和页面边缘相接。 */
+/* 用「撑满版面」而不是「出血」：图片裁到字的实际边界后按 100% 宽铺满，
+   不靠 104% + 负边距 —— 那套必然把页面撑宽、多出一条横向滚动。 */
+.home-footer-stamp {
+  /* 2026-11-29：字标不再满屏切边，收到版心里、和下面五栏左右对齐。 */
+  width: min(100% - 96px, 1280px);
+  margin: 0 auto;
+  overflow: hidden;
+  background: #000000;
+  /* 用 margin 而不是 padding：绝对定位的那层是按 padding box 定位的，
+     只要外层有 padding-top，覆盖层就会整体往上偏几十像素。 */
+  padding: 0;
+  margin: clamp(24px, 3vw, 40px) auto 0;
+  line-height: 0;
+}
+
+.home-footer-stamp img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+  filter: brightness(0) invert(1);
+}
+
+/* 2026-11-29：页脚照 Pentagram 收尾 —— 顺序是「链接列 → 关于段 → 巨型字标 → 法务行」。
+   法务行移到字标下面、回到底色黑，只有一行小字。 */
+.home-footer-intro {
+  /* 通栏、行长控制在 62ch，读起来三行，不再是一根细柱子。 */
+  max-width: 62ch;
+  flex: 0 1 62ch;
+  margin: 0;
+  padding-top: 0;
+  border-top: 0;
+  color: rgba(255, 255, 255, .66);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.home-footer-bottom {
+  /* 2026-11-19 那块给法务带加过 100vmax 的纸色外扩阴影和 clip-path，
+     现在这条带子回到底色黑，阴影和裁切都要撤掉，否则会漏白边。 */
+  background: #000000;
+  box-shadow: none;
+  clip-path: none;
+  padding: 10px 0 14px;
+}
+
+.home-footer-bottom::before { display: none; }
+.home-footer-legal p,
+.home-footer-legal a { color: rgba(255, 255, 255, .55); font-size: 11px; }
+.home-footer-legal a:hover { color: #FFFFFF; }
+.home-footer-top,
+.home-footer-top:hover { color: rgba(255, 255, 255, .55); }
+.home-footer-top:hover { color: #FFFFFF; }
+
+/* 2026-11-29：底栏保持最窄（用户要的），社交和语言不放在这里。 */
+.home-footer-bottom {
+  border-top: 0;
+  padding-top: 10px;
+  padding-bottom: 14px;
+}
+
+/* 描述段一行读完：段落居左，X / LinkedIn / 语言靠右，和段落第一行齐。 */
+.home-footer-brand {
+  /* 基类是纵向排列，这里显式改回一行：段落左、社交与语言右。 */
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: clamp(24px, 4vw, 64px);
+}
+
+.home-footer-brand .home-footer-quick {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex: 0 0 auto;
+  padding-top: 2px;
+}
+
+.home-footer-brand .home-social-links { display: flex; align-items: center; gap: 16px; }
+.home-footer-brand .home-social-links a { color: rgba(255, 255, 255, .6); }
+.home-footer-brand .home-social-links a:hover { color: #FFFFFF; }
+
+/* 窄屏：描述和社交并排会挤，退回上下两行。 */
+@media (max-width: 900px) {
+  .home-footer-brand { flex-direction: column; gap: 18px; }
+  .home-footer-brand .home-footer-quick { padding-top: 0; }
+}
+
+/* 字标和内容用同一套页边距，窄屏才不会比链接列窄一截。 */
+@media (max-width: 900px) { .home-footer-stamp { width: min(100% - 48px, 760px); } }
+@media (max-width: 620px) { .home-footer-stamp { width: min(100% - 36px, 560px); } }
+
+/* 2026-11-29：字标「实心 → 描边」。静止实心白字；鼠标移到字标上整行淡入成细描边。
+   两张图字宽一致，交叉淡入不会跳。局部（跟着光标）那版要等字标换成 SVG 再做。 */
+.home-footer-stamp { position: relative; line-height: 0; cursor: default; }
+
+.home-footer-stamp-solid,
+.home-footer-stamp-outline {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: opacity .28s ease;
+}
+
+.home-footer-stamp-outline { position: absolute; inset: 0; opacity: 0; }
+
+.home-footer-stamp:hover .home-footer-stamp-solid { opacity: 0; }
+.home-footer-stamp:hover .home-footer-stamp-outline { opacity: 1; }
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .home-footer-stamp-outline { display: none; }
+  .home-footer-stamp-solid { opacity: 1 !important; }
+}
+
+
+
+
+
+

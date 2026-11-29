@@ -249,11 +249,19 @@ export function HomeFooter() {
   };
   return (
     <footer className="home-footer">
+      {/* 2026-11-29：照 Alpha Bank 的顺序——字标压在页脚顶部当封面，下面是简介 + 链接列。
+          鼠标扫过字标时，光标附近会出现一块「颗粒 + 模糊」的镜头，
+          做法是 backdrop-filter + radial mask 跟着 --stamp-x/--stamp-y 走。 */}
+      <div className="home-footer-stamp" aria-hidden="true">
+        {/* 2026-11-29：静止实心白字；鼠标移到字标上整行淡入成细描边。
+            局部（跟着光标）那一版等字标换 SVG 再做。 */}
+        <img className="home-footer-stamp-solid" src="/guanyisearch-wordmark-wide.png" alt="" />
+        <img className="home-footer-stamp-outline" src="/guanyisearch-wordmark-outline.png" alt="" />
+      </div>
       <div className="home-continuation-container home-footer-main">
         <div className="home-footer-brand">
-          <div className="home-footer-topline">
-            <img className="home-footer-wordmark" src="/guanyisearch-wordmark.png" alt="GuanyiSearch" />
-            <div className="home-footer-quick">
+          <p className="home-footer-intro">{identity.description}</p>
+          <div className="home-footer-quick">
               <nav className="home-social-links" aria-label="GuanyiSearch social links">{socialLinks.map((social) => <a key={social.id} href={social.href} target="_blank" rel="noreferrer" aria-label={social.label} title={social.label}><SocialGlyph id={social.id} /></a>)}</nav>
               <div
                 className="home-footer-lang psn-lang"
@@ -288,8 +296,6 @@ export function HomeFooter() {
                 </div>
               </div>
             </div>
-          </div>
-          <p className="home-footer-intro">{identity.description}</p>
         </div>
         <nav ref={navRef} className="home-footer-nav" aria-label="Footer navigation">{footerColumns.map((column, columnIndex) => <details key={column.id} className="home-footer-group" open={desktop || undefined}><summary>{column.label}<ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" /></summary>{column.blocks.map((block, index) => <div className="home-footer-block" key={block.label || index}>{block.label && <p className="home-footer-sublabel">{block.label}</p>}{block.links.map((item) => (item.external ? <a key={item.to} href={item.to} target="_blank" rel="noopener noreferrer">{item.label}</a> : <Link key={item.to} to={withLanguage(item.to, language)}>{item.label}</Link>))}</div>)}</details>)}</nav>
       </div>
@@ -309,6 +315,7 @@ export function HomeFooter() {
           <span className="home-footer-top-label">{tr('回到顶部', '回到頂部', 'Back to top')}</span>
         </button>
       </div>
+
     </footer>
   );
 }
