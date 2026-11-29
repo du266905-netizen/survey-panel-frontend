@@ -59,6 +59,7 @@ export default function PublicSiteHeader({ stripStart = null }) {
     researcherHint: accessForm.researcherHint || 'Commission a research project',
   };
   const { pathname } = useLocation();
+  const access = publicCopy.pages.access;
   const [openMenu, setOpenMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState(null);
@@ -66,6 +67,10 @@ export default function PublicSiteHeader({ stripStart = null }) {
   /* 登录下拉：只有点击才展开（2026-10-26 用户要求）。 */
   const [signInOpen, setSignInOpen] = useState(false);
   const signInRef = useRef(null);
+  /* 2026-11-29：未登录时点 Sign up 不再跳过渡页，改成在按钮下弹一张卡
+     （照 YouGov 的 Panel Members / Business），两段描述 + 两个注册入口。 */
+  const [joinOpen, setJoinOpen] = useState(false);
+  const joinRef = useRef(null);
 
   useEffect(() => {
     let frame = 0;
@@ -97,6 +102,20 @@ export default function PublicSiteHeader({ stripStart = null }) {
       document.removeEventListener('keydown', onKey);
     };
   }, [signInOpen]);
+  useEffect(() => {
+    if (!joinOpen) return undefined;
+    const onDown = (event) => {
+      if (joinRef.current && !joinRef.current.contains(event.target)) setJoinOpen(false);
+    };
+    const onKey = (event) => { if (event.key === 'Escape') setJoinOpen(false); };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [joinOpen]);
+
   const closeTimer = useRef(null);
 
   const clearTimer = () => {
@@ -213,11 +232,26 @@ export default function PublicSiteHeader({ stripStart = null }) {
   const workspaceHref = user ? withLanguage(isBusinessRole(user.role) ? '/business/workspace' : '/dashboard', language) : withLanguage('/access', language);
   const ctaLabel = user ? chrome.header.workspace : chrome.header.join;
 
+  /* 2026-11-29：首页把两级倒过来 —— 细条在上、主栏在下，主栏透明压在大图上。 */
+  const overHero = pathname === '/';
+
   return (
-    <header className={`psn${condensed ? ' is-condensed' : ''}`}>
+    <header className={`psn${condensed ? ' is-condensed' : ''}${overHero ? ' is-overhero' : ''}`}>
+      {/* Utility strip above the bar (2026-11-29 the two levels were swapped):
+          one dark rule with the two service links on the right. Not a second
+          navigation — the five groups stay in the bar below. */}
+      <div className="psn-strip">
+        <div className="psn-strip-inner">
+          {stripStart ? <div className="psn-strip-start">{stripStart}</div> : null}
+          <Link className="psn-strip-link" to={withLanguage('/careers', language)}>{solutionNavCopy[language]?.__jobSearch || jobSearchLabels[language] || jobSearchLabels.en}</Link>
+          <Link className="psn-strip-link" to={withLanguage('/business/access', language)}>{chrome.header.contactSales}</Link>
+        </div>
+      </div>
+
       <div className="psn-bar">
         <Link className="psn-brand" to={withLanguage('/', language)} aria-label="GuanyiSearch home" onClick={closeAll}>
-          <Logo size="md" />
+          {/* 2026-11-29：导航全站黑底，字标一直是白色版，不再随状态切换。 */}
+          <Logo size="md" variant="light" />
         </Link>
 
         <nav className="psn-groups" aria-label="Primary navigation">
@@ -326,48 +360,78 @@ export default function PublicSiteHeader({ stripStart = null }) {
             </div>
           </div>
 
-                    {!user && (
-            <div className="psn-signin-wrap" ref={signInRef}>
+          {!user && (
+            /* 2026-11-29：Sign in 改成和 Sign up 同一张悬浮卡（去掉下拉箭头，换 ↗）。 */
+            <div className="psn-join-wrap" ref={signInRef}>
               <button
-                type="button"
                 className={`psn-signin${signInOpen ? ' is-open' : ''}`}
+                type="button"
                 aria-expanded={signInOpen}
-                aria-haspopup="menu"
-                onClick={() => setSignInOpen((open) => !open)}
+                aria-haspopup="dialog"
+                aria-controls="psn-signin-pop"
+                onClick={() => { closeAll(); setSignInOpen((open) => !open); }}
               >
                 {chrome.header.signIn}
-                <ChevronDown aria-hidden="true" size={12} strokeWidth={1.9} />
+                <ArrowUpRight aria-hidden="true" size={15} strokeWidth={1.8} />
               </button>
-              {signInOpen && (
-                <div className="psn-signin-menu" role="menu">
-                  <Link role="menuitem" to={withLanguage('/login', language)} onClick={() => setSignInOpen(false)}>
-                    <span className="psn-signin-avatar" aria-hidden="true">
-                      <CircleUserRound size={18} strokeWidth={1.6} />
-                    </span>
-                    <span className="psn-signin-text">
-                      <span className="psn-signin-title">{signInCopy.participant}</span>
-                      <span className="psn-signin-desc">{signInCopy.participantHint}</span>
-                    </span>
-                    <ArrowUpRight className="psn-signin-arrow" aria-hidden="true" size={14} strokeWidth={1.7} />
+              <div id="psn-signin-pop" className={`psn-join-pop${signInOpen ? ' is-open' : ''}`} role="dialog" aria-label={chrome.header.signIn}>
+                <section className="psn-join-sec psn-join-sec--participant">
+                  <h2>{access.participantTitle}</h2>
+                  <p>{access.participantBody}</p>
+                  <p className="psn-join-note">{access.participantNote}</p>
+                  <Link className="psn-join-action psn-join-action--solid" to={withLanguage('/login', language)} onClick={() => setSignInOpen(false)}>
+                    {access.participantSignIn || chrome.header.signIn}
                   </Link>
-                  <Link role="menuitem" to={withLanguage('/business/login', language)} onClick={() => setSignInOpen(false)}>
-                    <span className="psn-signin-avatar" aria-hidden="true">
-                      <BriefcaseBusiness size={18} strokeWidth={1.6} />
-                    </span>
-                    <span className="psn-signin-text">
-                      <span className="psn-signin-title">{signInCopy.researcher}</span>
-                      <span className="psn-signin-desc">{signInCopy.researcherHint}</span>
-                    </span>
-                    <ArrowUpRight className="psn-signin-arrow" aria-hidden="true" size={14} strokeWidth={1.7} />
+                </section>
+                <section className="psn-join-sec psn-join-sec--researcher">
+                  <h2>{access.researcherTitle}</h2>
+                  <p>{access.researcherBody}</p>
+                  <p className="psn-join-note">{access.researcherNote}</p>
+                  <Link className="psn-join-action psn-join-action--ghost" to={withLanguage('/business/login', language)} onClick={() => setSignInOpen(false)}>
+                    {access.researcherSignIn || chrome.header.signIn}
                   </Link>
-                </div>
-              )}
+                </section>
+              </div>
             </div>
           )}
-          <Link className="psn-cta" to={workspaceHref}>
-            {ctaLabel}
-            <ArrowUpRight aria-hidden="true" size={15} strokeWidth={1.8} />
-          </Link>
+          {user ? (
+            <Link className="psn-cta" to={workspaceHref}>
+              {ctaLabel}
+              <ArrowUpRight aria-hidden="true" size={15} strokeWidth={1.8} />
+            </Link>
+          ) : (
+            <div className="psn-join-wrap" ref={joinRef}>
+              <button
+                className={`psn-cta${joinOpen ? ' is-open' : ''}`}
+                type="button"
+                aria-expanded={joinOpen}
+                aria-haspopup="dialog"
+                aria-controls="psn-join-pop"
+                onClick={() => { closeAll(); setJoinOpen((open) => !open); }}
+              >
+                {ctaLabel}
+                <ArrowUpRight aria-hidden="true" size={15} strokeWidth={1.8} />
+              </button>
+              <div id="psn-join-pop" className={`psn-join-pop${joinOpen ? ' is-open' : ''}`} role="dialog" aria-label={chrome.header.join}>
+                <section className="psn-join-sec psn-join-sec--participant">
+                  <h2>{access.participantTitle}</h2>
+                  <p>{access.participantBody}</p>
+                  <p className="psn-join-note">{access.participantNote}</p>
+                  <Link className="psn-join-action psn-join-action--solid" to={withLanguage('/register', language)} onClick={() => setJoinOpen(false)}>
+                    {access.participantAction || chrome.header.join}
+                  </Link>
+                </section>
+                <section className="psn-join-sec psn-join-sec--researcher">
+                  <h2>{access.researcherTitle}</h2>
+                  <p>{access.researcherBody}</p>
+                  <p className="psn-join-note">{access.researcherNote}</p>
+                  <Link className="psn-join-action psn-join-action--ghost" to={withLanguage('/business/register', language)} onClick={() => setJoinOpen(false)}>
+                    {access.researcherAction || chrome.header.join}
+                  </Link>
+                </section>
+              </div>
+            </div>
+          )}
           <button
             className="psn-burger"
             type="button"
@@ -377,17 +441,6 @@ export default function PublicSiteHeader({ stripStart = null }) {
           >
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
-        </div>
-      </div>
-
-      {/* Utility strip under the bar: one dark rule with the two service links
-          on the right. It is not a second navigation — the five groups stay in
-          the black bar above. */}
-      <div className="psn-strip">
-        <div className="psn-strip-inner">
-          {stripStart ? <div className="psn-strip-start">{stripStart}</div> : null}
-          <Link className="psn-strip-link" to={withLanguage('/careers', language)}>{solutionNavCopy[language]?.__jobSearch || jobSearchLabels[language] || jobSearchLabels.en}</Link>
-          <Link className="psn-strip-link" to={withLanguage('/business/access', language)}>{chrome.header.contactSales}</Link>
         </div>
       </div>
 

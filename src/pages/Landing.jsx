@@ -9,6 +9,8 @@ import PublicSiteHeader from '../components/PublicSiteHeader';
 import AuthTopBar from '../components/AuthTopBar';
 import { useLanguage, withLanguage } from '../components/LanguageContext';
 import participantStudyImage from '../assets/auth/participant-study.jpg';
+/* 2026-11-29：登录/注册页用这张小屋照片（业主指定的那张）。 */
+import authPortraitImage from '../assets/auth/participant-study-cabin.jpg';
 
 const socialLinks = [
   { id: 'x', label: 'X / Twitter', href: 'https://x.com/GUANYISEARCH' },
@@ -973,7 +975,18 @@ export default function Landing({ initialAuthMode = 'register', authOnly = false
            其余公开页仍是深绿，不受影响。 */
         html:has(.landing-page--auth-only), body:has(.landing-page--auth-only), #root:has(.landing-page--auth-only) { background: #fcfdfb !important; }
         .landing-page { background: #102d20; color: #eeeae2; min-width: 320px; font-family: var(--font-sans); }
-        .landing-page--auth-only { min-height: 100svh; background: #fcfdfb; }
+        .landing-page--auth-only { min-height: 100svh; background: #FFFFFF; }
+        /* 右栏必须是纯白；面板里的眉标去掉，标题从 42 降到 22（面板标题档）。 */
+        .landing-page--auth-only .landing-access { background: #FFFFFF; }
+        .landing-page--auth-only .public-auth-eyebrow { display: none; }
+        .landing-page--auth-only .public-auth-content h2 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; }
+        /* 品牌标进内容区，和右上「返回」同一行；语言球也收进右栏、排在返回左边。 */
+        .landing-page--auth-only .landing-access { position: relative; }
+        .landing-page--auth-only .auth-topbar-brand { display: none; }
+        .landing-page--auth-only .auth-topbar { left: 50%; right: 0; justify-content: flex-end; padding-right: clamp(96px, 8vw, 132px); }
+        .landing-page--auth-only .auth-lang-trigger { color: #141413; }
+        .landing-auth-brand { position: absolute; top: 26px; left: clamp(20px, 4vw, 40px); display: inline-flex; align-items: center; }
+        .landing-auth-brand img { display: block; width: auto; height: 24px; }
         /* 照片从视口顶端铺到底，顶栏绝对定位压在它上面：顶栏那一条左边是白（表单栏）、
            右边是图。表单栏加回 96px 上内边距，落点与之前一致（面板仍在 y=108）。 */
         .landing-page--auth-only > .public-site-header { position: absolute; z-index: 20; top: 18px; right: 0; left: 0; margin: 0 auto; }
@@ -982,16 +995,95 @@ export default function Landing({ initialAuthMode = 'register', authOnly = false
         @media (min-width: 1181px) {
           .landing-page--auth-only { height: 100svh; min-height: 0; overflow: hidden; }
           .landing-page--auth-only .landing-shell { min-height: 0; }
+          /* 2026-11-29：展开注册表单后比一屏高，整页被锁死就滚不动了 ——
+             把右栏限死在一屏内，让里面的 .landing-access-inner 自己滚，图不动。 */
+          .landing-page--auth-only .landing-access {
+            display: flex;
+            height: 100svh;
+            max-height: 100svh;
+            min-height: 0;
+            flex-direction: column;
+            overflow: hidden;
+          }
+          .landing-page--auth-only .landing-access-inner {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+          }
         }
         .landing-page--auth-only .landing-access { padding-top: 92px; }
-        /* 2026-10-26：注册／登录页去掉整条导航、图上的文案，表单 60%、图 40%，
-           照片往右裁。 */
-        .landing-page--auth-only .landing-shell { grid-template-columns: 60% 40%; }
-        .landing-page--auth-only .landing-brand { width: 40%; margin-left: 60%; }
+        /* 2026-11-29：照文华东方那张 —— 图在左、内容在右，1:1，图上放「欢迎」56 档。
+           右栏字阶按 RULES 重排：标题 32 / 说明 14 / 标签 12 / 控件 44 高 13 字。 */
+        /* RULES §1：面板/卡片标题是 22；32 只给文章/文档标题，这里不占那一档。 */
+        .landing-page--auth-only .public-auth-content h2 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; }
+        .landing-page--auth-only .public-auth-intro { font-size: 14px; line-height: 1.7; margin: 10px 0 20px; }
+        .landing-page--auth-only .public-auth-tabs,
+        .landing-page--auth-only .public-auth-tabs button { height: 44px; }
+        .landing-page--auth-only .public-auth-form label > span:first-child { font-size: 12px; }
+        /* public-redesign.css 用 !important 把输入框钉成直角，这里按 6px 压回来。 */
+        .landing-page--auth-only .public-auth-input {
+          height: 44px !important;
+          min-height: 44px !important;
+          border-radius: 6px !important;
+        }
+        .landing-page--auth-only .public-auth-input input,
+        .landing-page--auth-only .public-auth-input select { font-size: 13px !important; }
+        /* public-redesign.css 用 !important 把这两颗按钮钉成「直角 + 46 高」，
+           这里按页头标准反过来（44 高、6px 圆角），权重压过它。 */
+        .landing-page--auth-only .landing-access .public-auth-submit,
+        .landing-page--auth-only .landing-access .public-auth-email-cta,
+        .landing-page--auth-only .public-auth-submit,
+        .landing-page--auth-only .public-auth-email-cta {
+          height: 44px !important;
+          min-height: 44px !important;
+          border-radius: 6px !important;
+          border-color: #141413 !important;
+          background: #141413 !important;
+          color: #fffdf7 !important;
+          box-sizing: border-box;
+          border-radius: 6px;
+          font-size: 13px;
+          font-weight: 500;
+          line-height: 1;
+        }
+        .landing-page--auth-only .google-field,
+        .landing-page--auth-only .public-auth-google-disabled { height: 44px; border-radius: 6px; font-size: 13px; }
+        .landing-page--auth-only .public-auth-consent { font-size: 11px; }
+        .landing-page--auth-only .public-auth-divider { margin: 18px 0; }
+        .landing-page--auth-only .public-auth-code { border-radius: 6px !important; }
+        .landing-page--auth-only .public-auth-form { gap: 13px; }
+        /* 品牌标与「返回」同一行：两个都做成 40 高的居中盒。 */
+        .landing-page--auth-only .landing-auth-brand { height: 40px; }
+        .landing-page--auth-only .landing-auth-brand img { height: 24px; width: auto; }
+        .landing-page--auth-only .landing-auth-back { top: 26px; height: 40px; align-items: center; box-sizing: border-box; }
+        /* 2026-11-29：账号页不要语言球（业主交代），整条顶栏在这页不渲染。 */
+        .landing-page--auth-only .auth-topbar { display: none; }
+        /* 不依赖 shell 的 display：图用绝对定位钉在左半，表单推到右半。 */
+        .landing-page--auth-only .landing-brand { position: absolute; top: 0; bottom: 0; left: 0; width: 50%; height: auto; margin: 0; }
         .landing-page--auth-only .landing-brand:after { background: none; background-color: transparent; }
         .landing-page--auth-only .landing-brand-content { display: none; }
-        .landing-page--auth-only .landing-brand-photo { object-position: 88% 50%; }
-        .landing-page--auth-only .landing-access { width: 60%; min-width: 0; }
+        .landing-page--auth-only .landing-brand-photo { object-position: 50% 45%; }
+        .landing-page--auth-only .landing-access { width: 50%; min-width: 0; margin-left: 50%; }
+        /* 顶栏的品牌和语言球现在压在图上，翻白；「欢迎」挪到它们下面。 */
+        .landing-page--auth-only .auth-topbar-brand img { filter: brightness(0) invert(1); }
+        .landing-page--auth-only .auth-topbar-lang,
+        .landing-page--auth-only .auth-lang-trigger { color: #fff; }
+        .landing-auth-welcome {
+          /* 56 这一档的字体是 --font-impact（Newsreader + 宋体），500 直立；
+             位置顶格：贴图片左上角，不留内边距。 */
+          position: absolute;
+          z-index: 2;
+          /* 和右栏字标/返回同一套边距：左右 40，垂直跟那一行齐。 */
+          top: 18px;
+          left: clamp(20px, 4vw, 40px);
+          color: #fff;
+          font-family: var(--font-impact);
+          font-size: 56px;
+          font-weight: 500;
+          letter-spacing: -.03em;
+          line-height: 1.05;
+          text-shadow: 0 2px 24px rgba(0, 0, 0, .35);
+        }
         .landing-auth-back { position: absolute; z-index: 20; top: 26px; left: clamp(20px, 4vw, 40px); display: inline-flex; align-items: center; gap: 5px; color: #4b5a4d; font-size: 13px; font-weight: 700; letter-spacing: .01em; text-decoration: none; transition: color .16s ease; }
         .landing-auth-back:hover { color: #163b2d; }
         .landing-auth-back:focus-visible { outline: 2px solid #1f4b3a; outline-offset: 3px; }
@@ -999,8 +1091,10 @@ export default function Landing({ initialAuthMode = 'register', authOnly = false
         @media (max-width: 1180px) {
           .landing-page--auth-only .landing-shell { height: auto; min-height: 0; grid-template-columns: 1fr; }
           .landing-page--auth-only .landing-access { position: static; order: 1; width: 100%; padding: 76px 24px 40px; }
-          .landing-page--auth-only .landing-brand { order: 2; width: 100%; min-height: 240px; margin-left: 0; }
-          .landing-page--auth-only .landing-brand-photo { object-position: 72% 42%; }
+          .landing-page--auth-only .landing-brand { position: static; width: 100%; min-height: 240px; margin: 0; }
+          .landing-page--auth-only .landing-access { margin-left: 0; }
+          .landing-page--auth-only .landing-brand-photo { object-position: 50% 42%; }
+          .landing-auth-welcome { display: none; }
         }
         @media (max-width: 700px) {
           .landing-page--auth-only .landing-brand { display: none; }
@@ -1381,7 +1475,12 @@ export default function Landing({ initialAuthMode = 'register', authOnly = false
 
       <section className="landing-shell">
         <section className="landing-brand" aria-labelledby="landing-title">
-          <img className="landing-brand-photo" src={participantStudyImage} alt="" aria-hidden="true" />
+          <img className="landing-brand-photo" src={authOnly ? authPortraitImage : participantStudyImage} alt="" aria-hidden="true" />
+          {authOnly && (
+            <span className="landing-auth-welcome">
+              {/^zh-hant/i.test(language) ? '歡迎' : /^zh/i.test(language) ? '欢迎' : 'Welcome'}
+            </span>
+          )}
           <div className="landing-brand-content">
             <h1 id="landing-title">{publicCopy.hero.lines.join(' ')}</h1>
             <p>{publicCopy.hero.description}</p>
@@ -1394,6 +1493,11 @@ export default function Landing({ initialAuthMode = 'register', authOnly = false
         </section>
 
         <section className="landing-access" aria-label="Account access">
+          {authOnly && (
+            <Link className="landing-auth-brand" to={withLanguage('/', language)} aria-label="GuanyiSearch home">
+              <img src="/guanyisearch-wordmark.png" alt="" width="178" height="27" />
+            </Link>
+          )}
           <div className="landing-access-inner"><PublicAuthPanel mode={authMode} onModeChange={setMode} initialEmail={initialEmail} /></div>
           {!authOnly && <span className="landing-scroll-cue"><ArrowRight size={14} /> Explore the platform below</span>}
         </section>

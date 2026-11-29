@@ -4,7 +4,6 @@ import HomeLegacySections from '../components/HomeLegacySections';
 import { useLanguage } from '../components/LanguageContext';
 import PublicSiteHeader from '../components/PublicSiteHeader';
 import HomeHeroCarousel from '../components/HomeHeroCarousel';
-import HomeChoiceSection from '../components/HomeChoiceSection';
 import HeroRotationToggle from '../components/HeroRotationToggle';
 import communityIllustration from '../assets/home/community-illustration.png';
 import businessHandshake from '../assets/illustrations/business-handshake.jpg';
@@ -118,13 +117,8 @@ export default function HomeAtlas() {
         stopped={heroStopped}
       />
 
-      <HomeLegacySections
-        afterGlobe={(
-          <div className="home-join-section" id="join">
-            <HomeChoiceSection />
-          </div>
-        )}
-      />
+      {/* 2026-11-29：带视频海报的那块选择器已删 —— 注册/登录都改成导航上的悬浮卡。 */}
+      <HomeLegacySections />
     </main>
   );
 }

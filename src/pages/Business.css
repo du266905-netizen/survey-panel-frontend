@@ -1492,3 +1492,69 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* 2026-11-29：研究端登录/注册与参与端对齐 —— 图在左 50%、表单在右 50%，
+   图上「欢迎」56 档；右栏纯白；字阶按 RULES（标题 22、说明 14、字段名 12、
+   控件 44 高 / 13 字 / 6px 圆角）。语言球撤掉，字标进内容区与「返回」同一行。 */
+.business-login-page { background: #FFFFFF; }
+
+.business-login-page .business-login-shell { flex-direction: row; }
+
+.business-login-page .business-login-form {
+  order: 2;
+  width: 50%;
+  background: #FFFFFF;
+  /* 注册表单比一屏长时，右栏自己滚，图不动。 */
+  height: 100svh;
+  max-height: 100svh;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.business-login-page .business-login-intro { order: 1; width: 50%; }
+
+.business-login-welcome {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  left: clamp(20px, 4vw, 40px);
+  color: #fff;
+  font-family: var(--font-impact);
+  font-size: 56px;
+  font-weight: 500;
+  letter-spacing: -.03em;
+  line-height: 1.05;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .35);
+}
+
+/* 顶栏：字标收进右栏（和返回同一行），语言球不要。 */
+.business-login-page .auth-topbar { left: 50%; right: 0; justify-content: flex-start; padding: 26px clamp(20px, 4vw, 40px); }
+.business-login-page .auth-topbar-lang { display: none; }
+.business-login-page .auth-topbar-brand { height: 40px; }
+.business-login-page .auth-topbar-brand img { height: 24px; width: auto; }
+.business-login-page .auth-topbar-back { top: 26px; display: inline-flex; height: 40px; align-items: center; box-sizing: border-box; }
+
+/* 字阶与控件：按 RULES 逐档钉死，压过 public-redesign 的 !important。 */
+.business-login-page .public-auth-content h2 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; }
+.business-login-page .public-auth-eyebrow { display: none; }
+.business-login-page .public-auth-intro { font-size: 14px; line-height: 1.7; margin: 10px 0 20px; }
+.business-login-page .public-auth-consent { font-size: 11px; }
+.business-login-page .public-auth-tabs,
+.business-login-page .public-auth-tabs button { height: 44px; }
+.business-login-page .public-auth-form label > span:first-child { font-size: 12px; }
+.business-login-page .public-auth-input { height: 44px !important; min-height: 44px !important; border-radius: 6px !important; }
+.business-login-page .public-auth-input input,
+.business-login-page .public-auth-input select { font-size: 13px !important; }
+.business-login-page .public-auth-submit,
+.business-login-page .public-auth-email-cta {
+  height: 44px !important;
+  min-height: 44px !important;
+  border-radius: 6px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+.business-login-page .public-auth-form { gap: 13px; }
+.business-login-page .public-auth-divider { margin: 18px 0; }
+
+/* 验证码按钮原来是小胶囊，和 6px 的控件不齐，统一过来。 */
+.business-login-page .public-auth-code { border-radius: 6px !important; }

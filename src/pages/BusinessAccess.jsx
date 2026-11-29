@@ -75,6 +75,10 @@ export default function BusinessAccess() {
           </section>
           <section className="business-login-intro" aria-labelledby="business-login-title">
             <img src={researcherRegistrationTeam} alt="" aria-hidden="true" decoding="async" />
+            {/* 2026-11-29：和参与端同样的「欢迎」56 档，位置也在图片左上。 */}
+            <span className="business-login-welcome">
+              {/^zh-hant/i.test(language) ? '歡迎' : /^zh/i.test(language) ? '欢迎' : 'Welcome'}
+            </span>
             <div>
               <p className="business-eyebrow">{copy.eyebrow}</p>
               <h1 id="business-login-title">{authMode === 'login' ? copy.loginTitle : copy.registerTitle}</h1>

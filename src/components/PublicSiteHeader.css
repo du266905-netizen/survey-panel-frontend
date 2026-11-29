@@ -20,15 +20,66 @@
   transition:
     width .46s cubic-bezier(.22, 1, .36, 1),
     margin .46s cubic-bezier(.22, 1, .36, 1),
-    box-shadow .46s cubic-bezier(.22, 1, .36, 1);
+    box-shadow .46s cubic-bezier(.22, 1, .36, 1),
+    background-color .3s ease;
 }
 
 /* 下滑后整条白色导航收成长方形；底色与顶部相同，不透明。 */
 .psn.is-condensed {
   width: min(1200px, calc(100% - 80px));
-  background: #FFFFFF;
-  box-shadow: 0 18px 44px rgba(17, 17, 19, .14);
+  /* 2026-11-29：下滑收起后由白卡改黑卡，用色卡里的 Black #000000（不是 #141413）。
+     白底试色那层留了 1px border-bottom，黑卡上就是一条白线，这里去掉。 */
+  background: #000000;
+  border-bottom: 0;
+  box-shadow: 0 18px 44px rgba(17, 17, 19, .28);
 }
+.psn.is-condensed .psn-trigger { color: rgba(255, 255, 255, .86); }
+.psn.is-condensed .psn-trigger:hover,
+.psn.is-condensed .psn-trigger.is-open { color: #fff; }
+.psn.is-condensed .psn-trigger.is-static { color: rgba(255, 255, 255, .5); }
+.psn.is-condensed .psn-trigger.is-open::after { background: #fff; }
+.psn.is-condensed .psn-lang-trigger,
+.psn.is-condensed .psn-signin { color: rgba(255, 255, 255, .86); }
+.psn.is-condensed .psn-lang-trigger:hover,
+.psn.is-condensed .psn-signin:hover,
+.psn.is-condensed .psn-signin.is-open { color: #fff; }
+.psn.is-condensed .psn-cta { background: #fff; color: #141413; }
+.psn.is-condensed .psn-cta:hover { background: #e9e9e4; }
+
+/* 2026-11-29 首页：细条在上，主栏透明压在大图上；滚动收白照旧。
+   白底那套字色在这层里翻成白色，收起后自动回到白卡黑字。 */
+.psn.is-overhero:not(.is-condensed) {
+  background: transparent;
+  border-bottom: 0;
+  box-shadow: none;
+  color: #fff;
+}
+.psn.is-overhero:not(.is-condensed) .psn-trigger { color: rgba(255, 255, 255, .86); }
+.psn.is-overhero:not(.is-condensed) .psn-trigger:hover,
+.psn.is-overhero:not(.is-condensed) .psn-trigger.is-open { color: #fff; }
+.psn.is-overhero:not(.is-condensed) .psn-trigger.is-static { color: rgba(255, 255, 255, .5); }
+.psn.is-overhero:not(.is-condensed) .psn-lang-trigger,
+.psn.is-overhero:not(.is-condensed) .psn-signin { color: rgba(255, 255, 255, .86); }
+.psn.is-overhero:not(.is-condensed) .psn-lang-trigger:hover,
+.psn.is-overhero:not(.is-condensed) .psn-signin:hover,
+.psn.is-overhero:not(.is-condensed) .psn-signin.is-open { color: #fff; }
+/* 展开时的下划线原本是墨色，压在暗照片上等于没有，翻成白色。 */
+.psn.is-overhero:not(.is-condensed) .psn-trigger.is-open::after { background: #fff; }
+
+/* 2026-11-29：二级栏黑底 + 色卡里的 Steel blue #6D8C9D 写字。
+   Amber 试过，页面上一片暖色只剩它，违和；改冷色，和地球弧那组线同族，
+   黑底对比 5.9:1，12px 读得清；悬停转 Moon white #DDE5EF。 */
+/* 2026-11-29：白底试色那层给细条留了 1px border-bottom #e5e3dd，
+   压在黑底上就是那条“白线”。这里去掉，让计时线直接贴细条下沿。 */
+.psn.is-overhero:not(.is-condensed) .psn-strip {
+  background: #000000;
+  border-bottom-color: transparent;
+}
+.psn.is-overhero:not(.is-condensed) .psn-strip-link { color: #6D8C9D; }
+.psn.is-overhero:not(.is-condensed) .psn-strip-link:hover { color: #DDE5EF; }
+.psn.is-overhero:not(.is-condensed) .psn-rotation-toggle { color: #6D8C9D; }
+.psn.is-overhero:not(.is-condensed) .psn-rotation-toggle:hover { color: #DDE5EF; }
+.psn.is-overhero:not(.is-condensed) .psn-rotation-toggle.is-stopped { color: #6D8C9D; }
 
 .psn-bar {
   display: flex;
@@ -257,7 +308,8 @@
 .psn-mobile {
   position: fixed;
   z-index: 119;
-  top: 64px;
+  /* below the swapped header: 36px strip + 64px bar */
+  top: 100px;
   right: 0;
   bottom: 0;
   left: 0;
@@ -403,9 +455,15 @@
 /* The bar rule above styles a link; this one is a button, so drop the
    browser chrome and let that rule keep colour and type. */
 .psn-signin {
+  /* 2026-11-29：和 Sign up 同一颗按钮（44 / 6px / 13-500），箭头 ↗ 不是下拉箭头。 */
   display: inline-flex;
+  height: 44px;
   align-items: center;
-  gap: 5px;
+  border-radius: 6px;
+  padding: 0 18px;
+  font-size: 13px;
+  font-weight: 500;
+  gap: 8px;
   border: 0;
   background: transparent;
   cursor: pointer;
@@ -475,30 +533,34 @@
   .psn-signin-menu { animation: none; }
 }
 
-/* 2026-11-12: white top — a trial. The owner wants to see it against the page;
-   delete this block (and restore variant="light" on the logo) to go back to
-   the black bar. */
+/* 2026-11-29：全站统一成首页那套 —— 黑底、白字、色卡 Steel blue 的细条文字。
+   旧的「白底试色」那一版（2026-11-12）就此撤掉，只有首页的透明态是特例。 */
 .psn {
-  background: #fff;
-  color: #141413;
-  border-bottom: 1px solid #e5e3dd;
+  background: #000000;
+  color: #fff;
+  border-bottom: 0;
 }
-.psn-trigger { color: rgba(20, 20, 19, .78); }
+.psn-trigger { color: rgba(255, 255, 255, .82); }
 .psn-trigger:hover,
-.psn-trigger.is-open { color: #141413; }
-.psn-trigger.is-static { color: rgba(20, 20, 19, .4); }
+.psn-trigger.is-open { color: #fff; }
+.psn-trigger.is-static { color: rgba(255, 255, 255, .46); }
 .psn-lang-trigger,
-.psn-signin { color: rgba(20, 20, 19, .78); }
+.psn-signin { color: rgba(255, 255, 255, .82); }
 .psn-lang-trigger:hover,
 .psn-signin:hover,
-.psn-signin.is-open { color: #141413; }
+.psn-signin.is-open { color: #fff; }
 .psn-strip {
-  /* 2026-11-19 色卡 v1：第二栏用纸色 #F7F7F7 */
-  background: #f7f7f7;
-  border-bottom: 1px solid #e5e3dd;
+  background: #000000;
+  border-bottom: 0;
 }
-.psn-strip-link { color: rgba(20, 20, 19, .62); }
-.psn-strip-link:hover { color: #141413; }
+.psn-strip-link { color: #6D8C9D; }
+.psn-strip-link:hover { color: #DDE5EF; }
+/* 黑条上主按钮反白，否则黑底黑按钮看不见。 */
+.psn-cta { background: #FFFFFF; color: #141413; }
+.psn-cta:hover { background: #E8E5E1; }
+.psn .psn-rotation-toggle { color: #6D8C9D; }
+.psn .psn-rotation-toggle:hover { color: #DDE5EF; }
+.psn .psn-rotation-toggle.is-stopped { color: #6D8C9D; }
 .psn .psn-rotation-toggle { color: rgba(20, 20, 19, .72); }
 .psn .psn-rotation-toggle:hover { color: #141413; }
 .psn .psn-rotation-toggle.is-stopped { color: #141413; }
@@ -545,39 +607,42 @@
   transform: translate(-50%, -8px);
 }
 .psn-panel.is-wide.is-open { transform: translate(-50%, 0); }
-.psn.is-condensed .psn-panel { top: 64px; }
+.psn.is-condensed .psn-panel { top: 72px; }
 .psn-panel-inner { padding: 34px 40px 30px; border-radius: 0; }
 .psn-item { padding: 16px 8px; }
-.psn-item strong { font-size: 15px; }
+.psn-item strong { font-size: 14px; }
 
 /* 2026-11-19: at the top of the page the panel is a full-height sheet, the way
    Visa opens; once the bar condenses into its floating rectangle the panel is
    the wide card below it. */
+/* 2026-11-29：细条搬到主栏上方后，整块导航 100px（36+64），
+   面板必须从它下沿挂下来；同时按 Mastercard 那张做成圆角卡片，
+   不再是贴边的整屏白板。 */
 .psn:not(.is-condensed) .psn-panel,
 .psn:not(.is-condensed) .psn-panel.is-wide {
-  top: 64px;
-  left: 0;
-  right: 0;
-  width: auto;
-  max-height: none;
-  height: calc(100vh - 64px);
+  top: 104px;
+  left: 50%;
+  right: auto;
+  width: min(1200px, calc(100vw - 80px));
+  height: auto;
+  max-height: calc(100vh - 160px);
   overflow: auto;
   border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  transform: none;
+  border-radius: 16px;
+  box-shadow: 0 30px 70px rgba(17, 17, 19, .18);
+  transform: translate(-50%, -8px);
   background: #fff;
 }
 .psn:not(.is-condensed) .psn-panel.is-open,
-.psn:not(.is-condensed) .psn-panel.is-wide.is-open { transform: none; }
+.psn:not(.is-condensed) .psn-panel.is-wide.is-open { transform: translate(-50%, 0); }
 .psn:not(.is-condensed) .psn-panel-inner {
-  width: min(1200px, 100% - 96px);
-  margin: 0 auto;
-  padding: 64px 0 48px;
-  border-radius: 0;
+  width: auto;
+  margin: 0;
+  padding: 34px 40px 30px;
+  border-radius: 16px;
 }
-.psn:not(.is-condensed) .psn-item { padding: 20px 10px; }
-.psn:not(.is-condensed) .psn-item strong { font-size: 18px; }
+.psn:not(.is-condensed) .psn-item { padding: 16px 8px; }
+.psn:not(.is-condensed) .psn-item strong { font-size: 14px; }
 
 /* 2026-11-19: ink CTA instead of lime; the palette is not settled yet. */
 .psn-cta { background: #000000; color: #fff; }
@@ -594,16 +659,127 @@
   color: #6f747a;
 }
 
-/* Align the sheet's left edge with the wordmark, not an inner grid. */
+/* Align the card's left edge with the wordmark, not an inner grid. */
 .psn:not(.is-condensed) .psn-panel-inner {
-  width: min(1200px, 100% - 80px);
+  width: auto;
 }
 
 /* The open state used to be marked in lime; with the CTA in ink, that was the
    last lime on the bar. Same 2px, ink. */
 .psn-trigger.is-open::after { background: #000000; }
 
-/* The sheet's left edge lines up with the wordmark. */
+/* The card's left edge lines up with the wordmark. */
 .psn:not(.is-condensed) .psn-panel-inner {
-  width: min(1360px, 100% - 80px);
+  width: auto;
 }
+
+/* 2026-11-29：Sign up 下面那张悬浮卡（照 YouGov 的 Panel Members / Business）。
+   上段白底＝参与者，下段 Fog＝研究员；两段都给登记入口，不再跳过渡页。 */
+.psn-join-wrap { position: relative; display: inline-flex; }
+
+.psn-join-pop {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 5;
+  width: 380px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #FFFFFF;
+  box-shadow: 0 24px 60px rgba(17, 17, 19, .22);
+  color: #141413;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity .16s ease, transform .16s ease, visibility .16s;
+}
+
+.psn-join-pop.is-open { visibility: visible; opacity: 1; transform: none; }
+
+/* 小箭头，指回按钮 */
+.psn-join-pop::before {
+  position: absolute;
+  top: -6px;
+  right: 34px;
+  width: 12px;
+  height: 12px;
+  background: #FFFFFF;
+  content: '';
+  transform: rotate(45deg);
+}
+
+.psn-join-sec { position: relative; padding: 22px 24px 24px; }
+.psn-join-sec--participant { background: #FFFFFF; }
+.psn-join-sec--researcher { background: #F7F7F7; }
+
+.psn-join-sec h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  line-height: 1.3;
+}
+
+.psn-join-sec p {
+  margin: 0 0 14px;
+  color: #565a60;
+  font-family: var(--font-reading);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.psn-join-note {
+  color: #85837c;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.psn-join-action {
+  display: flex;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.psn-join-action--solid { background: #000000; color: #FFFFFF; }
+.psn-join-action--solid:hover { background: #2B2B2B; }
+.psn-join-action--ghost { border: 1px solid #141413; color: #141413; }
+.psn-join-action--ghost:hover { background: #141413; color: #FFFFFF; }
+
+/* 2026-11-29：翻译插件（Google Translate 等）会把每段文字变成「原文 + 译文」并加
+   <font> 包裹，页面上任何写死高度的条都会被撑破。Google 会给 <html> 挂
+   .translated-ltr / .translated-rtl，这里只在这些状态下把导航改成「至少 64px」，
+   并允许分组换行；没有插件时一行都不生效。 */
+html.translated-ltr .psn-bar,
+html.translated-rtl .psn-bar {
+  height: auto;
+  min-height: 64px;
+  flex-wrap: wrap;
+  row-gap: 6px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+html.translated-ltr .psn-groups,
+html.translated-rtl .psn-groups {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+
+html.translated-ltr .psn-join-pop,
+html.translated-rtl .psn-join-pop {
+  width: min(380px, calc(100vw - 32px));
+}
+
+/* 2026-11-29：导航全站黑底，主按钮一律反白（压过 2026-11-19 的墨色 CTA）。 */
+.psn .psn-cta,
+.psn.is-condensed .psn-cta { background: #FFFFFF; color: #141413; }
+.psn .psn-cta:hover,
+.psn.is-condensed .psn-cta:hover { background: #E8E5E1; }

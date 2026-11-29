@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import HomeHero from './HomeHero';
-import HomeHeroLake from './HomeHeroLake';
+import HomeHeroVideo from './HomeHeroVideo';
+
 import './HomeHeroCarousel.css';
 
 /* Homepage first screen: two frames, no arrows.
@@ -89,11 +89,32 @@ export default function HomeHeroCarousel({ heroOne, heroTwo, learnMore, communit
       <div className="home-hero-progress" aria-hidden="true">
         <span ref={barRef} />
       </div>
+      {/* 2026-11-29：两帧都换成视频 —— 江边（每一个声音都有回响）在前，翻书（不止于表象）在后。 */}
       <div className={`home-hero-frame${frame === 0 ? ' is-active' : ''}`} aria-hidden={frame !== 0} {...(frame !== 0 ? { inert: '' } : {})}>
-        <HomeHero title={heroOne?.title || ''} note={heroOne?.note || ''} ctaLabel={learnMore} />
+        <HomeHeroVideo
+          videoSrc="/media/echo-park.mp4"
+          posterSrc="/media/echo-park-poster.jpg"
+          title={heroTwo?.title || ''}
+          note={heroTwo?.note || ''}
+          ctaLabel={communityLabel}
+          ctaHash="#community"
+          titleId="home-echo-title"
+          still={still}
+          active={frame === 0}
+        />
       </div>
       <div className={`home-hero-frame${frame === 1 ? ' is-active' : ''}`} aria-hidden={frame !== 1} {...(frame !== 1 ? { inert: '' } : {})}>
-        <HomeHeroLake title={heroTwo?.title || ''} note={heroTwo?.note || ''} cta={communityLabel} />
+        <HomeHeroVideo
+          videoSrc="/media/sky.mp4"
+          posterSrc="/media/sky-poster.jpg"
+          title={heroOne?.title || ''}
+          note={heroOne?.note || ''}
+          ctaLabel={learnMore}
+          ctaTo="/about"
+          titleId="home-sky-title"
+          still={still}
+          active={frame === 1}
+        />
       </div>
     </div>
   );

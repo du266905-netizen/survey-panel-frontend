@@ -272,7 +272,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 8px 0 10px;
+  /* 2026-11-29：最底那行（© 2026 GUANYISEARCH…）再收窄，字阶降到 11。 */
+  padding: 0;
 }
 .home-footer-legal { display: flex; align-items: center; gap: 28px; }
 /* the rule runs the full width of the window, the content stays in the column */
@@ -286,9 +287,9 @@
   background: rgba(255, 255, 255, 0.12);
   transform: translateX(-50%);
 }
-.home-footer-bottom p { margin: 0; color: rgba(255, 255, 255, 0.5); font-family: var(--font-sans); font-size: 13px; font-weight: 400; }
-.home-footer-bottom div { display: flex; gap: 26px; }
-.home-footer-bottom a { color: rgba(255, 255, 255, 0.62); font-family: var(--font-sans); font-size: 13px; font-weight: 400; text-decoration: none; text-underline-offset: 3px; }
+.home-footer-bottom p { margin: 0; color: rgba(255, 255, 255, 0.5); font-family: var(--font-sans); font-size: 11px; line-height: 1.5; font-weight: 400; }
+.home-footer-bottom div { display: flex; gap: 22px; }
+.home-footer-bottom a { color: rgba(255, 255, 255, 0.62); font-family: var(--font-sans); font-size: 11px; line-height: 1.5; font-weight: 400; text-decoration: none; text-underline-offset: 3px; }
 .home-footer-bottom a {
   background-image: linear-gradient(currentColor, currentColor);
   background-repeat: no-repeat;
@@ -297,6 +298,8 @@
   transition: background-size .22s ease, color .18s ease;
 }
 .home-footer-bottom a:hover { color: #fff; background-size: 100% 1px; }
+/* 2026-11-29：法务带“没有上下”——按钮原来 32×32 把带子顶高，缩到 20。 */
+.home-footer-bottom .home-footer-top { width: 20px; height: 20px; }
 .home-footer-top {
   position: relative;
   display: grid;
@@ -322,6 +325,8 @@
 .home-footer-top-arrow { display: grid; place-items: center; transition: transform .22s ease; }
 .home-footer-top:hover .home-footer-top-arrow { transform: translateY(-2px); }
 .home-footer-top-label {
+  /* 2026-11-29：箭头悬浮不再弹“回到顶部”这行说明。 */
+  display: none;
   position: absolute;
   right: 0;
   bottom: calc(100% + 6px);
@@ -649,7 +654,8 @@
 .home-global-band {
   position: relative;
   overflow: hidden;
-  background: #fff;
+  /* 2026-11-29：地球和时区这块回到白底，Fog 只留给上面那段陈述。 */
+  background: #FFFFFF;
   color: #141413;
   padding: clamp(8px, 0.8vw, 12px) 0 0;
 }
@@ -730,9 +736,18 @@
 /* The withdrawn hero copy, set exactly like the careers and China opening
    passages: one paragraph at the 38 step, container width, flush left, the
    first sentence heavier. It sits directly above the globe. */
+/* 2026-11-29：这段正好压在折线上，不能再等入场动画（入场前 opacity 0 + 下移
+   18px，会整段看不见/错位）。取消它的位移与淡入，位置固定在折线处。 */
+.home-atlas .home-statement.page-motion-reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
 .home-statement {
-  background: #fff;
-  padding: clamp(40px, 3.4vw, 56px) 0 clamp(12px, 1.2vw, 20px);
+  /* 2026-11-29 色卡 Fog：从这段陈述到下面时区城市那块，底色由纯白改 F7F7F7。 */
+  background: #F7F7F7;
+  padding: 8px 0 clamp(12px, 1.2vw, 20px);
 }
 .home-statement-inner {
   width: min(100% - 96px, 1280px);
@@ -912,8 +927,10 @@
 .home-footer-bottom {
   align-items: center;
   gap: 40px;
-  min-height: 64px;
-  padding: 14px 0;
+  /* 2026-11-29：用户要求“没有上下”——去掉 64px 最小高与 14px 上下内边距，
+     带子只剩文字本身的高度。 */
+  min-height: 0;
+  padding: 0;
   background: #f7f7f7;
   box-shadow: 0 0 0 100vmax #f7f7f7;
   clip-path: inset(0 -100vmax);
@@ -924,7 +941,8 @@
   max-width: 1180px;
   color: #5e5e5e;
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 11px;
+  line-height: 1.6;
   font-weight: 400;
   line-height: 1.65;
 }

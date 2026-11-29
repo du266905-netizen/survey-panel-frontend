@@ -469,6 +469,17 @@ export const accessEntryCopy = {
   "zh-CN": {
     "title": "下一步，从这里开始。",
     "note": "让每一次判断都有事实依据。",
+    "participantTitle": "以参与者身份加入",
+    "participantBody": "参与适合你的调查，按自己的意愿做出选择，并为投入的时间获得清晰回馈。",
+    "participantNote": "我们保护您的个人信息，参与者信息绝不会被当作产品出售或呈现。",
+    "researcherTitle": "与我们一起开展研究",
+    "researcherBody": "从一份简明需求开始，为团队需要做出的决策量身设计问卷或研究项目。",
+    "researcherNote": "在同一工作区规划项目并跟进进度。",
+    "participantAction": "参与者注册",
+    "researcherAction": "研究员注册",
+    "register": "注册",
+    "participantSignIn": "参与者登录",
+    "researcherSignIn": "研究员登录",
     "form": {
       "participant": "参与者",
       "researcher": "研究员",
@@ -478,12 +489,24 @@ export const accessEntryCopy = {
       "or": "或",
       "emailPlaceholder": "输入邮箱",
       "continue": "继续",
+      "signIn": "登录",
       "terms": "登录即表示你同意{terms}和{privacy}。"
     }
   },
   "zh-Hant": {
     "title": "下一步，從這裡開始。",
     "note": "讓每一次判斷都有事實依據。",
+    "participantTitle": "以參與者身分加入",
+    "participantBody": "參與適合你的調查，依自己的意願做出選擇，並為投入的時間獲得清晰回饋。",
+    "participantNote": "我們保護您的個人資料，參與者資料絕不會被當作產品出售或呈現。",
+    "researcherTitle": "與我們一起開展研究",
+    "researcherBody": "從一份簡明需求開始，為團隊需要做出的決策量身設計問卷或研究專案。",
+    "researcherNote": "在同一工作區規劃專案並跟進進度。",
+    "participantAction": "參與者註冊",
+    "researcherAction": "研究員註冊",
+    "register": "註冊",
+    "participantSignIn": "參與者登入",
+    "researcherSignIn": "研究員登入",
     "form": {
       "participant": "參與者",
       "researcher": "研究員",
@@ -493,12 +516,24 @@ export const accessEntryCopy = {
       "or": "或",
       "emailPlaceholder": "輸入信箱",
       "continue": "繼續",
+      "signIn": "登入",
       "terms": "登入即表示你同意{terms}和{privacy}。"
     }
   },
   "en": {
     "title": "Your next step starts here.",
     "note": "Independent thinking, clear judgement.",
+    "participantTitle": "Join as a participant",
+    "participantBody": "Take part in studies that suit you, make your own choices, and be rewarded clearly for your time.",
+    "participantNote": "We protect your personal information. Participant information is never sold or presented as a product.",
+    "researcherTitle": "Run research with us",
+    "researcherBody": "Start with a concise brief; we design the questionnaire or study around the decision your team needs to make.",
+    "researcherNote": "Plan the project and follow its progress in one workspace.",
+    "participantAction": "Register",
+    "researcherAction": "Register",
+    "register": "Register",
+    "participantSignIn": "Participant sign in",
+    "researcherSignIn": "Researcher sign in",
     "form": {
       "participant": "Participant",
       "researcher": "Researcher",
@@ -508,6 +543,7 @@ export const accessEntryCopy = {
       "or": "or",
       "emailPlaceholder": "Enter email",
       "continue": "Continue",
+      "signIn": "Sign in",
       "terms": "By signing in, you agree to the {terms} and {privacy}."
     }
   },

@@ -13,7 +13,8 @@
 .home-auth-email input {
   flex: 1 1 auto;
   min-width: 0;
-  height: 52px;
+  /* 2026-11-29：控件高度回到页头那颗 Sign up 的标准 44px。 */
+  height: 44px;
   border: 1px solid rgba(20, 26, 23, .22);
   border-radius: 12px;
   outline: none;
@@ -32,7 +33,7 @@
 
 .home-auth-email button {
   flex: 0 0 124px;
-  height: 52px;
+  height: 44px;
   border: 1px solid #141a17;
   border-radius: 12px;
   background: #141a17;
@@ -75,7 +76,7 @@
    keep the existing auth fallback visually consistent with the black button. */
 .home-auth-form .public-auth-google-disabled {
   width: 100%;
-  height: 50px;
+  height: 44px;
   border-color: #141a17;
   border-radius: 999px;
   background: #141a17;
@@ -137,7 +138,8 @@
   position: relative;
   display: flex;
   width: 100%;
-  height: 52px;
+  height: 44px;
+  border-radius: 6px;
   align-items: center;
   justify-content: center;
   gap: 10px;
