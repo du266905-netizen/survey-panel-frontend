@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import AdminDetail from './AdminDetail';
 import BusinessProjectActions from '../../components/BusinessProjectActions';
 import { isResearchPath } from '../../components/AdminRail';
-import { ArrowLeft, Download, Filter, Plus, Search } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import '../AdminConsole.css';
 
 /* 通用列表页。
@@ -12,7 +12,7 @@ import '../AdminConsole.css';
  * rows 为空时显示表头 + 一句说明，不造假数据；接后端时只换传进来的 rows。
  */
 
-export default function AdminList({ config, rows: givenRows, emptyNote }) {
+export default function AdminList({ config, rows: givenRows, emptyNote, headerExtra }) {
   const [params] = useSearchParams();
   const backTo = (params.get('env') === 'research' || isResearchPath(window.location.pathname)) ? '/admin?env=research' : '/admin';
   const [tab, setTab] = useState(0);
@@ -46,8 +46,7 @@ export default function AdminList({ config, rows: givenRows, emptyNote }) {
           <h1>{config.title}</h1>
         </div>
         <div className="con-head-actions">
-          <button type="button" className="con-btn"><Download size={14} /> 导出</button>
-          <button type="button" className="con-btn is-primary"><Plus size={14} /> {config.primary}</button>
+          {headerExtra}
         </div>
       </header>
 
@@ -64,16 +63,6 @@ export default function AdminList({ config, rows: givenRows, emptyNote }) {
             {label}
           </button>
         ))}
-      </div>
-
-      <div className="con-toolbar">
-        <div className="con-toolbar-search">
-          <Search size={14} aria-hidden="true" />
-          <input placeholder={`搜索${config.title}`} aria-label="搜索" />
-        </div>
-        <div className="con-toolbar-actions">
-          <button type="button" className="con-btn"><Filter size={14} /> 筛选</button>
-        </div>
       </div>
 
       <div className="con-table">

@@ -4,6 +4,7 @@ import AppLayout from './components/AppLayout';
 import { useAuth } from './components/AuthContext';
 import AdminConsole from './pages/AdminConsole';
 import AdminList from './pages/admin/AdminList';
+import AdminProjects from './pages/AdminProjects';
 import { MODULES } from './pages/admin/modules';
 import AdminSupportTickets from './pages/AdminSupportTickets';
 import AdminChangelog from './pages/AdminChangelog';
@@ -412,7 +413,7 @@ export default function App() {
           />
           <Route path="/admin/customers" element={<AdminRoute><AdminCustomers /></AdminRoute>} />
           <Route path="/admin/customers/:key" element={<AdminRoute><AdminCustomerDetail /></AdminRoute>} />
-          <Route path="/admin/business-projects" element={<AdminRoute><AdminList config={MODULES.projects} /></AdminRoute>} />
+          <Route path="/admin/business-projects" element={<AdminRoute><AdminProjects /></AdminRoute>} />
           <Route path="/admin/billing" element={<AdminRoute><AdminFinance /></AdminRoute>} />
           <Route path="/admin/reviews" element={<AdminRoute><AdminReviews /></AdminRoute>} />
           <Route path="/admin/delivery" element={<AdminRoute><AdminDelivery /></AdminRoute>} />
