@@ -21,6 +21,7 @@ import AdminCustomerDetail from './pages/AdminCustomerDetail';
 import AdminSandbox from './pages/AdminSandbox';
 import AdminBusinessQuestionnaires from './pages/AdminBusinessQuestionnaires';
 import AdminBusinessProjects from './pages/AdminBusinessProjects';
+import AdminTestProjects from './pages/AdminTestProjects';
 import AdminDeliveryCenter from './pages/AdminDeliveryCenter';
 import MarketingAssets from './pages/MarketingAssets';
 import AdminPartners from './pages/AdminPartners';
@@ -412,6 +413,7 @@ export default function App() {
             path="/admin/business-questionnaires"
             element={<AdminRoute><AdminBusinessQuestionnaires /></AdminRoute>}
           />
+          <Route path="/admin/test-projects" element={<AdminRoute><AdminTestProjects /></AdminRoute>} />
           <Route path="/admin/customers" element={<AdminRoute><AdminCustomers /></AdminRoute>} />
           <Route path="/admin/customers/:key" element={<AdminRoute><AdminCustomerDetail /></AdminRoute>} />
           <Route path="/admin/business-projects" element={<AdminRoute><AdminList config={MODULES.projects} /></AdminRoute>} />

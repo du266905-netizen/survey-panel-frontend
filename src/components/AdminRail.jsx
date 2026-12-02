@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import {
-  BriefcaseBusiness, ChartColumn, ClipboardCheck, Compass, Database, FileText, Gauge, History, Inbox,
+  BriefcaseBusiness, ChartColumn, ClipboardCheck, Compass, Database, FileText, FlaskConical, Gauge, History, Inbox,
   ListFilter, Mail, ReceiptText, Send, Settings, Users,
 } from 'lucide-react';
 import { useAuth } from './AuthContext';
@@ -12,7 +12,7 @@ import './AdminRail.css';
    所有 /admin/* 页面共用这一条轨道——换页不换壳。 */
 
 /* 研究端的路由清单：直接打开某一页时，环境要跟着路由走。 */
-export const RESEARCH_PATHS = ['/admin/customers', '/admin/business-projects', '/admin/business-questionnaires', '/admin/billing', '/admin/reviews', '/admin/delivery', '/admin/approvals', '/admin/roles', '/admin/system', '/admin/messages', '/admin/changelog', '/admin/broadcast', '/admin/ai-usage'];
+export const RESEARCH_PATHS = ['/admin/customers', '/admin/business-projects', '/admin/test-projects', '/admin/business-questionnaires', '/admin/billing', '/admin/reviews', '/admin/delivery', '/admin/approvals', '/admin/roles', '/admin/system', '/admin/messages', '/admin/changelog', '/admin/broadcast', '/admin/ai-usage'];
 
 export const isResearchPath = (pathname) => RESEARCH_PATHS.some((path) => pathname.startsWith(path));
 
@@ -57,6 +57,7 @@ export const ADMIN_ENVS = {
           { to: '/admin', label: '总览', icon: Gauge, end: true },
           { to: '/admin/customers', label: '客户', icon: Users },
           { to: '/admin/business-projects', label: '项目与订单', icon: BriefcaseBusiness },
+          { to: '/admin/test-projects', label: '测试项目', icon: FlaskConical },
           { to: '/admin/billing', label: '财务', icon: ReceiptText },
           { to: '/admin/reviews', label: '问卷质检', icon: ClipboardCheck },
           { to: '/admin/delivery', label: '交付中心', icon: FileText },

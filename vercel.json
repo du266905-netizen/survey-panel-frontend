@@ -85,6 +85,14 @@
   ],
   "rewrites": [
     {
+      "source": "/questionnaire-test",
+      "destination": "/questionnaire-test/index.html"
+    },
+    {
+      "source": "/questionnaire-test/",
+      "destination": "/questionnaire-test/index.html"
+    },
+    {
       "source": "/email/welcome-reading-space.jpg",
       "destination": "/email/welcome-research-feedback.jpg"
     },
