@@ -299,16 +299,6 @@ export const reviewAdminBusinessQuestionnaire = async (id, status) => {
   return { data: response.data };
 };
 
-export const getAdminTestSurveys = async () => {
-  const response = await apiClient.get('/api/admin/surveys', { params: { test: 1 } });
-  return { data: response.data };
-};
-
-export const createAdminTestSurvey = async (payload) => {
-  const response = await apiClient.post('/api/admin/surveys', payload);
-  return { data: response.data };
-};
-
 export const getAdminBusinessProjects = async (status = 'ALL') => {
   const response = await apiClient.get('/api/admin/business-projects', { params: { status } });
   return { data: response.data };
