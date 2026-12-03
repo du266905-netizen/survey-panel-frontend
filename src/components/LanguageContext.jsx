@@ -8,6 +8,18 @@ import { aboutCopy, accessEntryCopy, industryCopy, chromeCopy, homeSlideCopy } f
    the library now resolves the language once, so a page asks for
    `publicCopy.pages.about` and gets the right text or the English fallback. */
 const pickPageCopy = (map, language) => map[language] || map['en-US'] || map.en || map['en-GB'] || {};
+
+/* 2026-12-03：非中英语言缺段落时不再留白——缺失的键逐层回落到英文。 */
+const deepMerge = (base, over) => {
+  const out = { ...(base || {}) };
+  Object.entries(over || {}).forEach(([key, value]) => {
+    const baseValue = base?.[key];
+    out[key] = value && typeof value === 'object' && !Array.isArray(value) && baseValue && typeof baseValue === 'object' && !Array.isArray(baseValue)
+      ? deepMerge(baseValue, value)
+      : value;
+  });
+  return out;
+};
 const aiBriefTranslations = researchTranslations.aiBriefTranslations || {};
 const workspaceUiTranslations = researchTranslations.workspaceUiTranslations || {};
 const customRequestTranslations = researchTranslations.customRequestTranslations || {};
@@ -2166,8 +2178,7 @@ export function LanguageProvider({ children }) {
     languages,
     activeLanguage: languages.find((item) => item.code === language) || languages[0],
     publicCopy: {
-      ...englishCopy,
-      ...(publicCopyByLanguage[language] || {}),
+      ...deepMerge(englishCopy, publicCopyByLanguage[language] || {}),
       navigation: { ...englishCopy.navigation, ...(publicCopyByLanguage[language]?.navigation || {}), items: { ...englishCopy.navigation.items, ...(publicCopyByLanguage[language]?.navigation?.items || {}) } },
       hero: { ...englishCopy.hero, ...(publicCopyByLanguage[language]?.hero || {}) },
       approach: { ...englishCopy.approach, ...(publicCopyByLanguage[language]?.approach || {}) },

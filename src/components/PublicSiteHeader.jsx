@@ -74,9 +74,17 @@ export default function PublicSiteHeader({ stripStart = null }) {
 
   useEffect(() => {
     let frame = 0;
+    let isCondensed = false;
     const update = () => {
       frame = 0;
-      setCondensed(window.scrollY > 24);
+      const y = window.scrollY;
+      /* 2026-12-03：单一阈值 24 会在收缩改变文档高度时反复来回，页面卡住。
+         用滞回：超过 32 才收缩，低于 8 才展开，中间地带保持现状。 */
+      const next = isCondensed ? y > 8 : y > 32;
+      if (next !== isCondensed) {
+        isCondensed = next;
+        setCondensed(next);
+      }
     };
     const onScroll = () => {
       if (!frame) frame = window.requestAnimationFrame(update);
