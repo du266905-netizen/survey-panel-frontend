@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, MapPin } from 'lucide-react';
 import { HomeFooter } from '../../components/HomeLegacySections';
 import JobApplicationForm from '../../components/JobApplicationForm';
@@ -128,6 +128,11 @@ export default function JobDetail({ chrome = null }) {
   const body = jobContent[slug]?.[language] || jobContent[slug]?.['en-US'];
 
   usePageTitle(role ? role.name : copy.roles.title);
+
+  /* Only account-manager has body copy so far. A slug without content used to
+     render into undefined and trip the error boundary; send it back to the list
+     instead of showing "the page failed to load". */
+  if (!body) return <Navigate to={withLanguage('/careers', language)} replace />;
 
   return (
     <main className="careers-page job-detail-page">
