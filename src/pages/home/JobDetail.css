@@ -74,7 +74,7 @@
 .job-title {
   margin: 0;
   font-family: var(--font-impact);
-  font-size:28px;
+  font-size: 32px;
   font-weight: 400;
   letter-spacing: -.02em;
   line-height: 1.15;
@@ -123,7 +123,7 @@
 .job-block h2 {
   margin: 0 0 22px;
   font-family: var(--font-serif);
-  font-size:28px;
+  font-size: 32px;
   font-weight: 400;
   letter-spacing: -.015em;
   line-height: 1.25;
@@ -169,7 +169,7 @@
 .apply-head h2 {
   margin: 0;
   font-family: var(--font-serif);
-  font-size:28px;
+  font-size: 32px;
   font-weight: 400;
   letter-spacing: -.015em;
   line-height: 1.25;

@@ -15,7 +15,7 @@ div#CybotCookiebotDialogPoweredByText,
 @font-face {
   font-family: 'Newsreader';
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 300 400;
   font-display: swap;
   src: url('/fonts/newsreader-latin-ext.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
@@ -24,7 +24,7 @@ div#CybotCookiebotDialogPoweredByText,
 @font-face {
   font-family: 'Newsreader';
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 300 400;
   font-display: swap;
   src: url('/fonts/newsreader-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -35,14 +35,14 @@ div#CybotCookiebotDialogPoweredByText,
 
 :root {
   --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-reading: "Newsreader", "Songti SC", "STSong", "SimSun", serif;
+  --font-reading: "Source Serif 4 Variable", "Source Serif 4", Georgia, "Times New Roman", "Songti SC", "STSong", "SimSun", serif;
   --font-serif: var(--font-reading);
-  --font-marketing-serif: "Newsreader", "Songti SC", "STSong", "SimSun", serif;
-  --font-display: "Newsreader", "Songti SC", "STSong", "SimSun", serif;
+  --font-marketing-serif: "Source Han Serif SC", "Noto Serif SC", "Source Serif 4 Variable", "Source Serif 4", Georgia, serif;
+  --font-display: "Source Serif 4 Variable", "Source Serif 4", Georgia, "Times New Roman", serif;
   /* 80 档专用展示体：Newsreader（自托管）。中文没有字形，会回落到衬线正文体。 */
   /* 中文不挂 Noto 子集：实测大字笔画会显得歪；中文回落到系统衬线（宋体，笔画竖直）。 */
   /* 中文显式指定宋体：macOS 上 serif 的 CJK 兜底会落到楷体，笔画是斜的。 */
-  --font-impact: "Newsreader", "Songti SC", "STSong", "SimSun", serif;
+  --font-impact: "Newsreader", "Source Serif 4 Variable", "Songti SC", "STSong", "SimSun", serif;
   --font-accent: var(--font-reading);
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-paper: #f7f7f3;
@@ -55,7 +55,6 @@ div#CybotCookiebotDialogPoweredByText,
   /* 2026-11-19 用户定：页面底用纯白（原先 #f7f7f3 暖底，白卡片压上去发黄）。 */
   background: #ffffff;
   font-family: var(--font-sans);
-  font-variation-settings: 'opsz' 16;
 }
 
 body {
@@ -76,7 +75,6 @@ input,
 select,
 textarea {
   font-family: var(--font-sans);
-  font-variation-settings: 'opsz' 16;
 }
 
 @layer components {
@@ -2454,7 +2452,6 @@ textarea {
 [role="tooltip"],
 [data-radix-popper-content-wrapper] {
   font-family: var(--font-sans);
-  font-variation-settings: 'opsz' 16;
 }
 
 /* 研究端同样用墨黑主色：:root 的青色只留给旧 Team 开关。

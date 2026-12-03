@@ -742,7 +742,7 @@ mark { border-radius: 2px; background: #f0eee4; color: inherit; }
    headings; the rest of the page keeps Inter for scanability. */
 .brd-stat strong {
   font-family: var(--font-display);
-  font-size:28px;
+  font-size: 32px;
   font-weight: 500;
   font-variant-numeric: normal;
   letter-spacing: -.02em;

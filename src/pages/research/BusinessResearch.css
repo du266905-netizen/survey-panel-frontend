@@ -215,7 +215,7 @@
 
 @media (max-width: 600px) {
   .business-research-head h1 {
-    font-size:28px;
+    font-size: 32px;
   }
 
   .business-research-entries,
@@ -260,7 +260,7 @@
   margin: 0 0 20px;
   color: #141413;
   font-family: var(--font-reading, var(--font-serif));
-  font-size:28px;
+  font-size: 32px;
   font-weight: 600;
   letter-spacing: -.025em;
   line-height: 1.2;

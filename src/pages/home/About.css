@@ -241,7 +241,7 @@
   .about-page .ab-manifesto .ab-policy-label { order: 3; margin-top: 44px; margin-bottom: 14px; }
   .about-page .ab-manifesto .ab-policy { order: 4; max-width: none; }
   .about-page .ab-story { margin-top: 64px; padding-bottom: 0; }
-  .about-page .ab-section-title { font-size:28px; margin-bottom: 28px; }
+  .about-page .ab-section-title { font-size: 32px; margin-bottom: 28px; }
   .about-page .ab-points { grid-template-columns: 1fr; gap: 28px; }
 }
 
@@ -336,7 +336,7 @@
 
 @media (max-width: 900px) {
   .about-page .ab-industries { width: min(100% - 40px, var(--pub-container)); margin-top: 64px; padding-bottom: 72px; }
-  .about-page .ab-ind-title { font-size:28px; }
+  .about-page .ab-ind-title { font-size: 32px; }
   .about-page .ab-ind-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 32px; }
   .about-page .ab-ind-card { padding: 22px 22px 26px; }
 }

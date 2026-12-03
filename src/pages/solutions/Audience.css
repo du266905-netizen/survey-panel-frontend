@@ -207,7 +207,7 @@
    so the line breaks land on the 、 instead. */
 @media (max-width: 600px) {
   /* keep-all: break at the 、 instead of inside 为什么. */
-  .audience-page .au-title { font-size:28px; line-height: 1.16; word-break: keep-all; }
+  .audience-page .au-title { font-size: 32px; line-height: 1.16; word-break: keep-all; }
 }
 
 /* ---- closing greeting --------------------------------------------------- */

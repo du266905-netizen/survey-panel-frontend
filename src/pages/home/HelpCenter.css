@@ -349,7 +349,7 @@ body:has(.hc) {
   margin: 0 0 12px;
   color: var(--hc-ink);
   font-family: var(--font-serif);
-  font-size:28px;
+  font-size: 32px;
   font-weight: 600;
   letter-spacing: -.02em;
   line-height: 1.18;

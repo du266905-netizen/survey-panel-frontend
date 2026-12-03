@@ -27,7 +27,7 @@
   text-transform: uppercase;
 }
 
-.bi-card h1 { margin: 0; font-family: var(--font-reading); font-size:28px; font-weight: 600; letter-spacing: -.02em; }
+.bi-card h1 { margin: 0; font-family: var(--font-reading); font-size: 32px; font-weight: 600; letter-spacing: -.02em; }
 
 .bi-team { display: flex; align-items: center; gap: 12px; border: 1px solid #E5E3DD; border-radius: 10px; background: #FAF9F5; padding: 12px 14px; }
 

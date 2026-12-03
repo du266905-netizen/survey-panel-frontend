@@ -700,7 +700,7 @@
 .business-builder--v2 .business-builder-layout { display: block; width: 100%; max-width: none; }
 .business-builder--v2 .business-builder-main { width: min(100%, 880px); min-height: calc(100svh - 64px); margin-left: max(0px, calc((100% - 880px) * .68)); margin-right: auto; padding: 48px 24px 120px; border-right: 0; background: #FFFFFF; }
 
-.business-builder--v2 .business-builder-title { width: 100%; border: 0; background: transparent; color: #141413; font-size:28px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
+.business-builder--v2 .business-builder-title { width: 100%; border: 0; background: transparent; color: #141413; font-size: 32px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
 .business-builder--v2 .business-eyebrow { color: #8d948d; font-size: 11px; font-weight: 500; letter-spacing: .08em; }
 
 .business-builder--v2 .business-question-card,
@@ -769,7 +769,7 @@
 .business-preview-shell > header button { width: 32px; height: 32px; border: 1px solid #E5E3DD; border-radius: 8px; background: #FFFFFF; color: #141413; }
 .business-preview-shell form { padding: 40px 32px; background: #FFFFFF; }
 .business-preview-shell form > p { display: none; }
-.business-preview-shell h1 { margin: 0 0 8px; color: #141413; font-family: var(--font-sans); font-size:28px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
+.business-preview-shell h1 { margin: 0 0 8px; color: #141413; font-family: var(--font-sans); font-size: 32px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
 .business-preview-cover { margin-bottom: 28px; color: #5f6862; font-size: 14px; line-height: 1.6; }
 .business-preview-shell fieldset { border-top: 1px solid #E5E3DD; padding: 20px 0; }
 .business-preview-shell legend { color: #141413; font-size: 14px; font-weight: 500; line-height: 1.5; }
@@ -791,7 +791,7 @@
 
 /* Results page: white ground, sans titles, neutral rows. */
 #root .business-results-page { background: #FFFFFF; color: #141413; }
-#root .business-results-intro h1 { color: #141413; font-family: var(--font-sans); font-size:28px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
+#root .business-results-intro h1 { color: #141413; font-family: var(--font-sans); font-size: 32px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
 #root .business-results-main h2,
 #root .business-results-records h2,
 #root .business-results-empty h2 { color: #141413; font-family: var(--font-sans); font-size: 22px; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; }
