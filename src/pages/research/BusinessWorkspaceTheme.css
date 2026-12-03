@@ -6004,3 +6004,7 @@ main.business-custom-request-page .business-workspace-rail {
   color: #5F6862;
   font: 400 13px/1.55 var(--font-sans);
 }
+
+/* 2026-12-03：主按钮深底必须白字。用 #root 提权并覆盖图标 currentColor。 */
+#root .bt-button.is-primary,
+#root .bt-button.is-primary * { color: #FFFFFF !important; }
