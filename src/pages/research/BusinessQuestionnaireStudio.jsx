@@ -829,48 +829,6 @@ export default function BusinessQuestionnaireStudio() {
                         </div>
                       </header>
 
-                      {assistFor === question.uid ? (
-                        <div className="sq-assist">
-                          <div className="sq-assist-head">
-                            <Sparkles size={13} aria-hidden="true" />
-                            <span>{text.assistTitle}</span>
-                            {assistUndo[question.uid] ? (
-                              <button type="button" className="sq-link" onClick={() => undoAssist(question)}>
-                                <Undo2 size={12} aria-hidden="true" /> {text.assistUndo}
-                              </button>
-                            ) : null}
-                          </div>
-                          <input
-                            className="sq-assist-input"
-                            value={assistInstruction}
-                            placeholder={text.assistPlaceholder}
-                            onChange={(event) => setAssistInstruction(event.target.value)}
-                          />
-                          <div className="sq-assist-actions">
-                            <button type="button" className="sq-btn" disabled={Boolean(assistBusy)} onClick={() => runAssist(question, 'rewrite')}>
-                              {assistBusy === 'rewrite' ? <LoaderCircle size={14} className="sq-spin" /> : null} {text.assistRewrite}
-                            </button>
-                            <button type="button" className="sq-btn" disabled={Boolean(assistBusy) || !['SINGLE_CHOICE', 'MULTIPLE_CHOICE', 'DROPDOWN'].includes(question.type)} onClick={() => runAssist(question, 'options')}>
-                              {assistBusy === 'options' ? <LoaderCircle size={14} className="sq-spin" /> : null} {text.assistOptions}
-                            </button>
-                          </div>
-                          {assistError ? <p className="sq-assist-error">{assistError}</p> : null}
-                          {assistResults.length ? (
-                            <ul className="sq-assist-list">
-                              {assistResults.map((candidate, candidateIndex) => (
-                                <li key={`${question.uid}-ai-${candidateIndex}`}>
-                                  <span>{candidate.text}</span>
-                                  <button type="button" className="sq-btn" onClick={() => applyAssist(question, candidate.text, assistMode)}>
-                                    {text.assistApply}
-                                  </button>
-                                </li>
-                              ))}
-                            </ul>
-                          ) : null}
-                          {assistResults.some((candidate) => candidate.mocked) ? <p className="sq-assist-note">{text.assistMock}</p> : null}
-                        </div>
-                      ) : null}
-
                       {isChoice ? (
                         <div className="sq-options">
                           {isMatrix ? <p className="sq-label">行（陈述）</p> : null}
