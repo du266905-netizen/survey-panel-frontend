@@ -331,6 +331,21 @@ export const createBusinessPayment = async (projectId) => {
   return { data: response.data };
 };
 
+export const createSelfServeQuote = async (projectId) => {
+  const response = await apiClient.post('/api/business/quotes', { projectId });
+  return { data: response.data };
+};
+
+export const paySelfServeQuote = async (quoteId, idempotencyKey) => {
+  const key = idempotencyKey || `quote-pay:${quoteId}:${Date.now()}`;
+  const response = await apiClient.post(
+    `/api/business/quotes/${encodeURIComponent(quoteId)}/pay`,
+    { method: 'balance' },
+    { headers: { 'X-Idempotency-Key': key } },
+  );
+  return { data: response.data };
+};
+
 export const submitBusinessProject = async (projectId) => {
   const response = await apiClient.post(`/api/business/projects/${projectId}/submit`);
   return { data: response.data };

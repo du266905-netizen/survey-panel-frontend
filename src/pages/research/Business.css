@@ -1558,3 +1558,7 @@
 
 /* 验证码按钮原来是小胶囊，和 6px 的控件不齐，统一过来。 */
 .business-login-page .public-auth-code { border-radius: 6px !important; }
+
+/* 2026-12-03：项目页主按钮墨底白字，防止别的规则把文字压回深色。 */
+#root .business-projects-head .business-button,
+#root .business-projects-head .business-button * { color: #FFFFFF !important; }

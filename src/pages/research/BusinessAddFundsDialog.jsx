@@ -196,8 +196,9 @@ export default function BusinessAddFundsDialog({ onClose }) {
       const checkoutUrl = payload?.payment?.checkoutUrl;
       if (!checkoutUrl) throw new Error('NO_CHECKOUT_URL');
       window.location.href = checkoutUrl;
-    } catch {
-      setError(copy.paymentFailed);
+    } catch (failure) {
+      const errCode = failure?.response?.data?.code;
+      setError(errCode === 'CRYPTO_MINIMUM_NOT_MET' ? copy.amountInvalid : copy.paymentFailed);
     } finally {
       setSubmitting('');
     }
@@ -442,11 +443,11 @@ export default function BusinessAddFundsDialog({ onClose }) {
                 <span>{ui.securePaymentBody || ws.funds.secureBody}</span>
               </p>
               <div className="business-topup-marks">
-                {PAYMENT_MARKS.map((mark) => (
+                {channels.card ? PAYMENT_MARKS.map((mark) => (
                   <span className="business-topup-mark" key={mark.src}>
                     <img src={mark.src} alt={mark.alt} loading="lazy" />
                   </span>
-                ))}
+                )) : null}
                 <span className="business-topup-mark is-cryptomus" aria-label="Cryptomus">
                   <CryptomusMark size={15} />
                 </span>

@@ -1,10 +1,16 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Info, Lock, Wallet } from 'lucide-react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { createBusinessPayment, getBusinessAccountBalance, getBusinessProject } from '../../api/realApi';
+import {
+  createBusinessPayment,
+  createSelfServeQuote,
+  getBusinessAccountBalance,
+  getBusinessProject,
+  paySelfServeQuote,
+} from '../../api/realApi';
 import { useLanguage, withLanguage } from '../../components/LanguageContext';
 import './BusinessQuote.css';
-import { quoteFor, incidenceFor, isSelfServe } from '../../content/rateCard';
+import { quoteFor, incidenceFor } from '../../content/rateCard';
 
 /* Step three: what the study costs and how it is paid.
  *
@@ -33,6 +39,8 @@ const copy = {
     guarantees: '我们的承诺', g1: '收不满按实际完成收费', g2: '数据有问题免费补', g3: '价格锁定 7 天',
     balance: '账户余额', pay: '去付款', notEnough: '余额不足，先去充值', topUp: '充值',
     payUnavailable: '在线付款暂时不可用，请稍后再试或联系我们。', payFailed: '付款没有完成，请重试。',
+    refundHold: '账户正处于退款对账期，结清欠款后才能继续支付。',
+    stateChanged: '项目状态已变更，报价不再可支付，请刷新确认。',
     lockLine: '这个价格锁到 {date}，期间不会变。',
     locked: '报价已锁定，不能再改。',
   },
@@ -50,6 +58,8 @@ const copy = {
     guarantees: 'What we commit to', g1: 'Pay for completes delivered', g2: 'Free replacements for bad data', g3: 'Price locked for seven days',
     balance: 'Account balance', pay: 'Pay', notEnough: 'Not enough balance — top up first', topUp: 'Top up',
     payUnavailable: 'Online payment is unavailable right now. Try again later or contact us.', payFailed: 'The payment did not complete. Try again.',
+    refundHold: 'This account is under refund reconciliation. Top up to settle the shortfall before spending.',
+    stateChanged: 'This project or quote is no longer payable. Refresh to check its latest status.',
     lockLine: 'This price holds until {date}.',
     locked: 'The quote is locked and cannot change.',
   },
@@ -74,22 +84,51 @@ export default function BusinessQuote() {
   const text = copy[language] || copy.en;
 
   const [project, setProject] = useState(null);
+  const [serverQuote, setServerQuote] = useState(null);
+  const [notSelfServeFromServer, setNotSelfServeFromServer] = useState(false);
   const [balance, setBalance] = useState(null);
+  const [spendingBlocked, setSpendingBlocked] = useState(false);
   const [payBusy, setPayBusy] = useState(false);
   const [payError, setPayError] = useState('');
   const [loadFailed, setLoadFailed] = useState(false);
-  const lockDate = lockUntil().toLocaleDateString(isEnglish(language) ? 'en-GB' : 'zh-CN', { month: 'long', day: 'numeric' });
+  const payAttemptKeyRef = useRef('');
 
   useEffect(() => {
+    let alive = true;
+    setServerQuote(null);
+    setNotSelfServeFromServer(false);
+    payAttemptKeyRef.current = '';
     getBusinessProject(projectId)
-      .then((response) => setProject(response.data.project))
-      .catch(() => setLoadFailed(true));
+      .then((response) => {
+        if (!alive) return;
+        const loaded = response.data.project;
+        setProject(loaded);
+        const canSelfServe = loaded?.studyFormat === 'SURVEY' && ['DRAFT', 'QUOTE_REQUIRED'].includes(loaded?.status);
+        if (canSelfServe) {
+          createSelfServeQuote(projectId)
+            .then((quoteRes) => {
+              if (!alive) return;
+              setServerQuote(quoteRes.data);
+              setNotSelfServeFromServer(false);
+            })
+            .catch((err) => {
+              if (!alive) return;
+              if (err?.response?.data?.code === 'NOT_SELF_SERVE') {
+                setNotSelfServeFromServer(true);
+              }
+            });
+        }
+      })
+      .catch(() => { if (alive) setLoadFailed(true); });
     getBusinessAccountBalance()
       .then((payload) => {
+        if (!alive) return;
         const amount = Number(payload?.balance?.balance);
         if (Number.isFinite(amount)) setBalance(amount);
+        setSpendingBlocked(Boolean(payload?.balance?.spendingBlocked));
       })
       .catch(() => {});
+    return () => { alive = false; };
   }, [projectId]);
 
   const criteria = useMemo(() => {
@@ -111,21 +150,34 @@ export default function BusinessQuote() {
   const minutes = Number(project?.estimatedMinutes || 8);
   const questions = Array.isArray(project?.questionnaire?.questions) ? project.questionnaire.questions.length : 0;
 
-  /* Incidence falls as criteria accumulate; the price per complete rises with
-     it. Same shape as the pricing service, kept here so the page is usable. */
   const incidence = incidenceFor(criteria);
   const quotaCells = Array.isArray(project?.questionnaire?.quotas) ? project.questionnaire.quotas.length : 1;
-  const priced = quoteFor({ incidence, minutes, quotaCells, completes });
+  const fallbackPriced = quoteFor({ incidence, minutes, quotaCells, completes });
+  const isSelfServeEligible = notSelfServeFromServer ? false : (serverQuote ? true : fallbackPriced.selfServe);
+  const priced = serverQuote
+    ? {
+      selfServe: true,
+      unitCents: serverQuote.unitCents,
+      sampleCents: serverQuote.sampleCents,
+      feeCents: serverQuote.feeCents,
+      totalCents: serverQuote.totalCents,
+    }
+    : { ...fallbackPriced, selfServe: isSelfServeEligible };
   const unitPrice = priced.selfServe ? priced.unitCents / 100 : 0;
   const sampleCost = priced.selfServe ? priced.sampleCents / 100 : 0;
   const fee = priced.selfServe ? priced.feeCents / 100 : 0;
   const total = priced.selfServe ? priced.totalCents / 100 : 0;
+  const lockDate = (serverQuote?.expiresAt ? new Date(serverQuote.expiresAt) : lockUntil())
+    .toLocaleDateString(isEnglish(language) ? 'en-GB' : 'zh-CN', { month: 'long', day: 'numeric' });
 
-  /* Paying used to jump to the top-up page and stop there: the client topped
-     up, came back, and the button sent them to top up again. Now the button
-     charges the project; a short balance sends them to top up with the reason. */
+  /* Self-serve SURVEY quotes settle via POST /api/business/quotes + POST /api/business/quotes/:id/pay.
+     Custom non-survey projects keep createBusinessPayment after contract sign-off. */
   const pay = async () => {
     if (payBusy) return;
+    if (spendingBlocked) {
+      setPayError(text.refundHold);
+      return;
+    }
     if (balance !== null && priced.selfServe && total > balance) {
       navigate(withLanguage('/business/add-funds', language));
       return;
@@ -133,6 +185,27 @@ export default function BusinessQuote() {
     setPayBusy(true);
     setPayError('');
     try {
+      const isSurveySelfServe = project?.studyFormat === 'SURVEY'
+        && String(project?.serviceCategory || 'SURVEY').toUpperCase() === 'SURVEY';
+      if (isSurveySelfServe) {
+        let activeQuote = serverQuote;
+        if (!activeQuote?.quoteId) {
+          const created = await createSelfServeQuote(projectId);
+          activeQuote = created.data;
+          setServerQuote(activeQuote);
+        }
+        if (!payAttemptKeyRef.current) {
+          payAttemptKeyRef.current = `quote-pay:${activeQuote.quoteId}:${Date.now()}:${Math.random().toString(36).slice(2, 8)}`;
+        }
+        const paidRes = await paySelfServeQuote(activeQuote.quoteId, payAttemptKeyRef.current);
+        if (String(paidRes.data?.status || '').toUpperCase() === 'PAID') {
+          navigate(withLanguage(`/business/projects/${projectId}`, language));
+          return;
+        }
+        setPayError(text.payUnavailable);
+        return;
+      }
+
       const response = await createBusinessPayment(projectId);
       const payment = response.data?.payment;
       if (payment?.checkoutUrl) {
@@ -140,17 +213,28 @@ export default function BusinessQuote() {
         return;
       }
       if (['PAID', 'SUCCEEDED', 'COMPLETED', 'CAPTURED'].includes(String(payment?.status || '').toUpperCase())) {
-        /* Paid means the next step is 发布投放, which lives in the studio. */
         navigate(withLanguage(`/business/projects/${projectId}`, language));
         return;
       }
       setPayError(text.payUnavailable);
     } catch (error) {
-      const code = error?.response?.status;
-      if (code === 402 || code === 400) {
+      const statusCode = error?.response?.status;
+      const errCode = error?.response?.data?.code;
+      if (statusCode === 402 || errCode === 'INSUFFICIENT_BALANCE') {
         navigate(withLanguage('/business/add-funds', language));
+      } else if (errCode === 'BUSINESS_ACCOUNT_REFUND_HOLD') {
+        setSpendingBlocked(true);
+        setPayError(text.refundHold);
+      } else if (['PROJECT_STATE_INVALID', 'QUOTE_NOT_PAYABLE', 'QUOTE_STATE_INVALID'].includes(errCode)) {
+        payAttemptKeyRef.current = '';
+        setPayError(text.stateChanged);
+      } else if (errCode === 'NOT_SELF_SERVE') {
+        setNotSelfServeFromServer(true);
+      } else if (errCode === 'IDEMPOTENCY_KEY_CONFLICT') {
+        payAttemptKeyRef.current = '';
+        setPayError(text.payFailed);
       } else {
-        setPayError(code === 404 ? text.payUnavailable : text.payFailed);
+        setPayError(statusCode === 404 ? text.payUnavailable : text.payFailed);
       }
     } finally {
       setPayBusy(false);
