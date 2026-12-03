@@ -3963,8 +3963,14 @@ main.business-custom-request-page .business-custom-intro-copy > div > button:fir
 
 /* the same voice on the other tabs, so the side is coherent page to page */
 .business-workspace .business-projects-head h1 {
-  font: 400 clamp(34px, 3.6vw, 46px)/1.06 var(--font-reading) !important;
-  font-optical-sizing: auto !important;
+  /* 2026-12-03：原来的 font 简写把字号/字重/字体挤在一条里，浏览器丢弃后
+     h1 回落到默认 700，所以 Projects / Results 格外重。拆成四条写死。 */
+  font-family: var(--font-reading) !important;
+  font-size: clamp(34px, 3.6vw, 46px) !important;
+  font-weight: 400 !important;
+  line-height: 1.06 !important;
+  font-optical-sizing: none !important;
+  font-variation-settings: 'opsz' 16 !important;
   letter-spacing: -.028em !important;
   color: var(--rs-ink) !important;
 }
