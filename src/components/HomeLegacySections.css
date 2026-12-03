@@ -754,7 +754,10 @@
   padding: 8px 0 clamp(12px, 1.2vw, 20px);
 }
 .home-statement-inner {
-  width: min(100% - 96px, 1280px);
+  /* 2026-12-03：引言要满栏顶格，不再套 1280 的居中栏；只留两侧固定边距。 */
+  width: 100%;
+  max-width: none;
+  padding: 0 clamp(24px, 3.2vw, 56px);
   margin: 0 auto;
 }
 .home-statement-body {

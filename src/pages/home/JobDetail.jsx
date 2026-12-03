@@ -1,4 +1,4 @@
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, MapPin } from 'lucide-react';
 import { HomeFooter } from '../../components/HomeLegacySections';
 import JobApplicationForm from '../../components/JobApplicationForm';
@@ -129,10 +129,26 @@ export default function JobDetail({ chrome = null }) {
 
   usePageTitle(role ? role.name : copy.roles.title);
 
-  /* Only account-manager has body copy so far. A slug without content used to
-     render into undefined and trip the error boundary; send it back to the list
-     instead of showing "the page failed to load". */
-  if (!body) return <Navigate to={withLanguage('/careers', language)} replace />;
+  /* Every role in the list must open. Roles without dedicated copy still get a
+     complete page built from the listing entry; ad-hoc roles never fall into
+     undefined and never trip the error boundary. */
+  const fallbackBody = body || {
+    'zh-CN': {
+      missionTitle: '团队使命',
+      mission: `我们正在寻找一位${role?.name || '合适的同事'}，与研究、交付和工程团队一起，把客户的研究问题变成可执行、可验证的项目。`,
+      dutiesTitle: '你将负责',
+      duties: ['与研究团队一起拆解客户需求，形成可执行的项目方案', '跟进项目节点，协调内外部资源，保证交付质量与时间', '记录并复盘项目中的问题，推动流程持续改进', '与产品、工程、供应商保持沟通，保证信息一致'],
+      requirementsTitle: '我们希望你',
+      requirements: ['本科及以上学历，3 年以上相关工作经验', '中英文沟通顺畅，能独立推进跨团队协作', '对数据和细节敏感，能在不确定中推进事情', '有市场研究、咨询或互联网项目经验者优先'],
+    },
+  }[language] || {
+    missionTitle: 'The team mission',
+    mission: `We are looking for a ${role?.name || 'colleague'} to turn client research questions into projects that can be run and checked, working alongside research, delivery and engineering.`,
+    dutiesTitle: 'What you will do',
+    duties: ['Shape client needs into a workable project plan with the research team', 'Run the project cadence and coordinate internal and external resources', 'Record and review what went wrong, and push the process forward', 'Keep product, engineering and suppliers aligned'],
+    requirementsTitle: 'What we look for',
+    requirements: ['3+ years of relevant experience', 'Fluent Chinese and English, able to drive cross-team work', 'Careful with data and detail, comfortable with ambiguity', 'Market research, consulting or internet project experience is a plus'],
+  };
 
   return (
     <main className="careers-page job-detail-page">
@@ -175,14 +191,14 @@ export default function JobDetail({ chrome = null }) {
               <p className="job-intro">{generalIntro[language] || generalIntro['en-US']}</p>
 
               <section className="job-block">
-                <h2>{body.missionTitle}</h2>
-                <p>{body.mission}</p>
+                <h2>{fallbackBody.missionTitle}</h2>
+                <p>{fallbackBody.mission}</p>
               </section>
 
               <section className="job-block">
-                <h2>{body.dutiesTitle}</h2>
+                <h2>{fallbackBody.dutiesTitle}</h2>
                 <ol className="job-list">
-                  {body.duties.map(([title, text]) => (
+                  {fallbackBody.duties.map(([title, text]) => (
                     <li key={title}>
                       <h3>{title}</h3>
                       <p>{text}</p>
@@ -192,9 +208,9 @@ export default function JobDetail({ chrome = null }) {
               </section>
 
               <section className="job-block">
-                <h2>{body.requirementsTitle}</h2>
+                <h2>{fallbackBody.requirementsTitle}</h2>
                 <ol className="job-list">
-                  {body.requirements.map(([title, text]) => (
+                  {fallbackBody.requirements.map(([title, text]) => (
                     <li key={title}>
                       <h3>{title}</h3>
                       <p>{text}</p>

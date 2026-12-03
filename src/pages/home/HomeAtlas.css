@@ -816,7 +816,7 @@
   background-color: #14161a;
   background-image:
     linear-gradient(0deg, rgba(12, 14, 17, .58) 0%, rgba(12, 14, 17, .28) 52%, rgba(12, 14, 17, .44) 100%),
-    url('../assets/home/contact-sunset.jpg');
+    url('../../assets/home/contact-sunset.jpg');
   background-position: center, center 54%;
   background-repeat: no-repeat;
   background-size: cover, cover;
@@ -905,7 +905,7 @@
   background-color: #14161a;
   background-image:
     linear-gradient(180deg, rgba(12, 14, 17, .34) 0%, rgba(12, 14, 17, .10) 46%, rgba(12, 14, 17, .32) 100%),
-    url('../assets/home/contact-sunset.jpg');
+    url('../../assets/home/contact-sunset.jpg');
   background-position: center, 62% 54%;
   background-repeat: no-repeat;
   background-size: cover, cover;
@@ -938,7 +938,7 @@
   #atlas-contact {
     background-image:
       linear-gradient(180deg, rgba(12, 14, 17, .34) 0%, rgba(12, 14, 17, .12) 46%, rgba(12, 14, 17, .34) 100%),
-      url('../assets/home/contact-sunset.jpg');
+      url('../../assets/home/contact-sunset.jpg');
     background-position: center, 58% 54%;
   }
 

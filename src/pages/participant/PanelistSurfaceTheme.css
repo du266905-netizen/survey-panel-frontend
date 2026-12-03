@@ -314,7 +314,7 @@
       rgba(255, 255, 255, .72) 38%,
       rgba(255, 255, 255, .30) 66%,
       rgba(255, 255, 255, .18) 100%),
-    url('../assets/home/panelist-hero.jpg');
+    url('../../assets/home/panelist-hero.jpg');
   background-repeat: no-repeat;
   background-size: cover, cover;
   background-position: center, 60% 56%;
@@ -532,7 +532,7 @@
       rgba(12, 14, 17, .60) 40%,
       rgba(12, 14, 17, .26) 72%,
       rgba(12, 14, 17, .12) 100%),
-    url('../assets/home/panelist-wallet-hero.jpg') !important;
+    url('../../assets/home/panelist-wallet-hero.jpg') !important;
   background-repeat: no-repeat !important;
   background-size: cover, cover !important;
   background-position: center, 50% 46% !important;

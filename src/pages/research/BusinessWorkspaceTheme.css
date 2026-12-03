@@ -2840,7 +2840,7 @@ main.business-ai-brief-page {
   background-color: #14161a;
   background-image:
     linear-gradient(96deg, rgba(12, 14, 17, .64) 0%, rgba(12, 14, 17, .42) 42%, rgba(12, 14, 17, .14) 72%, rgba(12, 14, 17, .02) 100%),
-    url('../assets/business/hero-video.jpg');
+    url('../../assets/business/hero-video.jpg');
   background-position: center, center 42%;
   background-repeat: no-repeat;
   background-size: cover, cover;

@@ -1425,7 +1425,7 @@
   position: absolute;
   z-index: -2;
   inset: -32px;
-  background: url('../assets/contact/contact-planning.jpg') center / cover no-repeat;
+  background: url('../../assets/contact/contact-planning.jpg') center / cover no-repeat;
   content: '';
   filter: blur(14px) saturate(.85) brightness(.76);
   transform: scale(1.05);
