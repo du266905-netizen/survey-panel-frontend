@@ -2,7 +2,7 @@
 /**
  * 字号闸门 —— 全量扫描"档位外字号"（《闸门清单》G-09 的 `check-tokens`）。
  *
- * 唯一的档位出处是代码里的 Part 18：`src/pages/BusinessWorkspaceTheme.css`
+ * 唯一的档位出处是代码里的 Part 18：`src/pages/research/BusinessWorkspaceTheme.css`
  * （《规章制度》§0 铁律 1：标准只活在代码里，文档不复制数值）。本脚本**从那里解析**
  * 档位，不把数值写死在这里。
  *
@@ -30,7 +30,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const SCALE_FILE = join(repoRoot, 'src/pages/BusinessWorkspaceTheme.css');
+const SCALE_FILE = join(repoRoot, 'src/pages/research/BusinessWorkspaceTheme.css');
 const SOURCE_DIR = join(repoRoot, 'src');
 const BASELINE_FILE = join(repoRoot, 'ops/tokens-baseline.json');
 
