@@ -30,7 +30,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 14px;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 8px;
   background: #FFFFFF;
   color: #141413;
@@ -82,7 +82,7 @@
   width: min(560px, calc(100% - 24px));
   max-height: calc(100svh - 48px);
   overflow-y: auto;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 12px;
   background: #FFFFFF !important;
   box-shadow: 0 24px 70px rgba(20, 20, 19, .16);
@@ -179,7 +179,7 @@
 
 .business-research-dialog-actions button:hover {
   border-color: #141413;
-  background: #FAF9F5;
+  background: #F7F7F7;
 }
 
 .business-research-dialog-actions button.is-solid {

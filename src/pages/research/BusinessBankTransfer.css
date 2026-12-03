@@ -14,7 +14,7 @@
   min-height: 100vh;
   padding-bottom: 80px;
   background: #fff;
-  color: #141a17;
+  color: #1F1F1F;
 }
 
 /* Same opening as the add-funds page: the mark, a way back, then the title. */
@@ -48,7 +48,7 @@
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: #141a17;
+  color: #1F1F1F;
   font: inherit;
   font-size: 13px;
   font-weight: 500;
@@ -69,7 +69,7 @@
 .bank-transfer-intro {
   max-width: 52ch;
   margin: 0;
-  color: #141a17;
+  color: #1F1F1F;
   font-family: var(--font-reading, 'Source Serif 4'), 'Songti SC', 'STSong', 'SimSun', serif;
   font-size: 22px;
   font-weight: 400;
@@ -125,7 +125,7 @@
   padding: 2px 7px;
   border: 1px solid rgba(20, 26, 23, .18);
   border-radius: 6px;
-  color: #141a17;
+  color: #1F1F1F;
   font-size: 11px;
   letter-spacing: .06em;
 }
@@ -187,8 +187,8 @@
 }
 
 .bank-transfer-row-action > button:hover {
-  border-color: #141a17;
-  color: #141a17;
+  border-color: #1F1F1F;
+  color: #1F1F1F;
 }
 
 .bank-transfer-hint {
@@ -239,7 +239,7 @@
 }
 
 .bank-transfer-input:focus-within {
-  border-color: #141a17;
+  border-color: #1F1F1F;
 }
 
 .bank-transfer-input > span {
@@ -292,7 +292,7 @@
   height: 48px;
   border: 0;
   border-radius: 11px;
-  background: #141a17;
+  background: #1F1F1F;
   color: #fff;
   font-size: 14px;
   font-weight: 400;

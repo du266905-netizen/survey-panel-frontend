@@ -1,17 +1,17 @@
 /* The rail is page white; only the selected item carries the lime accent. */
 #root .business-workspace .business-workspace-rail {
   background: #FFFFFF !important;
-  border-right-color: #E5E3DD !important;
+  border-right-color: #E8E5E1 !important;
 }
 
 .business-workspace-rail .business-workspace-navitem:hover {
-  border-color: #E5E3DD !important;
+  border-color: #E8E5E1 !important;
   background: #FFFFFF !important;
 }
 
 .business-workspace-rail .business-workspace-navitem.is-active {
   border-color: transparent !important;
-  background: #FAF9F5 !important;
+  background: #F7F7F7 !important;
   color: #141413 !important;
 }
 
@@ -23,7 +23,7 @@
    need a readable white pill rather than a transparent row with a dark border. */
 .business-rail.business-workspace-rail .business-workspace-navitem.is-active {
   border-color: transparent !important;
-  background: #FAF9F5 !important;
+  background: #F7F7F7 !important;
   color: #141413 !important;
 }
 
@@ -95,7 +95,7 @@
   right: 0;
   bottom: 0;
   width: 1px;
-  background: #E5E3DD;
+  background: #E8E5E1;
 }
 
 #root .business-workspace .business-workspace-rail-head {

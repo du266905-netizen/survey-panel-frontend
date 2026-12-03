@@ -80,7 +80,7 @@
   padding: 0;
 }
 
-.business-topup-back:hover { background: #FAF9F5; }
+.business-topup-back:hover { background: #F7F7F7; }
 
 .business-topup-title {
   margin: 10px 0 0;
@@ -101,7 +101,7 @@
 
 .business-topup-section {
   margin-top: 26px;
-  border-top: 1px solid #E5E3DD;
+  border-top: 1px solid #E8E5E1;
   padding-top: 20px;
 }
 
@@ -124,7 +124,7 @@
 .business-topup-amount {
   display: grid;
   gap: 2px;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 10px;
   background: #FFFFFF;
   color: #141413;
@@ -159,7 +159,7 @@
   height: 42px;
   align-items: center;
   gap: 6px;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 10px;
   background: #FFFFFF;
   padding: 0 12px;
@@ -197,7 +197,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 10px;
   background: #FFFFFF;
   cursor: pointer;
@@ -215,9 +215,9 @@
   height: 34px;
   flex: 0 0 auto;
   place-items: center;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 50%;
-  background: #FAF9F5;
+  background: #F7F7F7;
   color: #141413;
 }
 
@@ -250,11 +250,11 @@
 /* The card row stays visible while the channel is closed, but reads as
    unavailable: muted copy, no hover, no radio. */
 .business-topup-method:disabled {
-  background: #FAF9F5;
+  background: #F7F7F7;
   cursor: not-allowed;
 }
 
-.business-topup-method:disabled:hover { border-color: #E5E3DD; }
+.business-topup-method:disabled:hover { border-color: #E8E5E1; }
 
 .business-topup-method:disabled .business-topup-method-copy strong { color: #8D948D; }
 
@@ -263,7 +263,7 @@
   color: #8D948D;
 }
 
-.business-topup-method:disabled .business-topup-radio { border-color: #E5E3DD; }
+.business-topup-method:disabled .business-topup-radio { border-color: #E8E5E1; }
 
 .business-topup-cardpanel { margin-top: 14px; }
 
@@ -274,7 +274,7 @@
   min-height: 0;
   flex-direction: column;
   gap: 18px;
-  border-left: 1px solid #E5E3DD;
+  border-left: 1px solid #E8E5E1;
   background: #FFFFFF;
   overflow-y: auto;
   padding: clamp(20px, 2.4vw, 28px) clamp(18px, 2.4vw, 28px) clamp(18px, 2.4vw, 24px);
@@ -295,7 +295,7 @@
   display: grid;
   gap: 10px;
   margin: 0;
-  border-top: 1px solid #E5E3DD;
+  border-top: 1px solid #E8E5E1;
   padding-top: 16px;
 }
 
@@ -327,7 +327,7 @@
 .business-topup-error {
   margin: 0;
   border-radius: 8px;
-  background: #FAF9F5;
+  background: #F7F7F7;
   color: #B42318;
   font-size: 13px;
   line-height: 1.5;
@@ -341,7 +341,7 @@
 .business-topup-secure {
   display: grid;
   gap: 10px;
-  border-top: 1px solid #E5E3DD;
+  border-top: 1px solid #E8E5E1;
   padding-top: 14px;
 }
 
@@ -364,7 +364,7 @@
   width: 42px;
   height: 28px;
   place-items: center;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 7px;
   background: #FFFFFF;
 }
@@ -394,9 +394,9 @@
 
 .business-topup-linkurl {
   margin: 0;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 10px;
-  background: #FAF9F5;
+  background: #F7F7F7;
   color: #141413;
   font: 400 12px var(--font-sans);
   overflow-wrap: anywhere;
@@ -448,7 +448,7 @@
 
 .business-topup-secondary {
   min-height: 40px;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   /* The account area squares its buttons (3px, forced by the theme); a pill
      next to that one would look like it came from another screen. */
   border-radius: 3px;
@@ -458,7 +458,7 @@
   font: 500 13px var(--font-sans);
 }
 
-.business-topup-secondary:hover { border-color: #141413; background: #FAF9F5; }
+.business-topup-secondary:hover { border-color: #141413; background: #F7F7F7; }
 
 /* Narrow: the options scroll, the order and its button stay pinned to the
    bottom of the sheet, the way a checkout band does on a laptop. */
@@ -478,7 +478,7 @@
   .business-topup-summary {
     flex: 0 0 auto;
     max-height: 46svh;
-    border-top: 1px solid #E5E3DD;
+    border-top: 1px solid #E8E5E1;
     border-left: 0;
     overflow-y: auto;
   }
@@ -516,7 +516,7 @@
   margin: 0 auto;
   grid-template-rows: auto;
   overflow: visible;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 14px;
   box-shadow: 0 10px 30px rgba(20, 20, 19, .05);
 }
@@ -554,7 +554,7 @@
   display: block;
   min-height: 0;
   justify-content: initial;
-  border-bottom: 1px solid #E5E3DD;
+  border-bottom: 1px solid #E8E5E1;
   padding: 0;
 }
 
@@ -592,7 +592,7 @@
 
 .business-topup-main,
 .business-topup-summary {
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 12px;
   background: #FFFFFF;
 }
@@ -625,7 +625,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
   gap: 0;
   overflow: hidden;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 14px;
   background: #FFFFFF;
   box-shadow: 0 28px 80px rgba(20, 20, 19, .24);
@@ -646,7 +646,7 @@
   overflow-y: auto;
   max-height: calc(100svh - 48px);
   border: 0;
-  border-left: 1px solid #E5E3DD;
+  border-left: 1px solid #E8E5E1;
   border-radius: 0;
 }
 
@@ -678,14 +678,14 @@
     flex: 0 0 auto;
     max-height: 46svh;
     overflow-y: auto;
-    border-top: 1px solid #E5E3DD;
+    border-top: 1px solid #E8E5E1;
     border-left: 0;
   }
 }
 
 .business-topup-modal .business-topup-summary {
   align-self: start;
-  background: #FAF9F5;
+  background: #F7F7F7;
 }
 
 /* Restore the original 1060px sheet: centred, two columns, white summary,
@@ -727,7 +727,7 @@
   align-self: auto;
   overflow-y: auto;
   border: 0;
-  border-left: 1px solid #E5E3DD;
+  border-left: 1px solid #E8E5E1;
   border-radius: 0;
   background: #FFFFFF;
 }
@@ -755,7 +755,7 @@
     flex: 0 0 auto;
     max-height: 46svh;
     overflow-y: auto;
-    border-top: 1px solid #E5E3DD;
+    border-top: 1px solid #E8E5E1;
     border-left: 0;
     background: #FFFFFF;
   }

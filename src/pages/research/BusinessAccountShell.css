@@ -91,8 +91,8 @@
  * the rest of the workspace, and the eyebrow that sat above every title is gone
  * (RULES §3). */
 .business-account-page .business-budget-planning-note {
-  border-color: #E5E3DD;
-  background: #FAF9F5;
+  border-color: #E8E5E1;
+  background: #F7F7F7;
   color: #5F6862;
 }
 
@@ -102,8 +102,8 @@
 
 .business-account-page .business-billing-empty-icon,
 .business-account-page .business-budget-empty-icon {
-  border-color: #E5E3DD;
-  background: #FAF9F5;
+  border-color: #E8E5E1;
+  background: #F7F7F7;
   color: #141413;
 }
 
@@ -125,17 +125,17 @@
 .business-account-page .business-account-details,
 .business-account-page .business-account-settings,
 .business-account-page .business-billing-card {
-  border-color: #E5E3DD;
+  border-color: #E8E5E1;
   background: #fff;
 }
 
 .business-account-page .business-account-details dl div {
-  border-color: #E5E3DD;
-  background: #FAF9F5;
+  border-color: #E8E5E1;
+  background: #F7F7F7;
 }
 
 .business-account-page .business-account-person > span {
-  background: #FAF9F5;
+  background: #F7F7F7;
   color: #141413;
 }
 
@@ -158,13 +158,13 @@
 
 .business-account-page .business-billing-empty-icon,
 .business-account-page .business-budget-row-icon {
-  background: #FAF9F5;
+  background: #F7F7F7;
   color: #141413;
 }
 
 /* The app shell paints a cream gradient behind every authenticated page, so a
    plain `background: #fff` on the section never won. These are id-scoped and
-   opaque: page white, cards white, edges #E5E3DD — nothing else. */
+   opaque: page white, cards white, edges #E8E5E1 — nothing else. */
 #root .business-account-page {
   background: #FFFFFF !important;
 }
@@ -172,17 +172,17 @@
 #root .business-account-page .business-account-details,
 #root .business-account-page .business-account-settings,
 #root .business-account-page .business-billing-card {
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   background: #FFFFFF !important;
 }
 
 #root .business-account-page .business-account-details dl div {
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   background: #FFFFFF !important;
 }
 
 #root .business-account-page .business-account-person > span {
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   background: #FFFFFF !important;
   color: #141413;
 }
@@ -210,7 +210,7 @@
   justify-content: center;
   gap: 8px;
   margin-bottom: 8px;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 8px;
   background: #FFFFFF;
   color: #141413;
@@ -218,7 +218,7 @@
   font: 500 13px var(--font-sans);
 }
 
-.business-account-team:hover { border-color: #141413; background: #FAF9F5; }
+.business-account-team:hover { border-color: #141413; background: #F7F7F7; }
 
 .business-account-fixed { margin: 12px 0 0; color: #8D948D; font-size: 11px; line-height: 1.6; }
 
@@ -228,7 +228,7 @@
   display: grid;
   gap: 8px;
   margin: 14px 0 18px;
-  border-top: 1px solid #E5E3DD;
+  border-top: 1px solid #E8E5E1;
   padding-top: 14px;
 }
 
@@ -242,7 +242,7 @@
   min-height: 34px;
   align-items: center;
   gap: 6px;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 8px;
   background: #FFFFFF;
   color: #141413;
@@ -270,7 +270,7 @@
   align-items: baseline;
   gap: 16px;
   border: 0;
-  border-top: 1px solid #E5E3DD;
+  border-top: 1px solid #E8E5E1;
   border-radius: 0;
   background: transparent !important;
   min-height: 0;
@@ -321,7 +321,7 @@
 
 .business-account-password form input {
   width: 100%;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 8px;
   background: #FFFFFF;
   color: #141413;
@@ -377,7 +377,7 @@
   flex: 0 0 72px !important;
   height: 72px !important;
   border: 0 !important;
-  border-bottom: 1px solid #e5e3dd !important;
+  border-bottom: 1px solid #E8E5E1 !important;
   box-sizing: border-box;
 }
 
@@ -385,5 +385,5 @@
 
 .business-account-page .business-account-pane > header {
   min-height: 72px;
-  border-bottom: 1px solid #e5e3dd !important;
+  border-bottom: 1px solid #E8E5E1 !important;
 }

@@ -65,7 +65,7 @@
   transition: background .18s ease, color .18s ease;
 }
 
-.business-tour-close:hover { background: #faf9f5; color: #141413; }
+.business-tour-close:hover { background: #F7F7F7; color: #141413; }
 .business-tour-close:focus-visible { outline: 2px solid #141413; outline-offset: 2px; }
 
 .business-tour-kicker {

@@ -46,7 +46,7 @@
   white-space: nowrap;
 }
 
-.business-invoice-status.is-void { border-color: #E5E3DD; background: #FAF9F5; color: #5F6862; }
+.business-invoice-status.is-void { border-color: #E8E5E1; background: #F7F7F7; color: #5F6862; }
 
 /* ---- document fields: the strip under the title, and the payment block ---- */
 
@@ -85,7 +85,7 @@
 
 .business-invoice-retry {
   margin-top: 14px;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 999px;
   background: #ffffff;
   color: #141413;
@@ -95,7 +95,7 @@
   padding: 0 18px;
 }
 
-.business-invoice-retry:hover { border-color: #141413; background: #FAF9F5; }
+.business-invoice-retry:hover { border-color: #141413; background: #F7F7F7; }
 
 .business-invoice-card { overflow: visible; }
 
@@ -108,7 +108,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
   gap: clamp(24px, 4vw, 64px);
   padding: clamp(22px, 3vw, 32px) clamp(20px, 3vw, 34px);
-  border-bottom: 1px solid #E5E3DD;
+  border-bottom: 1px solid #E8E5E1;
 }
 
 .business-invoice-billed { min-width: 0; }

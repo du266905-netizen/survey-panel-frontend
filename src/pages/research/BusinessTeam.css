@@ -14,7 +14,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  border-bottom: 1px solid #E5E3DD;
+  border-bottom: 1px solid #E8E5E1;
   padding: 12px clamp(16px, 4vw, 40px);
 }
 
@@ -33,7 +33,7 @@
   padding: 0;
 }
 
-.bt-icon:hover { border-color: #E5E3DD; background: #FAF9F5; }
+.bt-icon:hover { border-color: #E8E5E1; background: #F7F7F7; }
 
 .bt-body {
   max-width: 760px;
@@ -49,9 +49,9 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 10px;
-  background: #FAF9F5;
+  background: #F7F7F7;
   padding: 14px 16px;
 }
 
@@ -91,7 +91,7 @@
   display: grid;
   gap: 10px;
   margin-top: 28px;
-  border-top: 1px solid #E5E3DD;
+  border-top: 1px solid #E8E5E1;
   padding-top: 22px;
 }
 
@@ -106,7 +106,7 @@
 .bt-field input,
 .bt-field select {
   width: 100%;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 8px;
   background: #FFFFFF;
   color: #141413;
@@ -114,7 +114,7 @@
   padding: 10px 12px;
 }
 
-.bt-field input:disabled { background: #FAF9F5; color: #8D948D; }
+.bt-field input:disabled { background: #F7F7F7; color: #8D948D; }
 
 .bt-button {
   display: inline-flex;
@@ -122,7 +122,7 @@
   min-height: 38px;
   align-items: center;
   gap: 6px;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 8px;
   background: #FFFFFF;
   color: #141413;
@@ -173,9 +173,9 @@
 .bt-invite {
   display: grid;
   gap: 8px;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 10px;
-  background: #FAF9F5;
+  background: #F7F7F7;
   padding: 14px;
 }
 
@@ -189,7 +189,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 10px;
   padding: 12px 14px;
 }
@@ -203,7 +203,7 @@
   flex: 0 0 auto;
   place-items: center;
   border-radius: 50%;
-  background: #FAF9F5;
+  background: #F7F7F7;
   color: #5F6862;
 }
 
@@ -214,7 +214,7 @@
 .bt-member-main small { color: #8D948D; font-size: 11px; }
 
 .bt-role {
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 999px;
   color: #5F6862;
   font-size: 11px;
@@ -223,7 +223,7 @@
 }
 
 .bt-role-select {
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 8px;
   background: #FFFFFF;
   color: #141413;
@@ -243,7 +243,7 @@
 /* The team email cannot be edited here: it must not look like a live field. */
 .business-account-page .bt-field input.bt-input-locked,
 .bt-field input.bt-input-locked {
-  border-color: #E5E3DD !important;
+  border-color: #E8E5E1 !important;
   background: #F1F0EC !important;
   color: #8D948D !important;
   cursor: not-allowed;

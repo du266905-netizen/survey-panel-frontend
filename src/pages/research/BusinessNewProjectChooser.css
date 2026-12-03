@@ -1,9 +1,9 @@
 /* New-project chooser. Colours come from the workspace/public palette only:
-   ink #141a17, muted #5f6862, line rgba(20,26,23,.11), paper #fcfdfb,
+   ink #1F1F1F, muted #5f6862, line rgba(20,26,23,.11), paper #fcfdfb,
    hover #eef2ec. No warm-white or off-palette grey. */
 
 .business-project-modal--chooser {
-  --np-ink: #141a17;
+  --np-ink: #1F1F1F;
   --np-muted: #5f6862;
   --np-line: rgba(20, 26, 23, .11);
   --np-line-strong: rgba(20, 26, 23, .24);

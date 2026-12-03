@@ -13,7 +13,7 @@
 /* ---- palette ---- */
 
 .business-onboarding {
-  --proto-ink: #141a17;
+  --proto-ink: #1F1F1F;
   --proto-soft: #4a544d;
   --proto-muted: #5f6862;
   --proto-faint: #8d948d;
@@ -120,7 +120,7 @@
   --ap-radius: 12px;
   --ap-shadow: 0 1px 2px rgba(20, 26, 23, .04), 0 8px 22px rgba(20, 26, 23, .05);
   --business-ink: #17251f;
-  --business-forest: #141a17;
+  --business-forest: #1F1F1F;
   --business-paper: #f7f7f3;
   --business-muted: #64746b;
 }
@@ -130,7 +130,7 @@
 }
 
 /* The neutral accent needs its own hover: the base sheet lightens to a
-   green-black (#17251f), which reads as a different colour next to #141a17. */
+   green-black (#17251f), which reads as a different colour next to #1F1F1F. */
 .business-workspace .business-button:hover,
 .business-ai-brief-page .business-button:hover {
   border-color: #2b332f;
@@ -183,8 +183,8 @@
 
 /* the lead entry keeps the brand fill — the one accent, no lime */
 .business-workspace .business-dashboard-actions > button:first-child {
-  border-color: #141a17;
-  background: #141a17;
+  border-color: #1F1F1F;
+  background: #1F1F1F;
   color: rgba(255, 255, 255, .78);
 }
 
@@ -312,13 +312,13 @@
 .business-custom-request-page .business-workspace-rail > button:focus-visible {
   border-color: var(--ap-line);
   background: #ffffff;
-  color: #141a17;
+  color: #1F1F1F;
 }
 
 .business-workspace .business-workspace-rail > button.is-active,
 .business-custom-request-page .business-workspace-rail > button.is-active {
-  border-color: #141a17;
-  background: #141a17;
+  border-color: #1F1F1F;
+  background: #1F1F1F;
   color: #ffffff;
 }
 
@@ -363,14 +363,14 @@
   border: 1px solid var(--ap-line-2);
   border-radius: 8px;
   background: #ffffff;
-  color: #141a17;
+  color: #1F1F1F;
   font-weight: 650;
   padding: 7px 13px;
   transition: border-color .18s ease, background .18s ease;
 }
 
 .business-workspace .business-dashboard-grid header > button:hover {
-  border-color: #141a17;
+  border-color: #1F1F1F;
   background: #f4f6f3;
 }
 
@@ -432,7 +432,7 @@
 }
 
 .business-ai-brief-page .business-ai-composer:focus-within {
-  border-color: #141a17;
+  border-color: #1F1F1F;
   box-shadow: 0 0 0 3px rgba(23, 54, 42, .08);
 }
 
@@ -441,7 +441,7 @@
   border-radius: 8px;
   background: transparent;
   box-shadow: none;
-  color: #141a17;
+  color: #1F1F1F;
 }
 
 .business-ai-brief-page .business-ai-composer > textarea:focus {
@@ -450,9 +450,9 @@
 }
 
 .business-ai-brief-page .business-ai-composer > button {
-  border: 1px solid #141a17;
+  border: 1px solid #1F1F1F;
   border-radius: 10px;
-  background: #141a17;
+  background: #1F1F1F;
   color: #ffffff;
   box-shadow: none;
 }
@@ -503,7 +503,7 @@
   border-radius: 12px 12px 3px 12px;
   background: #ffffff;
   box-shadow: 0 1px 2px rgba(20, 26, 23, .04);
-  color: #141a17;
+  color: #1F1F1F;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
@@ -513,14 +513,14 @@
 }
 
 .business-ai-brief-page .business-ai-conversation-log .is-guide p {
-  color: #141a17;
+  color: #1F1F1F;
   font-size: 15.5px;
   line-height: 1.72;
 }
 
 .business-ai-brief-page .business-ai-guide-mark {
-  border: 1px solid #141a17;
-  background: #141a17;
+  border: 1px solid #1F1F1F;
+  background: #1F1F1F;
   color: #ffffff;
 }
 
@@ -558,7 +558,7 @@
   border: 1px solid var(--ap-line);
   border-radius: 10px;
   background: #ffffff;
-  color: #141a17;
+  color: #1F1F1F;
   cursor: pointer;
   font-family: var(--font-sans);
   padding: 13px 14px;
@@ -572,7 +572,7 @@
 }
 
 .business-ai-brief-page .business-ai-route-options > button.is-selected {
-  border-color: #141a17;
+  border-color: #1F1F1F;
   background: #f4f6f3;
 }
 
@@ -588,8 +588,8 @@
 }
 
 .business-ai-brief-page .business-ai-route-options > button.is-selected > i {
-  border-color: #141a17;
-  box-shadow: inset 0 0 0 4px #141a17;
+  border-color: #1F1F1F;
+  box-shadow: inset 0 0 0 4px #1F1F1F;
 }
 
 .business-ai-brief-page .business-ai-route-options > button > span {
@@ -706,7 +706,7 @@
 }
 
 .business-ai-brief-assistant > header strong {
-  color: #141a17;
+  color: #1F1F1F;
   font: 550 14px var(--font-sans);
   letter-spacing: -.01em;
 }
@@ -727,7 +727,7 @@
 .business-ai-brief-assistant > header button:hover {
   border-color: var(--ap-line);
   background: #ffffff;
-  color: #141a17;
+  color: #1F1F1F;
 }
 
 .business-ai-brief-assistant-actions {
@@ -760,11 +760,11 @@
 .business-ai-brief-assistant-actions > button:hover {
   border-color: var(--ap-line);
   background: #ffffff;
-  color: #141a17;
+  color: #1F1F1F;
 }
 
 .business-ai-brief-assistant-actions > button:hover > svg {
-  color: #141a17;
+  color: #1F1F1F;
 }
 
 .business-ai-brief-assistant-section {
@@ -815,7 +815,7 @@
 }
 
 .business-ai-brief-assistant-list > div.is-current .business-ai-brief-assistant-open {
-  color: #141a17;
+  color: #1F1F1F;
 }
 
 .business-ai-brief-assistant-open > strong {
@@ -878,7 +878,7 @@
 .business-ai-brief-page .business-ai-brief-panel-toggle:hover {
   border-color: var(--ap-line);
   background: #fafbf9;
-  color: #141a17;
+  color: #1F1F1F;
 }
 
 /* The rail (248) plus the panel (264) leaves too little for the conversation
@@ -1015,7 +1015,7 @@
 }
 
 .business-workspace-searchbar:focus-within {
-  border-color: #141a17;
+  border-color: #1F1F1F;
   box-shadow: 0 0 0 3px rgba(23, 54, 42, .08);
 }
 
@@ -1025,7 +1025,7 @@
   border: 0;
   outline: 0;
   background: transparent;
-  color: #141a17;
+  color: #1F1F1F;
   font: 500 13px var(--font-sans);
 }
 
@@ -1079,7 +1079,7 @@
 .business-ai-brief-page .business-ai-brief-tools .business-workspace-notification > button.is-open {
   border-color: var(--ap-line);
   background: #fafbf9;
-  color: #141a17;
+  color: #1F1F1F;
 }
 
 .business-workspace-topbar .business-workspace-notification > button > span,
@@ -4019,8 +4019,8 @@ main.business-custom-request-page .business-custom-intro-copy > div > button:fir
 .business-custom-request-page,
 .delivery-preview-page,
 .delivery-customer-page {
-  --rs-black: #141a17;
-  --rs-ink: #141a17;
+  --rs-black: #1F1F1F;
+  --rs-ink: #1F1F1F;
   --rs-body: #4a544d;
   --rs-mute: #5f6862;
   --rs-faint: #8d948d;
@@ -4684,7 +4684,7 @@ main.business-custom-request-page .business-custom-intro-copy > div > button:fir
   border: 2px solid #f1f4f0;
   border-radius: 50%;
   background: #0B2759;
-  color: #fffefa;
+  color: #FFFFFF;
   font-size: 8px;
   font-weight: 900;
 }
@@ -4930,7 +4930,7 @@ main.business-custom-request-page .business-custom-intro-copy > div > button:fir
   border: 1px solid transparent;
   border-radius: 999px;
   background: transparent;
-  color: #141a17;
+  color: #1F1F1F;
   padding: 6px;
 }
 
@@ -4944,7 +4944,7 @@ main.business-custom-request-page .business-custom-intro-copy > div > button:fir
 .business-onboarding-brand .business-language-picker > button[aria-expanded='true'] {
   border-color: rgba(20, 26, 23, .18);
   background: #fff;
-  color: #141a17;
+  color: #1F1F1F;
 }
 
 .business-onboarding-brand .business-language-picker-menu {
@@ -4955,7 +4955,7 @@ main.business-custom-request-page .business-custom-intro-copy > div > button:fir
   border: 1px solid rgba(20, 26, 23, .12);
   border-radius: 8px;
   background: #fff;
-  color: #141a17;
+  color: #1F1F1F;
   box-shadow: 0 18px 40px rgba(20, 26, 23, .16);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -4976,11 +4976,11 @@ main.business-custom-request-page .business-custom-intro-copy > div > button:fir
 .business-onboarding-brand .business-language-picker-menu > div > button:hover,
 .business-onboarding-brand .business-language-picker-menu > div > button:focus-visible {
   background: #e8ede5;
-  color: #141a17;
+  color: #1F1F1F;
 }
 
 .business-onboarding-brand .business-language-picker-menu > div > button.is-selected {
-  background: #141a17;
+  background: #1F1F1F;
   color: #fff;
 }
 .business-onboarding-rail-body { margin: auto 0; padding: clamp(24px, 4vw, 46px) 0; }
@@ -4988,7 +4988,7 @@ main.business-custom-request-page .business-custom-intro-copy > div > button:fir
 .business-onboarding-rail-lead {
   max-width: 330px;
   margin: 0 0 clamp(18px, 2.4vw, 28px);
-  color: #141a17;
+  color: #1F1F1F;
   font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 500;
@@ -5028,7 +5028,7 @@ main.business-custom-request-page .business-custom-intro-copy > div > button:fir
 .business-onboarding-rail-copy { display: grid; gap: 5px; }
 
 .business-onboarding-rail-copy > strong {
-  color: #141a17;
+  color: #1F1F1F;
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 600;
@@ -5105,7 +5105,7 @@ main.business-custom-request-page .business-custom-intro-copy > div > button:fir
   border: 1px solid rgba(20, 26, 23, .24);
   border-radius: 3px;
   background: #fff;
-  color: #141a17;
+  color: #1F1F1F;
   font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 700;
@@ -5117,8 +5117,8 @@ main.business-custom-request-page .business-custom-intro-copy > div > button:fir
 
 /* Filled buttons darken to ink rather than tinting, so every action on both
    surfaces answers the pointer the same way. */
-.business-onboarding-signin-button:hover { border-color: #141a17; background-color: #e8ede5; }
-.business-onboarding-signin-button:focus-visible { outline: 2px solid #141a17; outline-offset: 2px; }
+.business-onboarding-signin-button:hover { border-color: #1F1F1F; background-color: #e8ede5; }
+.business-onboarding-signin-button:focus-visible { outline: 2px solid #1F1F1F; outline-offset: 2px; }
 
 .business-onboarding-shell {
   display: flex;
@@ -5157,7 +5157,7 @@ main.business-custom-request-page .business-custom-intro-copy > div > button:fir
 
 .business-onboarding .business-onboarding-options button:hover,
 .business-onboarding .business-onboarding-options button.is-selected {
-  border-color: #141a17;
+  border-color: #1F1F1F;
   background: #e8ede5;
 }
 
@@ -5358,18 +5358,18 @@ main.business-custom-request-page .business-workspace-rail {
 }
 .business-onboarding .business-onboarding-progress > span { height: 2px; flex: 1; background: transparent; }
 .business-onboarding .business-onboarding-progress > span.is-done { background: rgba(20, 26, 23, .28); }
-.business-onboarding .business-onboarding-progress > span.is-current { background: #141a17; }
+.business-onboarding .business-onboarding-progress > span.is-current { background: #1F1F1F; }
 
 /* 顶部只有字标，单独一条；序号挪到眉标那一行的右端。 */
 .business-onboarding .business-onboarding-head { display: flex; align-items: center; justify-content: flex-start; margin-top: 0; }
 .business-onboarding .business-onboarding-head > img { display: block; width: auto; height: 30px; }
 .business-onboarding .business-onboarding-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 40px; }
 .business-onboarding .business-onboarding-count { color: #9a9a97; font-family: var(--font-sans); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: .14em; text-transform: uppercase; }
-.business-onboarding .business-onboarding-count strong { color: #141a17; font-weight: 600; }
+.business-onboarding .business-onboarding-count strong { color: #1F1F1F; font-weight: 600; }
 .business-onboarding .business-onboarding-count em { margin: 0 4px; font-style: normal; }
 
 .business-onboarding .business-onboarding-kicker { margin: 0; color: #9a9a97; font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: .14em; line-height: 1; text-transform: uppercase; }
-.business-onboarding .business-onboarding-dialog h1 { max-width: 680px; margin: 12px 0 0; color: #141a17; font-family: var(--font-serif); font-size: clamp(30px, 3vw, 38px); font-weight: 400; letter-spacing: -.028em; line-height: 1.12; }
+.business-onboarding .business-onboarding-dialog h1 { max-width: 680px; margin: 12px 0 0; color: #1F1F1F; font-family: var(--font-serif); font-size: clamp(30px, 3vw, 38px); font-weight: 400; letter-spacing: -.028em; line-height: 1.12; }
 /* 问号改小一号、换成无衬线并轻抬：衬线体 38px 那个钩会显得歪且重。
    和自定义问卷页 .business-custom-request-question-mark 同一套处理。 */
 .business-onboarding .business-onboarding-question-mark { display: inline-block; color: currentColor; font-family: var(--font-sans); font-size: 1em; font-weight: 400; font-style: normal; letter-spacing: 0; line-height: 1; margin-left: .02em; }
@@ -5402,7 +5402,7 @@ main.business-custom-request-page .business-workspace-rail {
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  color: #141a17;
+  color: #1F1F1F;
   cursor: pointer;
   font: inherit;
   padding: 17px 10px 17px 4px;
@@ -5413,9 +5413,9 @@ main.business-custom-request-page .business-workspace-rail {
 .business-onboarding .business-onboarding-dialog .business-onboarding-options button.is-selected { border-color: rgba(20, 26, 23, .12); background: rgba(20, 26, 23, .032); box-shadow: none; }
 
 .business-onboarding .business-onboarding-dialog .business-onboarding-option-icon { display: grid; width: 22px; height: 22px; grid-row: 1 / 3; grid-column: 1; place-items: center; background: transparent; color: #2a332d; }
-.business-onboarding .business-onboarding-dialog .business-onboarding-options strong { grid-row: 1; grid-column: 2; margin: 0; color: #141a17; font-family: var(--font-sans); font-size: 16px; font-weight: 400; letter-spacing: -.018em; line-height: 1.35; }
+.business-onboarding .business-onboarding-dialog .business-onboarding-options strong { grid-row: 1; grid-column: 2; margin: 0; color: #1F1F1F; font-family: var(--font-sans); font-size: 16px; font-weight: 400; letter-spacing: -.018em; line-height: 1.35; }
 .business-onboarding .business-onboarding-dialog .business-onboarding-options small { grid-row: 2; grid-column: 2; margin: 0; color: #5f6862; font-family: var(--font-sans); font-size: 13px; font-weight: 400; line-height: 1.5; }
-.business-onboarding .business-onboarding-dialog .business-onboarding-option-check { display: grid; width: 18px; height: 18px; grid-row: 1 / 3; grid-column: 3; place-items: center; color: #141a17; opacity: 0; transition: opacity .16s ease; }
+.business-onboarding .business-onboarding-dialog .business-onboarding-option-check { display: grid; width: 18px; height: 18px; grid-row: 1 / 3; grid-column: 3; place-items: center; color: #1F1F1F; opacity: 0; transition: opacity .16s ease; }
 .business-onboarding .business-onboarding-dialog .business-onboarding-options button.is-selected .business-onboarding-option-check { opacity: 1; }
 
 /* A failed save used to surface only in the page banner behind the scrim, which
@@ -5423,7 +5423,7 @@ main.business-custom-request-page .business-workspace-rail {
 .business-onboarding .business-onboarding-error { margin: 18px 0 0; color: #9b4b40; font-family: var(--font-sans); font-size: 13px; font-weight: 500; line-height: 1.5; }
 .business-onboarding .business-onboarding-dialog .business-onboarding-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 26px; padding-top: 0; }
 .business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-back { border: 0; background: transparent; color: #5f6862; cursor: pointer; font-family: var(--font-sans); font-size: 13px; font-weight: 500; padding: 12px 14px; }
-.business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-back:hover { color: #141a17; }
+.business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-back:hover { color: #1F1F1F; }
 .business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-next { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 3px; background: #0B2759; color: #14161a; cursor: pointer; font-family: var(--font-sans); font-size: 13px; font-weight: 500; letter-spacing: -.005em; padding: 0 18px; transition: background .16s ease, color .16s ease; }
 .business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-next:hover:not(:disabled) { background: #c9db10; }
 .business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-next:disabled { cursor: not-allowed; background: #f1f2ef; color: #a8adaf; }
@@ -5440,32 +5440,32 @@ main.business-custom-request-page .business-workspace-rail {
 }
 
 /* Workspace surfaces: page white; lime is only a selection accent. */
-.business-project-filter-empty { border: 1px solid #E5E3DD; border-radius: 12px; background: #FFFFFF; color: #5f6862; }
+.business-project-filter-empty { border: 1px solid #E8E5E1; border-radius: 12px; background: #FFFFFF; color: #5f6862; }
 .business-project-filter-empty svg { color: #8d948d; }
 .business-project-filter-empty strong { color: #141413; }
 
 /* Page surfaces stay white; selection is the only place lime appears. */
 .business-workspace .business-workspace-rail { background: #FFFFFF !important; }
-.business-workspace .business-project-list article { background: #FFFFFF !important; border-color: #E5E3DD !important; }
+.business-workspace .business-project-list article { background: #FFFFFF !important; border-color: #E8E5E1 !important; }
 
 /* Brief dialog and project menu: flat white sheet, same type as the editor. */
 #root .business-project-modal { background: rgba(20, 20, 19, .35); padding: 32px; }
-#root .business-brief-dialog { width: min(100%, 680px); margin: 8vh auto 32px; border: 1px solid #E5E3DD; border-radius: 16px; background: #FFFFFF; box-shadow: 0 24px 70px rgba(20, 20, 19, .18); padding: 32px; }
+#root .business-brief-dialog { width: min(100%, 680px); margin: 8vh auto 32px; border: 1px solid #E8E5E1; border-radius: 16px; background: #FFFFFF; box-shadow: 0 24px 70px rgba(20, 20, 19, .18); padding: 32px; }
 #root .business-brief-dialog > p.business-eyebrow { display: none; }
 #root .business-brief-dialog h2 { margin: 0 44px 0 0; color: #141413; font-family: var(--font-sans); font-size:28px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
 #root .business-brief-dialog > p { margin: 12px 0 0; color: #5f6862; font-size: 14px; line-height: 1.6; }
-#root .business-brief-dialog dl { gap: 10px; border-top: 1px solid #E5E3DD; border-bottom: 1px solid #E5E3DD; margin-top: 24px; padding: 18px 0; }
+#root .business-brief-dialog dl { gap: 10px; border-top: 1px solid #E8E5E1; border-bottom: 1px solid #E8E5E1; margin-top: 24px; padding: 18px 0; }
 #root .business-brief-dialog dl div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; }
 #root .business-brief-dialog dt,
 #root .business-brief-dialog section strong { color: #8d948d; font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; }
 #root .business-brief-dialog dd { margin: 0; color: #141413; font-size: 14px; font-weight: 400; line-height: 1.55; }
 #root .business-brief-dialog section p { color: #5f6862; font-size: 13px; }
-#root .business-brief-dialog-actions { border-top: 1px solid #E5E3DD; margin-top: 24px; padding-top: 16px; }
-#root .business-brief-dialog-actions > button { border: 1px solid #E5E3DD; border-radius: 8px; background: #FFFFFF; color: #141413; font-size: 13px; font-weight: 500; padding: 9px 14px; }
+#root .business-brief-dialog-actions { border-top: 1px solid #E8E5E1; margin-top: 24px; padding-top: 16px; }
+#root .business-brief-dialog-actions > button { border: 1px solid #E8E5E1; border-radius: 8px; background: #FFFFFF; color: #141413; font-size: 13px; font-weight: 500; padding: 9px 14px; }
 #root .business-brief-dialog-actions > .business-button { border-color: #141413; background: #000000; color: #FFFFFF; }
-#root .business-modal-close { border: 1px solid #E5E3DD; border-radius: 8px; color: #141413; }
+#root .business-modal-close { border: 1px solid #E8E5E1; border-radius: 8px; color: #141413; }
 
-#root .business-project-menu > div { border: 1px solid #E5E3DD; border-radius: 10px; background: #FFFFFF; box-shadow: 0 12px 32px rgba(20, 20, 19, .12); padding: 6px; }
+#root .business-project-menu > div { border: 1px solid #E8E5E1; border-radius: 10px; background: #FFFFFF; box-shadow: 0 12px 32px rgba(20, 20, 19, .12); padding: 6px; }
 #root .business-project-menu > div button { border-radius: 6px; color: #141413; font-size: 13px; font-weight: 500; }
 #root .business-project-menu > div button:hover { background: #F5F5F3; }
 
@@ -5475,7 +5475,7 @@ main.business-custom-request-page .business-workspace-rail {
 #root .business-projects-head h1 { margin: 8px 0 0; color: #141413; font-family: var(--font-impact) !important; font-size: 56px !important; font-weight: 400 !important; letter-spacing: -.03em !important; line-height: 1.06; font-optical-sizing: none !important; font-variation-settings: 'opsz' 16 !important; }
 #root .business-projects-head > div > p:last-child { color: #5f6862; font-weight: 400; }
 
-#root .business-start-card { background: #FFFFFF; border: 1px solid #E5E3DD; border-radius: 16px; box-shadow: none; }
+#root .business-start-card { background: #FFFFFF; border: 1px solid #E8E5E1; border-radius: 16px; box-shadow: none; }
 #root .business-start-card:hover { box-shadow: none; transform: none; }
 #root .business-start-icon { background: #F5F5F3; color: #141413; }
 #root .business-start-card > p { color: #8d948d; }
@@ -5484,9 +5484,9 @@ main.business-custom-request-page .business-workspace-rail {
 #root .business-start-card ul { color: #5f6862; }
 #root .business-start-card li::before { background: #000000; }
 
-#root .business-project-modal--chooser > section { background: #FFFFFF; border: 1px solid #E5E3DD; border-radius: 16px; box-shadow: none; }
+#root .business-project-modal--chooser > section { background: #FFFFFF; border: 1px solid #E8E5E1; border-radius: 16px; box-shadow: none; }
 #root .business-project-modal--chooser h2 { color: #141413; font-family: var(--font-sans); font-size:28px; font-weight: 600; letter-spacing: -.01em; }
-#root .business-chooser-grid button { background: #FFFFFF; border: 1px solid #E5E3DD; border-radius: 12px; }
+#root .business-chooser-grid button { background: #FFFFFF; border: 1px solid #E8E5E1; border-radius: 12px; }
 #root .business-chooser-grid button:hover { border-color: #141413; transform: none; }
 #root .business-chooser-grid strong { color: #141413; font-family: var(--font-sans); font-size: 22px; font-weight: 600; }
 #root .business-chooser-grid small,
@@ -5494,13 +5494,13 @@ main.business-custom-request-page .business-workspace-rail {
 #root .business-chooser-grid em { color: #141413; }
 
 #root .business-support-card,
-#root .business-support-steps { background: #FFFFFF; border: 1px solid #E5E3DD; }
+#root .business-support-steps { background: #FFFFFF; border: 1px solid #E8E5E1; }
 #root .business-support-art { background: #F5F5F3; }
 #root .business-project-list dt { color: #8d948d; font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; }
 #root .business-project-list dd { color: #141413; font-size: 14px; font-weight: 400; text-transform: none; }
 #root .business-project-list dl div { border-left: 0; padding-left: 0; }
-#root .business-project-list dl { gap: 10px; border-top: 1px solid #E5E3DD; padding-top: 16px; }
-#root .business-status { border: 1px solid #E5E3DD; background: #F5F5F3; color: #5f6862; font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; padding: 4px 9px; }
+#root .business-project-list dl { gap: 10px; border-top: 1px solid #E8E5E1; padding-top: 16px; }
+#root .business-status { border: 1px solid #E8E5E1; background: #F5F5F3; color: #5f6862; font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; padding: 4px 9px; }
 
 /* Research surfaces: no eyebrow labels above headings that already name the
    page or the card. Explanations stay as body copy, not as 9px capitals. */
@@ -5518,9 +5518,9 @@ main.business-custom-request-page .business-workspace-rail {
 #root .business-results-intro h1 { font-family: var(--font-impact); font-size: 56px; font-weight: 700; line-height: 1.06; letter-spacing: -.03em; }
 #root .business-project-list h2 { font-family: var(--font-sans); font-size: 16px; font-weight: 600; line-height: 1.35; }
 #root .business-questionnaire-hub-list h3 { font-size: 16px; }
-#root .business-questionnaire-card-preview { background: #F5F5F3; border: 1px solid #E5E3DD; }
+#root .business-questionnaire-card-preview { background: #F5F5F3; border: 1px solid #E8E5E1; }
 #root .business-questionnaire-card-preview-line,
-#root .business-questionnaire-card-preview-title { background: #E5E3DD; }
+#root .business-questionnaire-card-preview-title { background: #E8E5E1; }
 #root .business-custom-hero-copy h1 { font-family: var(--font-sans); font-size:28px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
 #root .business-custom-section h2,
 #root .business-custom-section-head h2 { font-family: var(--font-sans); font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
@@ -5557,7 +5557,7 @@ main.business-custom-request-page .business-workspace-rail {
 
 .business-funds-cardpanel {
   margin: 14px 0 4px;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 12px;
   background: #FFFFFF;
   padding: 16px;
@@ -5634,7 +5634,7 @@ main.business-custom-request-page .business-workspace-rail {
   letter-spacing: .04em;
 }
 
-.business-workspace .business-project-row:hover { background: #FAF9F5; }
+.business-workspace .business-project-row:hover { background: #F7F7F7; }
 
 .business-workspace .business-project-cell { min-width: 0; }
 
@@ -5791,7 +5791,7 @@ main.business-custom-request-page .business-workspace-rail {
   height: 100%;
   flex-direction: column;
   gap: 10px;
-  border: 1px solid #e5e3dd;
+  border: 1px solid #E8E5E1;
   border-radius: 12px;
   background: #ffffff;
   padding: 16px 18px 14px;
@@ -5867,7 +5867,7 @@ main.business-custom-request-page .business-workspace-rail {
   display: grid;
   gap: 2px;
   width: 190px;
-  border: 1px solid #e5e3dd;
+  border: 1px solid #E8E5E1;
   border-radius: 10px;
   background: #fff;
   box-shadow: 0 12px 30px rgba(20,20,19,.10);
@@ -5939,7 +5939,7 @@ main.business-custom-request-page .business-workspace-rail {
   margin-bottom: 6px;
   padding: 0 12px;
 }
-.business-workspace .business-project-card-cta:hover { background: #faf9f5; border-color: #141413; }
+.business-workspace .business-project-card-cta:hover { background: #F7F7F7; border-color: #141413; }
 .business-workspace .business-project-card-cta:disabled { opacity: .6; cursor: default; }
 
 .business-workspace .business-project-card-row {

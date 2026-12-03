@@ -90,10 +90,10 @@ p.business-billing-intro {
   width: 38px;
   height: 38px;
   place-items: center;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 50%;
-  background: #FAF9F5;
-  color: #315f49;
+  background: #F7F7F7;
+  color: #141413;
 }
 
 .business-billing-empty p {
@@ -141,7 +141,7 @@ p.business-billing-intro {
   cursor: pointer;
 }
 
-.business-billing-month > button:hover { border-color: #141413; background: #FAF9F5; }
+.business-billing-month > button:hover { border-color: #141413; background: #F7F7F7; }
 
 .business-billing-note {
   margin: 0;
@@ -169,13 +169,13 @@ p.business-billing-intro {
   text-align: left;
   text-transform: uppercase;
   padding: 10px 12px 10px 0;
-  border-bottom: 1px solid #E5E3DD;
+  border-bottom: 1px solid #E8E5E1;
 }
 
 .business-billing-table td {
   color: #141413;
   padding: 12px 12px 12px 0;
-  border-bottom: 1px solid #E5E3DD;
+  border-bottom: 1px solid #E8E5E1;
   vertical-align: middle;
 }
 
@@ -188,7 +188,7 @@ p.business-billing-intro {
 /* ---- a failed list can be retried; a long list can be extended ---- */
 
 .business-billing-retry {
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 999px;
   background: #ffffff;
   color: #141413;
@@ -198,7 +198,7 @@ p.business-billing-intro {
   padding: 0 16px;
 }
 
-.business-billing-retry:hover { border-color: #141413; background: #FAF9F5; }
+.business-billing-retry:hover { border-color: #141413; background: #F7F7F7; }
 
 .business-billing-more {
   display: flex;
@@ -207,7 +207,7 @@ p.business-billing-intro {
 }
 
 .business-billing-more > button {
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 999px;
   background: #ffffff;
   color: #141413;
@@ -217,7 +217,7 @@ p.business-billing-intro {
   padding: 0 16px;
 }
 
-.business-billing-more > button:hover { border-color: #141413; background: #FAF9F5; }
+.business-billing-more > button:hover { border-color: #141413; background: #F7F7F7; }
 
 .business-billing-more > button:disabled { opacity: .45; cursor: not-allowed; }
 

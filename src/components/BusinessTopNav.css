@@ -7,7 +7,7 @@
   top: 0;
   z-index: 120;
   background: #FFFFFF;
-  border-bottom: 1px solid #E5E3DD;
+  border-bottom: 1px solid #E8E5E1;
 }
 
 .business-topnav-inner {
@@ -64,7 +64,7 @@
 
 .business-topnav-link:hover,
 .business-topnav-group.is-open > .business-topnav-link {
-  background: #FAF9F5;
+  background: #F7F7F7;
   color: #141413;
 }
 
@@ -87,7 +87,7 @@
   left: 0;
   min-width: 238px;
   padding: 6px;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 9px;
   background: #FFFFFF;
   box-shadow: 0 18px 44px rgba(20, 20, 19, .12);
@@ -136,7 +136,7 @@
 }
 
 .business-topnav-menu button:hover {
-  background: #FAF9F5;
+  background: #F7F7F7;
   color: #141413;
 }
 
@@ -172,7 +172,7 @@
   height: 38px;
   place-items: center;
   overflow: hidden;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 50%;
   background: #000000;
   color: #FFFFFF;
@@ -198,7 +198,7 @@
   min-width: 220px;
   gap: 5px;
   padding: 10px;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 9px;
   background: #FFFFFF;
   box-shadow: 0 18px 44px rgba(20, 20, 19, .12);
@@ -233,7 +233,7 @@
 }
 
 .business-topnav-account-menu button:hover {
-  background: #FAF9F5;
+  background: #F7F7F7;
   color: #141413;
 }
 
@@ -250,8 +250,8 @@
 
 .business-topnav-actions .business-workspace-notification > button:hover,
 .business-topnav-actions .business-workspace-notification > button.is-open {
-  border-color: #E5E3DD;
-  background: #FAF9F5;
+  border-color: #E8E5E1;
+  background: #F7F7F7;
   color: #141413;
 }
 
@@ -325,7 +325,7 @@
   max-height: min(360px, calc(100svh - 100px));
   grid-template-rows: auto minmax(0, 1fr);
   overflow: hidden;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 9px;
   background: #FFFFFF;
   box-shadow: 0 16px 38px rgba(20, 20, 19, .12);
@@ -366,7 +366,7 @@
 
 .business-language-picker-menu > div > button:hover,
 .business-language-picker-menu > div > button:focus-visible {
-  background: #FAF9F5;
+  background: #F7F7F7;
   color: #141413;
   outline: 0;
 }
@@ -411,8 +411,8 @@
 #root .business-topnav-actions .business-language-picker > button:hover,
 #root .business-topnav-actions .business-language-picker > button:focus-visible,
 #root .business-topnav-actions .business-language-picker > button[aria-expanded='true'] {
-  border-color: #E5E3DD;
-  background: #FAF9F5;
+  border-color: #E8E5E1;
+  background: #F7F7F7;
   color: #141413;
 }
 
@@ -441,7 +441,7 @@
 
 .business-topnav.is-condensed {
   width: min(1200px, calc(100% - 80px));
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   box-shadow: 0 14px 36px rgba(20, 20, 19, .1);
 }
 
@@ -584,7 +584,7 @@
   min-height: 96px;
   align-items: center;
   gap: 12px;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 11px;
   background: #FFFFFF;
   cursor: pointer;
@@ -677,7 +677,7 @@
 .business-ai-prompt {
   margin: 0 0 20px;
   padding: 22px 24px 20px;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 14px;
   background: #FFFFFF;
   box-shadow: 0 10px 28px rgba(20, 20, 19, .04);
@@ -775,9 +775,9 @@
 }
 
 .business-ai-prompt-chips button {
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 6px;
-  background: #FAF9F5;
+  background: #F7F7F7;
   color: #5F6862;
   cursor: pointer;
   font: 400 12px/1.4 var(--font-sans);

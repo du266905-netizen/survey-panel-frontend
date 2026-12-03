@@ -2,7 +2,7 @@
    aligned with the content column above it. White, like the page — the band
    above it already ends on a photograph. */
 .business-workspace-footer {
-  border-top: 1px solid #E5E3DD;
+  border-top: 1px solid #E8E5E1;
   background: #FFFFFF;
   color: #5F6862;
 }
@@ -69,7 +69,7 @@
   width: 38px;
   height: 38px;
   place-items: center;
-  border: 1px solid #E5E3DD;
+  border: 1px solid #E8E5E1;
   border-radius: 50%;
   background: #FFFFFF;
   color: #141413;
@@ -80,7 +80,7 @@
 
 .business-workspace-footer-top:hover {
   border-color: #141413;
-  background: #FAF9F5;
+  background: #F7F7F7;
 }
 
 @media (max-width: 760px) {
