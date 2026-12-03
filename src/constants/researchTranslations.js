@@ -1496,7 +1496,6 @@ export const workspaceUiTranslations = {
     balanceLabel: 'Saldo',
     customAmount: 'Andet beløb',
     customAmountPlaceholder: 'Indtast et beløb',
-    alipayUnavailable: 'Alipay er ikke tilgængelig endnu.',
     paymentFailed: 'Betalingen kunne ikke startes. Prøv igen.'
   },
   'de': {
@@ -1534,7 +1533,6 @@ export const workspaceUiTranslations = {
     balanceLabel: 'Guthaben',
     customAmount: 'Eigener Betrag',
     customAmountPlaceholder: 'Betrag eingeben',
-    alipayUnavailable: 'Alipay ist noch nicht verfügbar.',
     paymentFailed: 'Die Zahlung konnte nicht gestartet werden. Bitte erneut versuchen.'
   },
   'en-GB': {
@@ -1572,7 +1570,6 @@ export const workspaceUiTranslations = {
     balanceLabel: 'Balance',
     customAmount: 'Custom',
     customAmountPlaceholder: 'Enter an amount',
-    alipayUnavailable: 'Alipay is not available yet.',
     paymentFailed: 'We could not start this payment. Please try again.'
   },
   'en-US': {
@@ -1610,7 +1607,6 @@ export const workspaceUiTranslations = {
     balanceLabel: 'Balance',
     customAmount: 'Custom',
     customAmountPlaceholder: 'Enter an amount',
-    alipayUnavailable: 'Alipay is not available yet.',
     paymentFailed: 'We could not start this payment. Please try again.'
   },
   'es': {
@@ -1648,7 +1644,6 @@ export const workspaceUiTranslations = {
     balanceLabel: 'Saldo',
     customAmount: 'Otro importe',
     customAmountPlaceholder: 'Introduce un importe',
-    alipayUnavailable: 'Alipay aún no está disponible.',
     paymentFailed: 'No se pudo iniciar este pago. Inténtalo de nuevo.'
   },
   'fi': {
@@ -1686,7 +1681,6 @@ export const workspaceUiTranslations = {
     balanceLabel: 'Saldo',
     customAmount: 'Muu summa',
     customAmountPlaceholder: 'Syötä summa',
-    alipayUnavailable: 'Alipay ei ole vielä käytettävissä.',
     paymentFailed: 'Maksua ei voitu aloittaa. Yritä uudelleen.'
   },
   'fr': {
@@ -1724,7 +1718,6 @@ export const workspaceUiTranslations = {
     balanceLabel: 'Solde',
     customAmount: 'Autre montant',
     customAmountPlaceholder: 'Saisir un montant',
-    alipayUnavailable: 'Alipay n\'est pas encore disponible.',
     paymentFailed: 'Impossible de lancer ce paiement. Veuillez réessayer.'
   },
   'it': {
@@ -1762,7 +1755,6 @@ export const workspaceUiTranslations = {
     balanceLabel: 'Saldo',
     customAmount: 'Altro importo',
     customAmountPlaceholder: 'Inserisci un importo',
-    alipayUnavailable: 'Alipay non è ancora disponibile.',
     paymentFailed: 'Non è stato possibile avviare il pagamento. Riprova.'
   },
   'ja': {
@@ -1800,7 +1792,6 @@ export const workspaceUiTranslations = {
     balanceLabel: '残高',
     customAmount: 'その他',
     customAmountPlaceholder: '金額を入力',
-    alipayUnavailable: 'Alipayはまだご利用いただけません。',
     paymentFailed: '支払いを開始できませんでした。もう一度お試しください。'
   },
   'ko': {
@@ -1838,7 +1829,6 @@ export const workspaceUiTranslations = {
     balanceLabel: '잔액',
     customAmount: '직접 입력',
     customAmountPlaceholder: '금액 입력',
-    alipayUnavailable: 'Alipay를 아직 사용할 수 없습니다.',
     paymentFailed: '결제를 시작하지 못했습니다. 다시 시도해 주세요.'
   },
   'nl': {
@@ -1876,7 +1866,6 @@ export const workspaceUiTranslations = {
     balanceLabel: 'Saldo',
     customAmount: 'Eigen bedrag',
     customAmountPlaceholder: 'Bedrag invoeren',
-    alipayUnavailable: 'Alipay is nog niet beschikbaar.',
     paymentFailed: 'Deze betaling kon niet worden gestart. Probeer het opnieuw.'
   },
   'no': {
@@ -1914,7 +1903,6 @@ export const workspaceUiTranslations = {
     balanceLabel: 'Saldo',
     customAmount: 'Annet beløp',
     customAmountPlaceholder: 'Skriv inn et beløp',
-    alipayUnavailable: 'Alipay er ikke tilgjengelig ennå.',
     paymentFailed: 'Betalingen kunne ikke startes. Prøv igjen.'
   },
   'pt': {
@@ -1952,7 +1940,6 @@ export const workspaceUiTranslations = {
     balanceLabel: 'Saldo',
     customAmount: 'Outro montante',
     customAmountPlaceholder: 'Introduza um montante',
-    alipayUnavailable: 'O Alipay ainda não está disponível.',
     paymentFailed: 'Não foi possível iniciar este pagamento. Tente novamente.'
   },
   'ru': {
@@ -1990,7 +1977,6 @@ export const workspaceUiTranslations = {
     balanceLabel: 'Баланс',
     customAmount: 'Другая сумма',
     customAmountPlaceholder: 'Введите сумму',
-    alipayUnavailable: 'Alipay пока недоступен.',
     paymentFailed: 'Не удалось начать платёж. Попробуйте ещё раз.'
   },
   'sv': {
@@ -2028,7 +2014,6 @@ export const workspaceUiTranslations = {
     balanceLabel: 'Saldo',
     customAmount: 'Annat belopp',
     customAmountPlaceholder: 'Ange ett belopp',
-    alipayUnavailable: 'Alipay är inte tillgängligt ännu.',
     paymentFailed: 'Betalningen kunde inte startas. Försök igen.'
   },
   'tr': {
@@ -2066,7 +2051,6 @@ export const workspaceUiTranslations = {
     balanceLabel: 'Bakiye',
     customAmount: 'Diğer tutar',
     customAmountPlaceholder: 'Tutar girin',
-    alipayUnavailable: 'Alipay henüz kullanılamıyor.',
     paymentFailed: 'Bu ödeme başlatılamadı. Lütfen tekrar deneyin.'
   },
   'zh-CN': {
@@ -2104,7 +2088,6 @@ export const workspaceUiTranslations = {
     balanceLabel: '余额',
     customAmount: '自定义',
     customAmountPlaceholder: '输入金额',
-    alipayUnavailable: '支付宝暂不可用。',
     paymentFailed: '无法发起支付，请重试。'
   },
   'zh-Hant': {
@@ -2142,7 +2125,6 @@ export const workspaceUiTranslations = {
     balanceLabel: '餘額',
     customAmount: '自訂',
     customAmountPlaceholder: '輸入金額',
-    alipayUnavailable: '支付寶尚未開放。',
     paymentFailed: '無法發起付款，請重試。'
   },
 };
@@ -8941,7 +8923,6 @@ export const workspaceStaticTranslations = {
       paypal: 'PayPal',
       card: 'Credit or debit card',
       crypto: 'Kryptovaluta',
-      alipay: 'Alipay'
     },
     picker: {
       chooseLanguage: 'Vælg sprog',
@@ -9014,7 +8995,6 @@ export const workspaceStaticTranslations = {
       paypal: 'PayPal',
       card: 'Credit or debit card',
       crypto: 'Kryptowährung',
-      alipay: 'Alipay'
     },
     picker: {
       chooseLanguage: 'Sprache wählen',
@@ -9087,7 +9067,6 @@ export const workspaceStaticTranslations = {
       paypal: 'PayPal',
       card: 'Credit or debit card',
       crypto: 'Cryptocurrency',
-      alipay: 'Alipay'
     },
     picker: {
       chooseLanguage: 'Choose language',
@@ -9160,7 +9139,6 @@ export const workspaceStaticTranslations = {
       paypal: 'PayPal',
       card: 'Credit or debit card',
       crypto: 'Cryptocurrency',
-      alipay: 'Alipay'
     },
     picker: {
       chooseLanguage: 'Choose language',
@@ -9233,7 +9211,6 @@ export const workspaceStaticTranslations = {
       paypal: 'PayPal',
       card: 'Credit or debit card',
       crypto: 'Criptomoneda',
-      alipay: 'Alipay'
     },
     picker: {
       chooseLanguage: 'Elegir idioma',
@@ -9306,7 +9283,6 @@ export const workspaceStaticTranslations = {
       paypal: 'PayPal',
       card: 'Credit or debit card',
       crypto: 'Kryptovaluutta',
-      alipay: 'Alipay'
     },
     picker: {
       chooseLanguage: 'Valitse kieli',
@@ -9379,7 +9355,6 @@ export const workspaceStaticTranslations = {
       paypal: 'PayPal',
       card: 'Credit or debit card',
       crypto: 'Cryptomonnaie',
-      alipay: 'Alipay'
     },
     picker: {
       chooseLanguage: 'Choisir la langue',
@@ -9452,7 +9427,6 @@ export const workspaceStaticTranslations = {
       paypal: 'PayPal',
       card: 'Credit or debit card',
       crypto: 'Criptovaluta',
-      alipay: 'Alipay'
     },
     picker: {
       chooseLanguage: 'Scegli la lingua',
@@ -9525,7 +9499,6 @@ export const workspaceStaticTranslations = {
       paypal: 'PayPal',
       card: 'Credit or debit card',
       crypto: '暗号資産',
-      alipay: 'Alipay'
     },
     picker: {
       chooseLanguage: '言語を選択',
@@ -9598,7 +9571,6 @@ export const workspaceStaticTranslations = {
       paypal: 'PayPal',
       card: 'Credit or debit card',
       crypto: '암호화폐',
-      alipay: 'Alipay'
     },
     picker: {
       chooseLanguage: '언어 선택',
@@ -9671,7 +9643,6 @@ export const workspaceStaticTranslations = {
       paypal: 'PayPal',
       card: 'Credit or debit card',
       crypto: 'Cryptocurrency',
-      alipay: 'Alipay'
     },
     picker: {
       chooseLanguage: 'Taal kiezen',
@@ -9744,7 +9715,6 @@ export const workspaceStaticTranslations = {
       paypal: 'PayPal',
       card: 'Credit or debit card',
       crypto: 'Kryptovaluta',
-      alipay: 'Alipay'
     },
     picker: {
       chooseLanguage: 'Velg språk',
@@ -9817,7 +9787,6 @@ export const workspaceStaticTranslations = {
       paypal: 'PayPal',
       card: 'Credit or debit card',
       crypto: 'Criptomoeda',
-      alipay: 'Alipay'
     },
     picker: {
       chooseLanguage: 'Escolher idioma',
@@ -9890,7 +9859,6 @@ export const workspaceStaticTranslations = {
       paypal: 'PayPal',
       card: 'Credit or debit card',
       crypto: 'Криптовалюта',
-      alipay: 'Alipay'
     },
     picker: {
       chooseLanguage: 'Выбрать язык',
@@ -9963,7 +9931,6 @@ export const workspaceStaticTranslations = {
       paypal: 'PayPal',
       card: 'Credit or debit card',
       crypto: 'Kryptovaluta',
-      alipay: 'Alipay'
     },
     picker: {
       chooseLanguage: 'Välj språk',
@@ -10036,7 +10003,6 @@ export const workspaceStaticTranslations = {
       paypal: 'PayPal',
       card: 'Credit or debit card',
       crypto: 'Kripto para',
-      alipay: 'Alipay'
     },
     picker: {
       chooseLanguage: 'Dil seçin',
@@ -10109,7 +10075,6 @@ export const workspaceStaticTranslations = {
       paypal: 'PayPal',
       card: 'Credit or debit card',
       crypto: '加密货币',
-      alipay: '支付宝'
     },
     picker: {
       chooseLanguage: '选择语言',
@@ -10182,7 +10147,6 @@ export const workspaceStaticTranslations = {
       paypal: 'PayPal',
       card: 'Credit or debit card',
       crypto: '加密貨幣',
-      alipay: '支付寶'
     },
     picker: {
       chooseLanguage: '選擇語言',

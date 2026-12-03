@@ -929,14 +929,8 @@ export const getBusinessAccountBalance = async () => {
   return response.data;
 };
 
-/* --- Balance top-up: two independent payment lines -------------------------
- * Alipay (AI 网页应用收款) and crypto (Cryptomus) are separate backends lines.
- * Both create a recharge order and hand back a checkout URL to redirect to. */
-
-export const getAlipayCapability = async () => {
-  const response = await apiClient.get('/api/business/account/alipay/capability');
-  return response.data;
-};
+/* --- Balance top-up: the crypto line (Cryptomus) ---------------------------
+ * Creates a recharge order and hands back a checkout URL to redirect to. */
 
 /* PayPal balance top-up. The create call is the only browser-initiated order:
  * it must carry the caller-generated idempotency key. The return call sends

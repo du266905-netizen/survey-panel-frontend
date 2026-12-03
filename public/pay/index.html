@@ -20,7 +20,6 @@
     /* provider brand colours */
     --paypal-deep:#003087;
     --paypal-light:#009cde;
-    --alipay:#1677ff;
     --btc:#f7931a;
     --usdt:#26a17b;
   }
@@ -38,8 +37,6 @@
   .mark-bank{background:var(--gi-ground);color:var(--gi-ink)}
   .mark-paypal{background:#fff;border:1px solid var(--gi-line)}
   .paypal-word{font-weight:700;font-style:italic;font-size:15px;letter-spacing:-.03em;line-height:1}
-  .mark-alipay{background:var(--alipay);color:#fff}
-  .alipay-glyph{font-size:21px;font-weight:600;line-height:1;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",var(--gi-sans)}
   .mark-coins{background:var(--gi-ground);gap:2px;display:flex;align-items:center;justify-content:center}
   .coin{display:grid;place-items:center;width:22px;height:22px;border-radius:999px;color:#fff;font-weight:700;font-size:12px;line-height:1}
   .coin-btc{background:var(--btc)}
@@ -146,21 +143,6 @@
         </a>
       </li>
 
-      <!-- Alipay -->
-      <li>
-        <a href="#" data-method="alipay"
-           class="gi-card gi-method flex items-center gap-4 px-4 py-4 sm:px-5">
-          <!-- Logo slot: swap this span for <img src="/pay/alipay.svg" alt="" class="mark"> when the asset lands. -->
-          <span class="mark mark-alipay" aria-hidden="true">
-            <span class="alipay-glyph">&#25903;</span>
-          </span>
-          <span class="min-w-0 flex-1">
-            <span class="block text-[15px] font-medium">Alipay</span>
-            <span class="mt-0.5 block text-[13px] leading-snug text-[color:var(--gi-muted)]">Convenient if you also operate in or with China.</span>
-          </span>
-          <svg class="shrink-0 text-[color:var(--gi-muted)]" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-        </a>
-      </li>
 
     </ul>
   </section>

@@ -190,7 +190,7 @@ export default function BusinessAddFundsModal({ open, onClose }) {
             <span className="business-funds-route-go" aria-hidden="true">{cardOpen ? '⌃' : '›'}</span>
           </button>
           ) : null}
-          {/* Crypto, Alipay and PayPal are wired: each creates a recharge
+          {/* Crypto and PayPal are wired: each creates a recharge
               order and hands off to the provider cashier. Bank transfer and
               card are still placeholders. */}
           <button
