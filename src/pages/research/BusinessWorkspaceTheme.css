@@ -1647,9 +1647,9 @@
   --rs-card: #ffffff;
   --rs-sunken: #f5f5f3;
   --rs-chip: #eeeeec;
-  --rs-lime: #0B2759;
-  --rs-lime-deep: #c9db10;
-  --rs-lime-soft: #f3f8d2;
+  --rs-lime: #141413;
+  --rs-lime-deep: #000000;
+  --rs-lime-soft: #F7F7F7;
   --rs-r-xl: 24px;
   --rs-r-lg: 20px;
   --rs-r-md: 16px;
@@ -2887,7 +2887,7 @@ main.business-ai-brief-page {
   border: 0;
   border-radius: 3px;
   background: var(--rs-lime);
-  color: #14161a;
+  color: #FFFFFF;
   cursor: pointer;
   font: 500 14.5px var(--font-sans);
   letter-spacing: -.005em;
@@ -2996,7 +2996,7 @@ main.business-ai-brief-page {
   border: 0;
   border-radius: 3px;
   background: var(--rs-lime);
-  color: #14161a;
+  color: #FFFFFF;
   font: 500 14px var(--font-sans);
   padding: 0 20px;
 }
@@ -3240,7 +3240,7 @@ main.business-ai-brief-page {
 .business-builder .business-builder-header .business-builder-publish {
   border-color: var(--rs-lime);
   background: var(--rs-lime);
-  color: #14161a;
+  color: #FFFFFF;
 }
 
 .business-builder .business-builder-header .business-builder-publish:hover {
@@ -4845,7 +4845,7 @@ main.business-custom-request-page .business-custom-intro-copy > div > button:fir
 .business-avatar-crop-panel > footer button.is-primary {
   border-color: transparent;
   background: var(--rs-lime);
-  color: #14161a;
+  color: #FFFFFF;
   font-weight: 600;
 }
 .business-avatar-crop-panel > footer button.is-primary:hover:not(:disabled) {
