@@ -123,7 +123,7 @@
 .product-pricing-page .pp-section-list h2 {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 32px;
+  font-size:28px;
   font-weight: 400;
   letter-spacing: -.02em;
   line-height: 1.15;
@@ -154,7 +154,7 @@
 /* Phones: the clamp floor breaks 概念、包装 in half. One step down, keep the
    breaks on the 、. */
 @media (max-width: 600px) {
-  .product-pricing-page .pp-title { font-size: 32px; line-height: 1.16; word-break: keep-all; }
+  .product-pricing-page .pp-title { font-size:28px; line-height: 1.16; word-break: keep-all; }
 }
 
 /* ---- closing greeting --------------------------------------------------- */
