@@ -387,3 +387,15 @@
   min-height: 72px;
   border-bottom: 1px solid #E8E5E1 !important;
 }
+
+/* 2026-12-03：账户页主按钮黑底白字，悬浮只加深不换色（原来会变荧光黄）。 */
+.business-account-page .business-button {
+  background: #141413 !important;
+  border-color: #141413 !important;
+  color: #FFFFFF !important;
+}
+.business-account-page .business-button:hover:not(:disabled) {
+  background: #000000 !important;
+  border-color: #000000 !important;
+  color: #FFFFFF !important;
+}
