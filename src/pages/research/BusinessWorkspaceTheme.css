@@ -4399,16 +4399,16 @@ main.business-custom-request-page .business-custom-intro-copy > div > button:fir
    The scale is now:
 
      9.5  micro    status chips
-     11   label    uppercase eyebrows, field labels
+     11   label    eyebrows, field labels
      12   menu     navigation dropdowns
      13   UI       buttons, inputs, small print, table values
      14   body     prose, row titles, row bodies
      16   section  section headings inside a page
-     22   panel    dialog and panel titles, standfirst paragraphs
-     32   article  article and document titles — 600 only
-     38   page     page titles
-     56   figure   the four figures — the only large thing on a page
-     80   display  largest homepage title (italic display)
+     22   panel    dialog and panel titles
+     28   article  article and document titles — 600 only
+     38   page     page titles, long passages, closing statements — 400
+     56   figure   large statements
+     80   display  largest homepage title
 
    The 80 step was authorised by the user on 2026-10-19 for the single largest
    homepage title only; 38 / 56 remain the page / figure steps. Anything not
@@ -5446,7 +5446,7 @@ main.business-custom-request-page .business-workspace-rail {
 #root .business-project-modal { background: rgba(20, 20, 19, .35); padding: 32px; }
 #root .business-brief-dialog { width: min(100%, 680px); margin: 8vh auto 32px; border: 1px solid #E5E3DD; border-radius: 16px; background: #FFFFFF; box-shadow: 0 24px 70px rgba(20, 20, 19, .18); padding: 32px; }
 #root .business-brief-dialog > p.business-eyebrow { display: none; }
-#root .business-brief-dialog h2 { margin: 0 44px 0 0; color: #141413; font-family: var(--font-sans); font-size: 32px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
+#root .business-brief-dialog h2 { margin: 0 44px 0 0; color: #141413; font-family: var(--font-sans); font-size:28px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
 #root .business-brief-dialog > p { margin: 12px 0 0; color: #5f6862; font-size: 14px; line-height: 1.6; }
 #root .business-brief-dialog dl { gap: 10px; border-top: 1px solid #E5E3DD; border-bottom: 1px solid #E5E3DD; margin-top: 24px; padding: 18px 0; }
 #root .business-brief-dialog dl div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; }
@@ -5466,7 +5466,7 @@ main.business-custom-request-page .business-workspace-rail {
 /* Sweep: page titles, start cards, chooser and support surfaces leave the
    cream/green palette; sans type throughout, lime only for the primary CTA. */
 #root .business-workspace { background: #FFFFFF; }
-#root .business-projects-head h1 { margin: 8px 0 0; color: #141413; font-family: var(--font-impact) !important; font-size: 56px !important; font-weight: 500 !important; letter-spacing: -.03em !important; line-height: 1.06; }
+#root .business-projects-head h1 { margin: 8px 0 0; color: #141413; font-family: var(--font-impact) !important; font-size: 56px !important; font-weight: 700 !important; letter-spacing: -.03em !important; line-height: 1.06; }
 #root .business-projects-head > div > p:last-child { color: #5f6862; font-weight: 400; }
 
 #root .business-start-card { background: #FFFFFF; border: 1px solid #E5E3DD; border-radius: 16px; box-shadow: none; }
@@ -5479,7 +5479,7 @@ main.business-custom-request-page .business-workspace-rail {
 #root .business-start-card li::before { background: #000000; }
 
 #root .business-project-modal--chooser > section { background: #FFFFFF; border: 1px solid #E5E3DD; border-radius: 16px; box-shadow: none; }
-#root .business-project-modal--chooser h2 { color: #141413; font-family: var(--font-sans); font-size: 32px; font-weight: 600; letter-spacing: -.01em; }
+#root .business-project-modal--chooser h2 { color: #141413; font-family: var(--font-sans); font-size:28px; font-weight: 600; letter-spacing: -.01em; }
 #root .business-chooser-grid button { background: #FFFFFF; border: 1px solid #E5E3DD; border-radius: 12px; }
 #root .business-chooser-grid button:hover { border-color: #141413; transform: none; }
 #root .business-chooser-grid strong { color: #141413; font-family: var(--font-sans); font-size: 22px; font-weight: 600; }
@@ -5509,13 +5509,13 @@ main.business-custom-request-page .business-workspace-rail {
    Only page-heading selectors are touched: the dashboard greeting keeps its own
    display treatment. */
 #root .business-projects-head h1,
-#root .business-results-intro h1 { font-family: var(--font-impact); font-size: 56px; font-weight: 500; line-height: 1.06; letter-spacing: -.03em; }
+#root .business-results-intro h1 { font-family: var(--font-impact); font-size: 56px; font-weight: 700; line-height: 1.06; letter-spacing: -.03em; }
 #root .business-project-list h2 { font-family: var(--font-sans); font-size: 16px; font-weight: 600; line-height: 1.35; }
 #root .business-questionnaire-hub-list h3 { font-size: 16px; }
 #root .business-questionnaire-card-preview { background: #F5F5F3; border: 1px solid #E5E3DD; }
 #root .business-questionnaire-card-preview-line,
 #root .business-questionnaire-card-preview-title { background: #E5E3DD; }
-#root .business-custom-hero-copy h1 { font-family: var(--font-sans); font-size: 32px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
+#root .business-custom-hero-copy h1 { font-family: var(--font-sans); font-size:28px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
 #root .business-custom-section h2,
 #root .business-custom-section-head h2 { font-family: var(--font-sans); font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
 #root .business-workspace-body { grid-template-columns: 236px minmax(0, 1fr); }

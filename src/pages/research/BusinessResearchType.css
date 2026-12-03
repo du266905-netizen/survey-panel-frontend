@@ -29,7 +29,7 @@
 
 @media (max-width: 620px) {
   .business-workspace .business-projects-head h1 { font-size: 38px !important; }
-  .business-custom-request-page .business-custom-request-heading h1 { font-size: 32px !important; }
+  .business-custom-request-page .business-custom-request-heading h1 { font-size:28px !important; }
 }
 
 /* ---- lime buttons ------------------------------------------------------- */

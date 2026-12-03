@@ -102,7 +102,7 @@
 .plans-page .pl-price {
   margin: 24px 0 0;
   font-family: var(--font-impact);
-  font-size: 32px;
+  font-size:28px;
   font-weight: 400;
   letter-spacing: -.02em;
   line-height: 1.1;
@@ -170,5 +170,5 @@
   .plans-page .pl-title { font-size: clamp(32px, 8.4vw, 44px); }
   .plans-page .pl-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 36px; }
   .plans-page .pl-body { min-height: 0; }
-  .plans-page .pl-price { margin-top: 20px; font-size: 32px; }
+  .plans-page .pl-price { margin-top: 20px; font-size:28px; }
 }
