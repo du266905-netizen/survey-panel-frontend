@@ -10,7 +10,7 @@ import { useBusinessAvatar } from '../utils/businessAvatar';
 import { useLanguage, withLanguage } from './LanguageContext';
 import { pick } from '../content/projectStatus';
 import BusinessBalanceChip from './BusinessBalanceChip';
-import BusinessAddFundsDialog from '../pages/BusinessAddFundsDialog';
+import BusinessAddFundsDialog from '../pages/research/BusinessAddFundsDialog';
 import BusinessLanguagePicker from './BusinessLanguagePicker';
 import NotificationBell from './NotificationBell';
 import Logo from './Logo';

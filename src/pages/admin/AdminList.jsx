@@ -4,7 +4,7 @@ import AdminDetail from './AdminDetail';
 import BusinessProjectActions from '../../components/BusinessProjectActions';
 import { isResearchPath } from '../../components/AdminRail';
 import { ArrowLeft } from 'lucide-react';
-import '../AdminConsole.css';
+import './AdminConsole.css';
 
 /* 通用列表页。
  *

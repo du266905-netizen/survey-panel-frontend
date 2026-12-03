@@ -12,7 +12,7 @@ import { LanguageProvider } from './components/LanguageContext';
 import './index.css';
 import './styles/public-system.css';
 import './styles/paper-contrast-fixes.css';
-import './pages/WorkspaceSurfaceTheme.css';
+import './pages/shared/WorkspaceSurfaceTheme.css';
 import './styles/action-feedback.css';
 import './styles/authenticated-palette.css';
 import './styles/future-app-surface.css';
@@ -32,7 +32,7 @@ import './styles/public-redesign.css';
    class AppLayout only adds for the panelist role (the same convention
    `.app-shell-admin` already used), so loading it last lets it win at equal
    specificity without reaching any other end. */
-import './pages/PanelistSurfaceTheme.css';
+import './pages/participant/PanelistSurfaceTheme.css';
 
 window.history.scrollRestoration = 'manual';
 

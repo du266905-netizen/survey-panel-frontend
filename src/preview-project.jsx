@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import '@fontsource-variable/inter';
 import { LanguageProvider } from './components/LanguageContext';
-import BusinessProjectSheet from './pages/BusinessProjectSheet';
+import BusinessProjectSheet from './pages/research/BusinessProjectSheet';
 import './index.css';
 
 const preview = {
