@@ -55,7 +55,7 @@
   margin-top: 28px;
   border: 0;
   border-radius: 3px;
-  background: #0B2759;
+  background: #141413;
   color: #14161a;
   cursor: pointer;
   font: 500 14.5px var(--font-sans);
@@ -137,8 +137,8 @@
 }
 
 .business-help-card-cta:hover {
-  background: #0B2759;
-  border-color: #0B2759;
+  background: #141413;
+  border-color: #141413;
   color: #141413;
 }
 

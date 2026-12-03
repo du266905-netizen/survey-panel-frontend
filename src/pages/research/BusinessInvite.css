@@ -65,7 +65,7 @@
 
 .bi-button:hover { border-color: #141413; }
 
-.bi-button.is-primary { border-color: #0B2759; background: #0B2759; font-weight: 600; }
+.bi-button.is-primary { border-color: #141413; background: #141413; font-weight: 600; }
 
 .bi-link {
   width: max-content;

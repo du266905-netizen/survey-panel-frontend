@@ -28,7 +28,7 @@
   height: 88px;
   margin: 0 auto 22px;
   border-radius: 50%;
-  background: #0B2759;
+  background: #141413;
   color: #141413;
   place-items: center;
 }
@@ -66,7 +66,7 @@
   padding: 0 20px;
 }
 
-.business-custom-submission button svg { color: #0B2759; }
+.business-custom-submission button svg { color: #141413; }
 .business-custom-submission button:hover { border-color: #2B2B2B; background: #2B2B2B; }
 
 @media (max-width: 520px) {
