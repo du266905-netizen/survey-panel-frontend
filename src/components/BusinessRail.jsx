@@ -81,7 +81,6 @@ export default function BusinessRail({ activeId, onSelect, className = '', onRep
      导轨必须能自己跳转——否则点了没反应，只有走 navigate 的那几项还能用。 */
   const RAIL_ROUTES = {
     home: '/business/workspace',
-    ai: '/business/ai-brief',
     questionnaires: '/business/questionnaires',
     projects: '/business/projects',
     results: '/business/results',

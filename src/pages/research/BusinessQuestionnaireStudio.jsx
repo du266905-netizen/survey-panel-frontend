@@ -11,7 +11,6 @@ import {
 import { Checkbox } from '@/components/ui/checkbox';
 import { useLanguage, withLanguage } from '../../components/LanguageContext';
 import { assistQuestion } from '../../ai/questionAssistClient';
-import AiCreditsBadge from '../../components/AiCredits';
 import './BusinessQuestionnaireStudio.css';
 
 /* The questionnaire editor.
@@ -835,7 +834,6 @@ export default function BusinessQuestionnaireStudio() {
                           <div className="sq-assist-head">
                             <Sparkles size={13} aria-hidden="true" />
                             <span>{text.assistTitle}</span>
-                            <AiCreditsBadge language={language} compact showBuy={false} />
                             {assistUndo[question.uid] ? (
                               <button type="button" className="sq-link" onClick={() => undoAssist(question)}>
                                 <Undo2 size={12} aria-hidden="true" /> {text.assistUndo}

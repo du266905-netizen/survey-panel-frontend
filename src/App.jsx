@@ -76,7 +76,6 @@ import { isBusinessRole } from './utils/roles';
 import BusinessAccess from './pages/research/BusinessAccess';
 import BusinessWorkspace from './pages/research/BusinessWorkspace';
 import BusinessResearch from './pages/research/BusinessResearch';
-import BusinessAiBrief from './pages/research/BusinessAiBrief';
 import BusinessAudiencePlan from './pages/research/BusinessAudiencePlan';
 import BusinessCustomQuestionnaireRequest from './pages/research/BusinessCustomQuestionnaireRequest';
 import BusinessResearchSupportRequest from './pages/research/BusinessResearchSupportRequest';
@@ -231,7 +230,6 @@ export default function App() {
         <Route path="/business/projects" element={<BusinessRoute><BusinessWorkspace /></BusinessRoute>} />
         <Route path="/business/results" element={<BusinessRoute><BusinessWorkspace /></BusinessRoute>} />
         <Route path="/business/research" element={<BusinessRoute><BusinessResearch /></BusinessRoute>} />
-        <Route path="/business/ai-brief" element={<BusinessRoute><BusinessAiBrief /></BusinessRoute>} />
         <Route path="/business/audience-plan" element={<BusinessRoute><BusinessAudiencePlan /></BusinessRoute>} />
         <Route path="/business/custom-questionnaire" element={<BusinessRoute><BusinessCustomQuestionnaireRequest /></BusinessRoute>} />
         <Route path="/business/research-support" element={<BusinessRoute><BusinessResearchSupportRequest /></BusinessRoute>} />

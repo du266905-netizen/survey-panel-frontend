@@ -13,7 +13,6 @@ import sceneAcademic from '../../assets/research/scene-academic.webp';
 import sceneAdvertising from '../../assets/research/scene-advertising.webp';
 import sceneSample from '../../assets/research/scene-sample.webp';
 import sceneLongitudinal from '../../assets/research/scene-longitudinal.webp';
-import BusinessAiPrompt from '../../components/BusinessAiPrompt';
 import BusinessContactBand from '../../components/BusinessContactBand';
 import BusinessTopNav from '../../components/BusinessTopNav';
 import { useLanguage, withLanguage } from '../../components/LanguageContext';
@@ -219,7 +218,6 @@ export default function BusinessResearch() {
         </section>
 
         <div className="business-research-ai">
-          <BusinessAiPrompt />
         </div>
 
         <BusinessContactBand />

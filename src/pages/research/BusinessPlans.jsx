@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, Check } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { fetchAiCredits } from '../../components/AiCredits';
 import { useLanguage, withLanguage } from '../../components/LanguageContext';
 import './BusinessPlans.css';
 
@@ -94,12 +93,6 @@ export default function BusinessPlans() {
   const [current, setCurrent] = useState('free');
   const [yearly, setYearly] = useState(false);
 
-  useEffect(() => {
-    fetchAiCredits().then((data) => {
-      const plan = String(data?.plan || '').toLowerCase();
-      if (plan) setCurrent(plan);
-    }).catch(() => {});
-  }, []);
 
   return (
     <main className="pl-page">

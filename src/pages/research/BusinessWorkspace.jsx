@@ -55,7 +55,6 @@ import { useLanguage, withLanguage } from '../../components/LanguageContext';
 import './Business.css';
 import '../../components/BusinessRail.css';
 import BusinessTopNav from '../../components/BusinessTopNav';
-import BusinessAiPrompt from '../../components/BusinessAiPrompt';
 import BusinessContactBand from '../../components/BusinessContactBand';
 import BusinessWorkspaceFooter from '../../components/BusinessWorkspaceFooter';
 import AtlasTypewriter from '../../components/AtlasTypewriter';
@@ -856,7 +855,6 @@ export default function BusinessWorkspace() {
               })}
             </div>
           </section>
-          <BusinessAiPrompt />
           {message && <Alert variant={messageIsError ? 'destructive' : 'default'} className="mt-6"><AlertTitle>{message}</AlertTitle></Alert>}
           <div className="business-dashboard-grid">
             
