@@ -44,7 +44,7 @@
   min-height: 42px !important;
   border: 0 !important;
   border-radius: 6px !important;
-  background: #deef24 !important;
+  background: #0B2759 !important;
   background-image: none !important;
   color: #141413 !important;
   font: 500 14px var(--font-sans) !important;
@@ -85,7 +85,7 @@
 }
 
 .business-workspace .business-create-project-card > span {
-  background: #deef24 !important;
+  background: #0B2759 !important;
   color: #141413 !important;
 }
 
@@ -216,7 +216,7 @@
   place-items: center;
   border: 0;
   border-radius: 6px;
-  background: #deef24;
+  background: #0B2759;
   color: #141413;
   cursor: pointer;
   padding: 0;
@@ -385,7 +385,7 @@
   min-height: 42px !important;
   border: 0 !important;
   border-radius: 6px !important;
-  background: #deef24 !important;
+  background: #0B2759 !important;
   background-image: none !important;
   color: #141413 !important;
   font: 500 14px var(--font-sans) !important;

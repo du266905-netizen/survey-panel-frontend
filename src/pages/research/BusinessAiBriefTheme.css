@@ -383,7 +383,7 @@
   background: transparent !important;
   border: 0 !important;
   border-radius: 0;
-  color: #deef24 !important;
+  color: #0B2759 !important;
 }
 
 .business-ai-brief-page .business-ai-route-options {
@@ -555,7 +555,7 @@
 .business-ai-brief-page .business-ai-guide-mark .business-ai-sprout {
   width: 24px;
   height: 24px;
-  color: #deef24 !important;
+  color: #0B2759 !important;
 }
 
 /* No green type in the brief header: the conversation title and its slash
@@ -579,7 +579,7 @@
 
 /* The current rail rule is the base lime accent. */
 .business-ai-brief-page .business-rail .business-workspace-navitem.is-active {
-  box-shadow: inset 2px 0 #deef24 !important;
+  box-shadow: inset 2px 0 #0B2759 !important;
 }
 
 .business-ai-dock-tools {
@@ -723,7 +723,7 @@
   width: .8em;
   height: .8em;
   margin-right: .06em;
-  color: #deef24 !important;
+  color: #0B2759 !important;
   vertical-align: -.04em;
 }
 

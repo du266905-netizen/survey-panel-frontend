@@ -1647,7 +1647,7 @@
   --rs-card: #ffffff;
   --rs-sunken: #f5f5f3;
   --rs-chip: #eeeeec;
-  --rs-lime: #deef24;
+  --rs-lime: #0B2759;
   --rs-lime-deep: #c9db10;
   --rs-lime-soft: #f3f8d2;
   --rs-r-xl: 24px;
@@ -4683,7 +4683,7 @@ main.business-custom-request-page .business-custom-intro-copy > div > button:fir
   place-items: center;
   border: 2px solid #f1f4f0;
   border-radius: 50%;
-  background: #285647;
+  background: #0B2759;
   color: #fffefa;
   font-size: 8px;
   font-weight: 900;
@@ -4722,7 +4722,7 @@ main.business-custom-request-page .business-custom-intro-copy > div > button:fir
 }
 /* z-index, not just position. Both children are positioned, so paint order
    decides — and with the scrim first in the DOM it covered the panel, dimming
-   the title and turning the lime button (#deef24) into the #54611f that a 62%
+   the title and turning the lime button (#0B2759) into the #54611f that a 62%
    black overlay produces. Measured, not eyeballed: the arithmetic matches the
    rendered pixel. */
 .business-avatar-crop-panel {
@@ -5300,7 +5300,7 @@ main.business-custom-request-page .business-workspace-rail {
    视觉不再自己发明，全部照工作区首页实测的令牌：
      页面底 #fff／墨 rgb(20,26,23)／次级 rgb(95,104,98)／发丝线 rgba(20,26,23,.12)
      圆角 3px（hero 和按钮都是这个）／眉标 11px 衬线大写 .14em／标题与正文衬线 w400
-     强调只有主按钮一处 lime #deef24（hero CTA 同款：13px/500、高 46）
+     强调只有主按钮一处 lime #0B2759（hero CTA 同款：13px/500、高 46）
    选项改为主页面那种「发丝线清单行」，不再是圆角卡片 + 灰图标砖。
 
    权重说明：Business.css 在 180~192、387~404 还留着一整套旧向导样式
@@ -5424,7 +5424,7 @@ main.business-custom-request-page .business-workspace-rail {
 .business-onboarding .business-onboarding-dialog .business-onboarding-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 26px; padding-top: 0; }
 .business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-back { border: 0; background: transparent; color: #5f6862; cursor: pointer; font-family: var(--font-sans); font-size: 13px; font-weight: 500; padding: 12px 14px; }
 .business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-back:hover { color: #141a17; }
-.business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-next { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 3px; background: #deef24; color: #14161a; cursor: pointer; font-family: var(--font-sans); font-size: 13px; font-weight: 500; letter-spacing: -.005em; padding: 0 18px; transition: background .16s ease, color .16s ease; }
+.business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-next { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 3px; background: #0B2759; color: #14161a; cursor: pointer; font-family: var(--font-sans); font-size: 13px; font-weight: 500; letter-spacing: -.005em; padding: 0 18px; transition: background .16s ease, color .16s ease; }
 .business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-next:hover:not(:disabled) { background: #c9db10; }
 .business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-next:disabled { cursor: not-allowed; background: #f1f2ef; color: #a8adaf; }
 

@@ -70,7 +70,7 @@
 .pl-card header p { margin: 0; color: #5F6862; font-size: 13px; line-height: 1.5; min-height: 40px; }
 
 .pl-badge {
-  border-radius: 999px; background: #DEEF24;
+  border-radius: 999px; background: #0B2759;
   color: #141413; font-size: 11px; font-weight: 500; line-height: 1; padding: 4px 8px;
 }
 
@@ -85,7 +85,7 @@
 
 .pl-cta:hover:not(:disabled) { border-color: #141413; }
 
-.pl-cta.is-primary { border-color: #DEEF24; background: #DEEF24; color: #141413; font-weight: 600; }
+.pl-cta.is-primary { border-color: #0B2759; background: #0B2759; color: #141413; font-weight: 600; }
 
 .pl-cta.is-primary:hover:not(:disabled) { border-color: #C9DB10; background: #C9DB10; color: #141413; }
 

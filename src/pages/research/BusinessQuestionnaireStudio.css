@@ -83,7 +83,7 @@
 
 .sq-btn:hover { border-color: #141413; }
 
-.sq-btn.is-primary { border-color: #DEEF24; background: #DEEF24; font-weight: 600; }
+.sq-btn.is-primary { border-color: #0B2759; background: #0B2759; font-weight: 600; }
 
 .sq-btn:disabled { opacity: .5; cursor: not-allowed; }
 
