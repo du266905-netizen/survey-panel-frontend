@@ -648,8 +648,8 @@ export default function NewsWall() {
         .news-wall-public .border-amber-200 { border-color: rgba(20,20,19,.10) !important; }
         .news-wall-public .text-amber-800 { color: #7F848A !important; }
         .news-wall-public .news-category-pill { box-shadow: none; }
-        .news-wall-public .btn-primary { border: 1px solid #DEEF24; border-radius: 0; background: #DEEF24; color: #14161A; box-shadow: none; font-size: 13px; font-weight: 500; }
-        .news-wall-public .btn-primary:hover { border-color: #C9DB10; background: #C9DB10; color: #14161A; transform: none; }
+        .news-wall-public .btn-primary { border: 1px solid #141413; border-radius: 0; background: #141413; color: #FFFFFF; box-shadow: none; font-size: 13px; font-weight: 500; }
+        .news-wall-public .btn-primary:hover { border-color: #000000; background: #000000; color: #FFFFFF; transform: none; }
         .news-wall-public .btn-secondary { border: 1px solid rgba(20,20,19,.22); border-radius: 0; background: transparent; color: #141413; box-shadow: none; font-size: 14px; font-weight: 500; }
         .news-wall-public .btn-secondary:hover { border-color: #141413; background: transparent; color: #141413; }
         .news-wall-public input[type="search"], .news-wall-public input[type="text"] { border-color: rgba(20,20,19,.12) !important; background: #FFFFFF !important; color: #141413 !important; }
@@ -659,8 +659,8 @@ export default function NewsWall() {
         .news-wall-public .news-search:focus-within { border-color: #141413; box-shadow: 0 0 0 3px rgba(20,20,19,.08); }
         .news-wall-public .news-search input { color: #141413; font-size: 14px; font-weight: 400; }
         .news-wall-public .news-search input::placeholder { color: #A1A6AC; }
-        .news-wall-public .news-search-submit { min-height: 32px; border: 1px solid #DEEF24; border-radius: 0; background: #DEEF24; color: #14161A; font-size: 13px; font-weight: 500; padding: 0 12px; }
-        .news-wall-public .news-search-submit:hover { border-color: #C9DB10; background: #C9DB10; color: #14161A; }
+        .news-wall-public .news-search-submit { min-height: 32px; border: 1px solid #141413; border-radius: 0; background: #141413; color: #FFFFFF; font-size: 13px; font-weight: 500; padding: 0 12px; }
+        .news-wall-public .news-search-submit:hover { border-color: #000000; background: #000000; color: #FFFFFF; }
         .news-wall-public .news-search-clear { border-radius: 0; color: #7F848A; }
         .news-wall-public .news-search-clear:hover { background: rgba(20,20,19,.06); color: #141413; }
         .news-wall-public .group > button.rounded-full { border-radius: 0 !important; border-color: rgba(20,20,19,.12) !important; box-shadow: none !important; }

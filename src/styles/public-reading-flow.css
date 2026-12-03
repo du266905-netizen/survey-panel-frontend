@@ -140,17 +140,17 @@
 .public-site-layout .how-reward a, .public-site-layout .approach-network a, .business-marketing-page .business-button {
   min-height: 46px !important;
   padding: 0 22px !important;
-  border: 1px solid #DEEF24 !important;
+  border: 1px solid #141413 !important;
   border-radius: 0 !important;
-  background: #DEEF24 !important;
-  color: #14161A !important;
+  background: #141413 !important;
+  color: #FFFFFF !important;
   font-size: 13px !important;
   font-weight: 500 !important;
 }
 .public-site-layout .how-reward a:hover, .public-site-layout .approach-network a:hover, .business-marketing-page .business-button:hover {
-  border-color: #C9DB10 !important;
-  background: #C9DB10 !important;
-  color: #14161A !important;
+  border-color: #000000 !important;
+  background: #000000 !important;
+  color: #FFFFFF !important;
 }
 /* on the black closing field the buttons invert again */
 .public-site-layout .how-reward a {

@@ -348,8 +348,8 @@
   height: 88px;
   margin: 0 auto 22px;
   border-radius: 50%;
-  background: #deef24;
-  color: #141413;
+  background: #141413;
+  color: #FFFFFF;
   place-items: center;
 }
 
@@ -425,7 +425,7 @@
   padding: 0 20px;
 }
 
-.pay-link-dialog-card button svg { color: #deef24; }
+.pay-link-dialog-card button svg { color: #FFFFFF; }
 .pay-link-dialog-card button:hover { border-color: #2b2b2b; background: #2b2b2b; }
 
 @media (max-width: 520px) {

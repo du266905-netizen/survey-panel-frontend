@@ -13,7 +13,7 @@
 .community-network-detail ul { display: grid; gap: 8px; margin: 16px 0 0; padding: 14px 0 0; border-top: 1px solid rgba(38, 52, 43, .16); list-style: none; }
 .community-network-detail li { display: flex; align-items: center; gap: 8px; color: #33503f; font-family: var(--font-sans); font-size: 13px; font-weight: 600; line-height: 1.4; }
 .community-network-detail li svg { flex: 0 0 auto; color: #2d6648; }
-.community-network-action { display: inline-flex; min-height: 48px; align-items: center; gap: 9px; margin-top: 26px; border: 1px solid #deef24; border-radius: 3px; background: #deef24; color: #141a17; font-family: var(--font-sans); font-size: 14px; font-weight: 500; padding: 0 22px; text-decoration: none; }
+.community-network-action { display: inline-flex; min-height: 48px; align-items: center; gap: 9px; margin-top: 26px; border: 1px solid #141413; border-radius: 3px; background: #141413; color: #FFFFFF; font-family: var(--font-sans); font-size: 14px; font-weight: 500; padding: 0 22px; text-decoration: none; }
 .community-network-action:hover { border-color: #cddd18; background: #cddd18; }
 @media (max-width: 980px) {
   .community-network-panel { grid-template-columns: minmax(0, 1fr); }

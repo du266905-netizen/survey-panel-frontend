@@ -74,10 +74,10 @@
   align-items: center;
   justify-content: center;
   gap: 9px;
-  border: 1px solid #DEEF24;
+  border: 1px solid #141413;
   border-radius: 0;
-  background: #DEEF24;
-  color: #14161A;
+  background: #141413;
+  color: #FFFFFF;
   cursor: pointer;
   font-family: var(--font-sans);
   font-size: 13px;
@@ -88,7 +88,7 @@
   text-decoration: none;
   transition: background .14s ease, border-color .14s ease;
 }
-.ps-button:hover { border-color: #C9DB10; background: #C9DB10; color: #14161A; }
+.ps-button:hover { border-color: #000000; background: #000000; color: #FFFFFF; }
 .ps-button--outline { border-color: rgba(17, 17, 19, .22); background: #FFFFFF; color: var(--ps-ink); }
 .ps-button--outline:hover { border-color: var(--ps-ink); background: #FFFFFF; color: var(--ps-ink); }
 /* for black fields: white fill, or the sunken fill */

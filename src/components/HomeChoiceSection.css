@@ -50,7 +50,7 @@
   transition: transform .18s ease;
 }
 .home-choice-play:hover { transform: translate(-50%, -50%) scale(1.06); }
-.home-choice-play:focus-visible { outline: 2px solid #deef24; outline-offset: 3px; }
+.home-choice-play:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
 
 .home-choice-entry { display: block; max-width: none; }
 .home-choice-title {

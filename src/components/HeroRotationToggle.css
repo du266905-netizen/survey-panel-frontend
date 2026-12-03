@@ -21,8 +21,8 @@
 }
 
 .psn-rotation-toggle:focus-visible {
-  outline: 2px solid var(--pub-lime, #deef24);
+  outline: 2px solid #FFFFFF;
   outline-offset: 2px;
 }
 
-.psn-rotation-toggle.is-stopped { color: var(--pub-lime, #deef24); }
+.psn-rotation-toggle.is-stopped { color: #FFFFFF; }

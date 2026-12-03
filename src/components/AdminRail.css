@@ -82,7 +82,7 @@
   padding: 12px 8px 0;
 }
 
-.arail-dot { width: 6px; height: 6px; border-radius: 50%; background: #DEEF24; }
+.arail-dot { width: 6px; height: 6px; border-radius: 50%; background: #FFFFFF; }
 
 /* 「更新日志」上的未读点：这台设备还没看过最新一条时亮，看过就灭。 */
 .arail-unseen {

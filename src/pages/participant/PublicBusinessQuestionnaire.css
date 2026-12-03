@@ -232,8 +232,8 @@
   gap: 8px;
   border: 0;
   border-radius: 3px;
-  background: #DEEF24;
-  color: #141413;
+  background: #141413;
+  color: #FFFFFF;
   cursor: pointer;
   font: 600 14px var(--font-sans);
   padding: 0 26px;

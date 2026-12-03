@@ -111,7 +111,7 @@
   background: #8D948D;
 }
 
-.chg-kind.is-new i { background: #DEEF24; }
+.chg-kind.is-new i { background: #141413; }
 .chg-kind.is-improved i { background: #8D948D; }
 .chg-kind.is-fixed i { background: #000000; }
 .chg-kind.is-data i { background: #5F6862; }

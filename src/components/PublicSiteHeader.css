@@ -125,11 +125,11 @@
   bottom: 0;
   left: -2px;
   height: 2px;
-  background: var(--pub-lime, #deef24);
+  background: #FFFFFF;
   content: '';
 }
 .psn-trigger.is-static { color: rgba(255, 255, 255, .46); cursor: default; }
-.psn-trigger:focus-visible { outline: 2px solid var(--pub-lime, #deef24); outline-offset: 4px; }
+.psn-trigger:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 4px; }
 
 /* ---- panel -------------------------------------------------------------- */
 
@@ -229,7 +229,7 @@
   padding: 0 2px;
 }
 .psn-lang-trigger:hover { color: #fff; }
-.psn-lang-trigger:focus-visible { outline: 2px solid var(--pub-lime, #deef24); outline-offset: 3px; }
+.psn-lang-trigger:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
 
 .psn-lang-menu {
   position: absolute;
@@ -266,7 +266,7 @@
   white-space: nowrap;
 }
 .psn-signin:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
-.psn-signin:focus-visible { outline: 2px solid var(--pub-lime, #deef24); outline-offset: 4px; }
+.psn-signin:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 4px; }
 
 .psn-cta {
   display: inline-flex;
@@ -275,15 +275,15 @@
   gap: 9px;
   border: 0;
   border-radius: 0;
-  background: var(--pub-lime, #deef24);
-  color: #14161a;
+  background: #FFFFFF;
+  color: #141413;
   font: 500 13px/1 var(--font-sans);
   letter-spacing: -.005em;
   padding: 0 18px;
   text-decoration: none;
   transition: background .14s ease;
 }
-.psn-cta:hover { background: var(--pub-lime-deep, #c9db10); }
+.psn-cta:hover { background: #F5F5F3; color: #141413; }
 .psn-cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 .psn-burger {
@@ -343,7 +343,7 @@
 }
 .psn-mobile-toggle { transition: color .18s ease; }
 .psn-mobile-toggle:hover { color: rgba(255, 255, 255, .72); }
-.psn-mobile-toggle:focus-visible { outline: 2px solid var(--pub-lime, #deef24); outline-offset: 4px; }
+.psn-mobile-toggle:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 4px; }
 .psn-mobile-toggle svg { opacity: .6; transition: transform .2s ease; }
 .psn-mobile-toggle:hover svg { transform: translateY(2px); }
 .psn-mobile-group.is-open .psn-mobile-toggle:hover svg { transform: rotate(180deg) translateY(2px); }
@@ -435,7 +435,7 @@
   transition: color .14s ease;
 }
 .psn-strip-link:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-.psn-strip-link:focus-visible { outline: 2px solid var(--pub-lime, #deef24); outline-offset: 3px; }
+.psn-strip-link:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
 
 @media (max-width: 900px) {
   .psn-strip { height: 32px; }
@@ -527,7 +527,7 @@
    of accent next to the CTA. What tells the doors apart now is the icon, the
    title and the line under it; the fill stays out of it. */
 .psn-signin-menu a:hover { background: #eef0e9; }
-.psn-signin-menu a:focus-visible { outline: 2px solid var(--pub-lime, #deef24); outline-offset: -2px; }
+.psn-signin-menu a:focus-visible { outline: 2px solid #FFFFFF; outline-offset: -2px; }
 
 @media (prefers-reduced-motion: reduce) {
   .psn-signin-menu { animation: none; }
