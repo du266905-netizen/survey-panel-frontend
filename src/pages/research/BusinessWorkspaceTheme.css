@@ -3003,8 +3003,8 @@ main.business-ai-brief-page {
 
 .business-workspace .business-button:hover {
   border-color: transparent;
-  background: var(--rs-lime-deep);
-  color: #14161a;
+  background: #000000;
+  color: #FFFFFF;
 }
 
 /* --- questionnaire hub: hairline rows, like the projects list ------------- */
@@ -3743,7 +3743,7 @@ main.business-builder .business-question-choices > div {
   border-radius: 3px !important;
   background: var(--rs-lime) !important;
   background-image: none !important;
-  color: #14161a !important;
+  color: #FFFFFF !important;
   font-weight: 500 !important;
 }
 
@@ -3870,7 +3870,7 @@ main.business-custom-request-page .business-custom-intro-copy > div > button:fir
   border-radius: 3px !important;
   background: var(--rs-lime) !important;
   background-image: none !important;
-  color: #14161a !important;
+  color: #FFFFFF !important;
   font-weight: 500 !important;
 }
 
@@ -5425,7 +5425,7 @@ main.business-custom-request-page .business-workspace-rail {
 .business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-back { border: 0; background: transparent; color: #5f6862; cursor: pointer; font-family: var(--font-sans); font-size: 13px; font-weight: 500; padding: 12px 14px; }
 .business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-back:hover { color: #1F1F1F; }
 .business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-next { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 3px; background: #141413; color: #FFFFFF; cursor: pointer; font-family: var(--font-sans); font-size: 13px; font-weight: 500; letter-spacing: -.005em; padding: 0 18px; transition: background .16s ease, color .16s ease; }
-.business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-next:hover:not(:disabled) { background: #c9db10; }
+.business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-next:hover:not(:disabled) { background: #000000; color: #FFFFFF; }
 .business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-next:disabled { cursor: not-allowed; background: #f1f2ef; color: #a8adaf; }
 
 @media (max-width: 900px) {

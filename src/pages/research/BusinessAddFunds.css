@@ -385,7 +385,16 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
+  background: #141413 !important;
+  border-color: #141413 !important;
+  color: #FFFFFF !important;
   font-size: 13px;
+}
+
+.business-topup-cta:hover:not(:disabled) {
+  background: #000000 !important;
+  border-color: #000000 !important;
+  color: #FFFFFF !important;
 }
 
 .business-topup-cta:disabled { opacity: .45; cursor: not-allowed; }

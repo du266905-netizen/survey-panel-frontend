@@ -257,11 +257,12 @@
   border-color: #141413 !important;
   background: #141413 !important;
   background-image: none !important;
-  color: #141413 !important;
+  color: #FFFFFF !important;
 }
 .business-builder-header .business-builder-publish:hover {
-  border-color: #C9DB10 !important;
-  background: #C9DB10 !important;
+  border-color: #000000 !important;
+  background: #000000 !important;
+  color: #FFFFFF !important;
 }
 .business-builder-header > a,
 .business-builder-header > a:visited { color: #24231f !important; }
@@ -692,8 +693,8 @@
 .business-builder--v2 .business-builder-btn:disabled { opacity: .45; cursor: not-allowed; }
 .business-builder--v2 .business-builder-btn.is-icon { width: 34px; padding: 0; }
 .business-builder--v2 .business-builder-btn.is-danger { border-color: #EAD9D5; color: #9b4b40; }
-.business-builder--v2 .business-builder-btn.is-primary { border-color: #141413; background: #141413; color: #141413; font-weight: 600; }
-.business-builder--v2 .business-builder-btn.is-primary:hover:not(:disabled) { background: #D3E51B; border-color: #D3E51B; }
+.business-builder--v2 .business-builder-btn.is-primary { border-color: #141413; background: #141413; color: #FFFFFF; font-weight: 600; }
+.business-builder--v2 .business-builder-btn.is-primary:hover:not(:disabled) { background: #000000; border-color: #000000; color: #FFFFFF; }
 
 .business-builder--v2 .business-builder-badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #B42318; color: #FFFFFF; font-size: 11px; font-weight: 600; }
 

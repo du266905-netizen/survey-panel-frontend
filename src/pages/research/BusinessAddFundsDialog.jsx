@@ -443,11 +443,11 @@ export default function BusinessAddFundsDialog({ onClose }) {
                 <span>{ui.securePaymentBody || ws.funds.secureBody}</span>
               </p>
               <div className="business-topup-marks">
-                {channels.card ? PAYMENT_MARKS.map((mark) => (
+                {PAYMENT_MARKS.map((mark) => (
                   <span className="business-topup-mark" key={mark.src}>
                     <img src={mark.src} alt={mark.alt} loading="lazy" />
                   </span>
-                )) : null}
+                ))}
                 <span className="business-topup-mark is-cryptomus" aria-label="Cryptomus">
                   <CryptomusMark size={15} />
                 </span>

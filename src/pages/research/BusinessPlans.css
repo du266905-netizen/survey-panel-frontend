@@ -71,7 +71,7 @@
 
 .pl-badge {
   border-radius: 999px; background: #141413;
-  color: #141413; font-size: 11px; font-weight: 500; line-height: 1; padding: 4px 8px;
+  color: #FFFFFF; font-size: 11px; font-weight: 500; line-height: 1; padding: 4px 8px;
 }
 
 .pl-price { margin: 4px 0 0; font-family: var(--font-reading); font-size:28px; font-weight: 600; letter-spacing: -.02em; }
@@ -85,9 +85,9 @@
 
 .pl-cta:hover:not(:disabled) { border-color: #141413; }
 
-.pl-cta.is-primary { border-color: #141413; background: #141413; color: #141413; font-weight: 600; }
+.pl-cta.is-primary { border-color: #141413; background: #141413; color: #FFFFFF; font-weight: 600; }
 
-.pl-cta.is-primary:hover:not(:disabled) { border-color: #C9DB10; background: #C9DB10; color: #141413; }
+.pl-cta.is-primary:hover:not(:disabled) { border-color: #000000; background: #000000; color: #FFFFFF; }
 
 .pl-cta:disabled { border-color: transparent; background: transparent; color: #8D948D; cursor: default; font-weight: 400; }
 

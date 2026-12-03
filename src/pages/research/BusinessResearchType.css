@@ -46,7 +46,7 @@
   border-radius: 6px !important;
   background: #141413 !important;
   background-image: none !important;
-  color: #141413 !important;
+  color: #FFFFFF !important;
   font: 500 14px var(--font-sans) !important;
   padding: 0 16px !important;
 }
@@ -58,8 +58,8 @@
 .business-custom-request-page.business-custom-request-page .business-custom-request-next:hover,
 .business-custom-request-page.business-custom-request-page .business-custom-intro-continue:hover,
 .business-audience-plan-page.business-audience-plan-page .business-button:hover {
-  background: #c9db10 !important;
-  color: #141413 !important;
+  background: #000000 !important;
+  color: #FFFFFF !important;
 }
 
 /* ---- old sage on the Projects empty state (colour only) ---------------- */
@@ -86,7 +86,7 @@
 
 .business-workspace .business-create-project-card > span {
   background: #141413 !important;
-  color: #141413 !important;
+  color: #FFFFFF !important;
 }
 
 .business-workspace .business-create-project-card strong {
@@ -217,13 +217,14 @@
   border: 0;
   border-radius: 6px;
   background: #141413;
-  color: #141413;
+  color: #FFFFFF;
   cursor: pointer;
   padding: 0;
 }
 
 .business-workspace .business-projects-empty-icon:hover {
-  background: #c9db10;
+  background: #000000;
+  color: #FFFFFF;
 }
 
 .business-workspace .business-projects-empty-icon:focus-visible {
@@ -387,14 +388,14 @@
   border-radius: 6px !important;
   background: #141413 !important;
   background-image: none !important;
-  color: #141413 !important;
+  color: #FFFFFF !important;
   font: 500 14px var(--font-sans) !important;
   padding: 0 16px !important;
 }
 
 .business-questionnaire-create-modal footer .business-button:hover {
-  background: #c9db10 !important;
-  color: #141413 !important;
+  background: #000000 !important;
+  color: #FFFFFF !important;
 }
 
 .business-questionnaire-create-error { margin: 0; color: #a4443b; font: 400 13px/1.5 var(--font-sans); }
