@@ -91,7 +91,7 @@ img { max-width: 100%; }
 
 .brand img {
   display: block;
-  width: 128px;
+  width: 168px;
   height: auto;
 }
 
@@ -166,7 +166,7 @@ img { max-width: 100%; }
 
 .powered img {
   display: block;
-  width: 120px;
+  width: 145px;
   height: auto;
 }
 
@@ -733,12 +733,12 @@ h1:focus-visible {
   }
 
   .topbar { padding: 22px 24px 0; }
-  .brand img { width: 118px; }
+  .brand img { width: 140px; }
   .progress-shell { padding: 17px 24px 0; }
   .main { padding: 28px 24px 34px; }
   .powered { padding: 8px 24px 22px; }
   .powered span { font-size: 10px; }
-  .powered img { width: 108px; }
+  .powered img { width: 124px; }
 
   .welcome h1 { font-size: 32px; }
   .question h1 { font-size: 22px; }
@@ -747,13 +747,13 @@ h1:focus-visible {
 
 @media (max-width: 560px) {
   .topbar { padding: 18px 18px 0; }
-  .brand img { width: 108px; }
+  .brand img { width: 128px; }
   .save-exit { font-size: 11px; }
   .progress-shell { padding: 16px 18px 0; }
   .main { padding: 24px 18px 28px; }
   .powered { padding: 8px 18px calc(18px + env(safe-area-inset-bottom)); gap: 6px; }
   .powered span { font-size: 9.5px; }
-  .powered img { width: 102px; }
+  .powered img { width: 116px; }
 
   .welcome h1 { font-size: 30px; }
   .welcome .intro { margin-top: 15px; font-size: 15.5px; }

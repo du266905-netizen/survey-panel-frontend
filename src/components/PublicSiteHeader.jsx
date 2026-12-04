@@ -3,7 +3,7 @@ import { ArrowUpRight, BriefcaseBusiness, ChevronDown, CircleUserRound, Menu, X 
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from './AuthContext';
 import { isBusinessRole } from '../utils/roles';
-import Logo from './Logo';
+import BrandLockup from './BrandLockup';
 import LanguageGlobe from './LanguageGlobe';
 import { useLanguage, withLanguage } from './LanguageContext';
 import { publicNavigation } from '../constants/publicNavigation';
@@ -258,8 +258,8 @@ export default function PublicSiteHeader({ stripStart = null }) {
 
       <div className="psn-bar">
         <Link className="psn-brand" to={withLanguage('/', language)} aria-label="GuanyiSearch home" onClick={closeAll}>
-          {/* 2026-11-29：导航全站黑底，字标一直是白色版，不再随状态切换。 */}
-          <Logo size="md" variant="light" />
+          {/* 2026-12-04：收缩时字标向左滑进鱼鳞，只留图标；展开时向右滑出。 */}
+          <BrandLockup collapsed={condensed} tone="light" />
         </Link>
 
         <nav className="psn-groups" aria-label="Primary navigation">

@@ -1,0 +1,36 @@
+/* 组合标：图标固定，字标在收缩时滑进图标里，展开时滑出。
+   尺寸由 --lockup-h 推导：图标 1.386h、间距 0.4h、字标 5.341h，合计 7.127h。 */
+.brand-lockup {
+  --lockup-h: 24px;
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  width: calc(var(--lockup-h) * 7.127);
+  transition: width .46s cubic-bezier(.22, 1, .36, 1);
+}
+.brand-lockup-icon {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  height: var(--lockup-h);
+  width: calc(var(--lockup-h) * 1.386);
+}
+.brand-lockup-word {
+  flex: none;
+  height: calc(var(--lockup-h) * .684);
+  width: calc(var(--lockup-h) * 5.341);
+  margin-left: calc(var(--lockup-h) * .4);
+  transform: translateX(0);
+  transition: transform .46s cubic-bezier(.22, 1, .36, 1);
+}
+.brand-lockup.is-collapsed { width: calc(var(--lockup-h) * 1.386); }
+.brand-lockup.is-collapsed .brand-lockup-word {
+  transform: translateX(calc(var(--lockup-h) * -5.741));
+}
+@media (max-width: 600px) {
+  .brand-lockup { width: calc(var(--lockup-h) * 1.386); }
+  .brand-lockup .brand-lockup-word { transform: translateX(calc(var(--lockup-h) * -5.741)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-lockup, .brand-lockup-word { transition-duration: 1ms; }
+}

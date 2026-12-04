@@ -85,7 +85,7 @@ body:has(.hc) {
 
 .hc-wordmark img {
   display: block;
-  width: 122px;
+  width: 170px;
   height: auto;
   filter: invert(1);
 }

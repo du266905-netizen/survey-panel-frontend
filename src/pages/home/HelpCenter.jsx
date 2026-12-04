@@ -162,7 +162,7 @@ export default function HelpCenter() {
           </button>
 
           <Link to="/" className="hc-wordmark">
-            <img src="/guanyisearch-wordmark.png" alt="guanyisearch" />
+            <img src="/guanyisearch-lockup.png" alt="guanyisearch" />
           </Link>
           <span className="hc-brand-rule" aria-hidden="true" />
           <Link to={`/help/${ARTICLES[0].slug}`} className="hc-brand-title">

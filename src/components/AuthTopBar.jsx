@@ -19,7 +19,7 @@ export default function AuthTopBar({ backLabel = 'Back' }) {
     <>
       <div className="auth-topbar">
         <Link className="auth-topbar-brand" to={withLanguage('/', language)} aria-label="GuanyiSearch home">
-          <img src="/guanyisearch-wordmark.png" alt="" width="178" height="27" />
+          <img src="/guanyisearch-lockup.png" alt="" width="200" height="28" />
         </Link>
         <div className={`auth-topbar-lang${open ? ' is-open' : ''}`}>
           <button

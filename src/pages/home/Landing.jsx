@@ -1495,7 +1495,7 @@ export default function Landing({ initialAuthMode = 'register', authOnly = false
         <section className="landing-access" aria-label="Account access">
           {authOnly && (
             <Link className="landing-auth-brand" to={withLanguage('/', language)} aria-label="GuanyiSearch home">
-              <img src="/guanyisearch-wordmark.png" alt="" width="178" height="27" />
+              <img src="/guanyisearch-lockup.png" alt="" width="200" height="28" />
             </Link>
           )}
           <div className="landing-access-inner"><PublicAuthPanel mode={authMode} onModeChange={setMode} initialEmail={initialEmail} /></div>

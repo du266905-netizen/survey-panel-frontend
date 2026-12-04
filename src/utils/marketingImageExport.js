@@ -853,7 +853,7 @@ export async function renderMarketingAsset(canvas, {
   const size = MARKETING_ASSET_SIZES[format] || MARKETING_ASSET_SIZES.square;
   const [artwork, wordmark] = await Promise.all([
     templateKey === 'C' ? loadImage(artworkSrc).catch(() => null) : null,
-    loadImage('/guanyisearch-wordmark.png').catch(() => null),
+    loadImage('/guanyisearch-lockup.png').catch(() => null),
   ]);
   const ctx = canvas.getContext('2d');
   canvas.width = size.width;

@@ -164,7 +164,12 @@
 /* language is a quiet line, not a boxed control */
 .home-footer-lang { position: relative; }
 /* same trigger and panel as the header, opening upward from the footer row */
-.home-footer-lang .psn-lang-menu { top: 100%; bottom: auto; right: auto; left: 0; margin: 0; z-index: 40; }
+.home-footer-lang .psn-lang-menu {
+  top: 100%; bottom: auto; margin: 0; z-index: 40;
+  /* 2026-12-04：语言菜单靠右对齐，别向右撑出页面。 */
+  left: auto; right: 0;
+  width: min(200px, calc(100vw - 32px));
+}
 .home-footer-lang .psn-lang-trigger { color: rgba(255, 255, 255, 0.6); }
 .home-footer-lang .psn-lang-trigger:hover { color: #fff; }
 .home-footer-lang-btn {
@@ -1050,8 +1055,10 @@
 
 /* 窄屏：描述和社交并排会挤，退回上下两行。 */
 @media (max-width: 900px) {
-  .home-footer-brand { flex-direction: column; gap: 18px; }
+  .home-footer-brand { flex-direction: column; justify-content: flex-start; gap: 18px; }
   .home-footer-brand .home-footer-quick { padding-top: 0; }
+  /* 列方向时 flex-basis:62ch 会变成“高度”，把描述段撑出一大片空白。 */
+  .home-footer-intro { flex: none; max-width: 100%; }
 }
 
 /* 字标和内容用同一套页边距，窄屏才不会比链接列窄一截。 */

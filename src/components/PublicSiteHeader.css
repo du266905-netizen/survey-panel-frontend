@@ -92,7 +92,7 @@
 }
 
 .psn-brand { display: inline-flex; flex: none; align-items: center; text-decoration: none; }
-.psn-brand img { display: block; width: auto; height: 24px; }
+.psn-brand > img { display: block; width: auto; height: 24px; }
 
 /* ---- the four groups ---------------------------------------------------- */
 
@@ -388,13 +388,27 @@
 }
 .psn-mobile-lang button.is-selected { border-color: #fff; color: #fff; }
 
+/* 窄屏空间不够，组合标固定停在图标状态（字标收起），滚动时不再变化。 */
+@media (max-width: 600px) {
+  .psn-lockup {
+    --lockup-h: 22px;
+    width: calc(var(--lockup-h) * 1.386);
+  }
+  .psn-lockup .psn-lockup-word { transform: translateX(calc(var(--lockup-h) * -5.741)); }
+}
+
+@media (max-width: 480px) {
+  .psn-lockup { --lockup-h: 19px; }
+}
+
 @media (max-width: 1180px) {
   .psn-bar { width: 100%; height: 64px; gap: 0; padding: 0 20px; }
-  .psn-brand img { height: 23px; }
+  .psn-lockup { --lockup-h: 21px; }
+  .psn-brand > img { height: 23px; }
   .psn-groups,
   .psn-lang,
   .psn-bar .psn-signin-wrap { display: none; }
-  .psn-burger { display: grid; color: #141413; }
+  .psn-burger { display: grid; color: #FFFFFF; }
   .psn-actions { gap: 10px; }
   .psn-cta { height: 38px; font-size: 12px; padding: 0 13px; }
 }

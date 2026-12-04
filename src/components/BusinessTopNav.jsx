@@ -13,7 +13,7 @@ import BusinessBalanceChip from './BusinessBalanceChip';
 import BusinessAddFundsDialog from '../pages/research/BusinessAddFundsDialog';
 import BusinessLanguagePicker from './BusinessLanguagePicker';
 import NotificationBell from './NotificationBell';
-import Logo from './Logo';
+import BrandLockup from './BrandLockup';
 import './BusinessTopNav.css';
 
 /* The research workspace's top navigation.
@@ -128,7 +128,7 @@ export default function BusinessTopNav({ activeId, onReplayTour }) {
     <header className={`business-topnav${condensed ? ' is-condensed' : ''}`}>
       <div className="business-topnav-inner">
         <button type="button" className="business-topnav-brand" onClick={() => go('/business/workspace')} aria-label="GuanyiSearch workspace home">
-          <Logo size="sm" />
+          <BrandLockup collapsed={condensed} tone="dark" height={25} />
         </button>
 
         <nav className="business-topnav-links" aria-label={t('工作区导航', 'Workspace navigation')}>

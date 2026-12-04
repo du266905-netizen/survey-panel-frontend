@@ -102,7 +102,7 @@ export default function BusinessAddFundsModal({ open, onClose }) {
           <X size={18} aria-hidden="true" />
         </button>
 
-        <img className="business-funds-wordmark" src="/guanyisearch-wordmark.png" alt="GUANYISEARCH" />
+        <img className="business-funds-wordmark" src="/guanyisearch-lockup.png" alt="GUANYISEARCH" />
 
         <header className="business-funds-head">
           <h2 id="business-funds-title">{ui.addFunds || 'Add funds'}</h2>
