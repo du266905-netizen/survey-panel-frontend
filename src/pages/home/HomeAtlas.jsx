@@ -10,6 +10,7 @@ import businessHandshake from '../../assets/illustrations/business-handshake.jpg
 import newsWallIllustration from '../../assets/home/news-wall-illustration.png';
 import surveyParticipationIllustration from '../../assets/home/survey-participation-illustration.png';
 import './HomeAtlas.css';
+import IntroCurtain from '../../components/IntroCurtain';
 
 
 /* Homepage hero copy, one entry per frame. 2026-11-12: the owner set the two
@@ -96,6 +97,7 @@ export default function HomeAtlas() {
   const hero = heroFor(language);
   return (
     <main className="home-atlas">
+      <IntroCurtain />
       <div className="home-atlas-frame" aria-hidden="true" />
       <PublicSiteHeader
         stripStart={(
