@@ -72,14 +72,14 @@
 /* 2026-11-29：白底试色那层给细条留了 1px border-bottom #e5e3dd，
    压在黑底上就是那条“白线”。这里去掉，让计时线直接贴细条下沿。 */
 .psn.is-overhero:not(.is-condensed) .psn-strip {
-  background: #000000;
+  background: #2E4980;
   border-bottom-color: transparent;
 }
-.psn.is-overhero:not(.is-condensed) .psn-strip-link { color: #6D8C9D; }
-.psn.is-overhero:not(.is-condensed) .psn-strip-link:hover { color: #DDE5EF; }
-.psn.is-overhero:not(.is-condensed) .psn-rotation-toggle { color: #6D8C9D; }
-.psn.is-overhero:not(.is-condensed) .psn-rotation-toggle:hover { color: #DDE5EF; }
-.psn.is-overhero:not(.is-condensed) .psn-rotation-toggle.is-stopped { color: #6D8C9D; }
+.psn.is-overhero:not(.is-condensed) .psn-strip-link { color: #FFFFFF; }
+.psn.is-overhero:not(.is-condensed) .psn-strip-link:hover { color: #FFFFFF; }
+.psn.is-overhero:not(.is-condensed) .psn-rotation-toggle { color: #FFFFFF; }
+.psn.is-overhero:not(.is-condensed) .psn-rotation-toggle:hover { color: #FFFFFF; }
+.psn.is-overhero:not(.is-condensed) .psn-rotation-toggle.is-stopped { color: #FFFFFF; }
 
 .psn-bar {
   display: flex;
@@ -418,7 +418,7 @@
 .psn-strip {
   height: 36px;
   overflow: hidden;
-  background: #2b2b2b;
+  background: #2E4980;
   opacity: 1;
   transition:
     height .34s cubic-bezier(.22, 1, .36, 1),
@@ -442,7 +442,7 @@
 }
 .psn-strip-start { display: flex; align-items: center; margin-right: auto; }
 .psn-strip-link {
-  color: rgba(255, 255, 255, .74);
+  color: #FFFFFF;
   font: 500 12px/1 var(--font-sans);
   letter-spacing: .01em;
   text-decoration: none;
@@ -564,15 +564,15 @@
 .psn-signin:hover,
 .psn-signin.is-open { color: #fff; }
 .psn-strip {
-  background: #000000;
+  background: #2E4980;
   border-bottom: 0;
 }
-.psn-strip-link { color: #6D8C9D; }
-.psn-strip-link:hover { color: #DDE5EF; }
+.psn-strip-link { color: #FFFFFF; }
+.psn-strip-link:hover { color: #FFFFFF; }
 /* 黑条上主按钮反白，否则黑底黑按钮看不见。 */
 .psn-cta { background: #FFFFFF; color: #141413; }
 .psn-cta:hover { background: #E8E5E1; }
-.psn .psn-rotation-toggle { color: #6D8C9D; }
+.psn .psn-rotation-toggle { color: #FFFFFF; }
 .psn .psn-rotation-toggle:hover { color: #DDE5EF; }
 .psn .psn-rotation-toggle.is-stopped { color: #6D8C9D; }
 .psn .psn-rotation-toggle { color: rgba(20, 20, 19, .72); }

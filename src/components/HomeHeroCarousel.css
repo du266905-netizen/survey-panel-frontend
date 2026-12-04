@@ -16,7 +16,7 @@
   z-index: 3;
   height: 2px;
   /* 与二级栏的 Steel blue 同族：底轨用同一色 12%，不填的部分也有形。 */
-  background: rgba(109, 140, 157, .18);
+  background: rgba(255, 255, 255, .18);
   pointer-events: none;
 }
 
@@ -26,7 +26,7 @@
   height: 100%;
   /* 2026-11-29：计时线改用色卡 Steel blue #6D8C9D，和二级栏文字同一个颜色，
      两块读起来是一套；压在视频上不抢画面。 */
-  background: #6D8C9D;
+  background: #FFFFFF;
   transform: scaleX(0);
   transform-origin: left center;
   /* Its own layer: the bar is written every frame and must not repaint the
