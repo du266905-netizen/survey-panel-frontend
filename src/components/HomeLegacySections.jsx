@@ -297,7 +297,7 @@ export function HomeFooter() {
               </div>
             </div>
         </div>
-        <nav ref={navRef} className="home-footer-nav" aria-label="Footer navigation">{footerColumns.map((column, columnIndex) => <details key={column.id} className="home-footer-group" open={desktop || undefined}><summary>{column.label}<ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" /></summary>{column.blocks.map((block, index) => <div className="home-footer-block" key={block.label || index}>{block.label && <p className="home-footer-sublabel">{block.label}</p>}{block.links.map((item) => (item.external ? <a key={item.to} href={item.to} target="_blank" rel="noopener noreferrer">{item.label}</a> : <Link key={item.to} to={withLanguage(item.to, language)}>{item.label}</Link>))}</div>)}</details>)}</nav>
+        <nav ref={navRef} className="home-footer-nav" aria-label="Footer navigation">{footerColumns.map((column, columnIndex) => <details key={column.id} className="home-footer-group" open={desktop || undefined}><summary>{column.label}<ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" /></summary>{column.blocks.map((block, index) => <div className="home-footer-block" key={block.label || index}>{block.label && <p className="home-footer-sublabel">{block.label}</p>}{block.links.map((item) => (item.external ? <a key={item.to} href={item.to} target="_blank" rel="noopener noreferrer">{item.label}</a> : <a key={item.to} href={withLanguage(item.to, language)} target="_blank" rel="noopener noreferrer">{item.label}</a>))}</div>)}</details>)}</nav>
       </div>
       <div className="home-continuation-container home-footer-bottom">
         <div className="home-footer-legal">
@@ -388,14 +388,16 @@ export function HomeCommunityCta({
         <AtlasTypewriter begin={copy.begin} prompts={copy.prompts} />
         <div className="home-community-cta-actions">
           {items.map((item) => (
-            <Link
+            <a
               key={`${item.to}${item.label}`}
               className={`home-community-cta-button ${item.primary ? 'is-primary' : 'is-secondary'}`}
-              to={withLanguage(item.to, language)}
+              href={withLanguage(item.to, language)}
+              target="_blank"
+              rel="noopener noreferrer"
             >
               {item.label}
               {item.arrow ? <ArrowUpRight size={17} strokeWidth={1.8} aria-hidden="true" /> : null}
-            </Link>
+            </a>
           ))}
         </div>
         <NewsletterForm language={language} />

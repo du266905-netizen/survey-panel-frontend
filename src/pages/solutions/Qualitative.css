@@ -74,12 +74,12 @@
 }
 
 .qual-page .qu-action--primary {
-  border-color: var(--pub-lime);
-  background: var(--pub-lime);
+  border-color: #FFFFFF;
+  background: #FFFFFF;
   color: #141413;
 }
 
-.qual-page .qu-action--primary:hover { border-color: var(--pub-lime-deep); background: var(--pub-lime-deep); }
+.qual-page .qu-action--primary:hover { border-color: #E8E5E1; background: #E8E5E1; }
 
 .qual-page .qu-action--quiet { border-color: rgba(250, 249, 245, .34); color: #FFFFFF; }
 .qual-page .qu-action--quiet:hover { border-color: #FFFFFF; background: rgba(250, 249, 245, .08); }

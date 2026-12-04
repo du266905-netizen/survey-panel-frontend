@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import HomeLegacySections from '../../components/HomeLegacySections';
-import { useLanguage } from '../../components/LanguageContext';
+import { useLanguage, withLanguage } from '../../components/LanguageContext';
 import PublicSiteHeader from '../../components/PublicSiteHeader';
 import HomeHeroCarousel from '../../components/HomeHeroCarousel';
 import HeroRotationToggle from '../../components/HeroRotationToggle';
@@ -38,6 +38,7 @@ function heroFor(language) {
 }
 
 function AtlasNode({ name, className, to, eyebrow, title, image, onActive, onInactive, soon = false }) {
+  const { language } = useLanguage();
   const content = (
     <>
       <span className="atlas-node-image">
@@ -56,16 +57,18 @@ function AtlasNode({ name, className, to, eyebrow, title, image, onActive, onIna
   }
 
   return (
-    <Link
+    <a
       className={`atlas-node ${className}`}
-      to={to}
+      href={withLanguage(to, language)}
+      target="_blank"
+      rel="noopener noreferrer"
       onMouseEnter={() => onActive(name)}
       onMouseLeave={onInactive}
       onFocus={() => onActive(name)}
       onBlur={onInactive}
     >
       {content}
-    </Link>
+    </a>
   );
 }
 

@@ -185,12 +185,12 @@ export default function PublicSiteHeader({ stripStart = null }) {
       );
     }
     return (
-      <Link className="psn-item" to={withLanguage(item.to, language)} key={item.id || item.to} onClick={closeAll}>
+      <a className="psn-item" href={withLanguage(item.to, language)} target="_blank" rel="noopener noreferrer" key={item.id || item.to} onClick={closeAll}>
         <span>
           <strong>{navTitle(item, entry) || local?.title}</strong>
         </span>
         <ArrowUpRight aria-hidden="true" size={15} strokeWidth={1.7} />
-      </Link>
+      </a>
     );
   };
   const selectLanguage = (code) => {
@@ -251,8 +251,8 @@ export default function PublicSiteHeader({ stripStart = null }) {
       <div className="psn-strip">
         <div className="psn-strip-inner">
           {stripStart ? <div className="psn-strip-start">{stripStart}</div> : null}
-          <Link className="psn-strip-link" to={withLanguage('/careers', language)}>{solutionNavCopy[language]?.__jobSearch || jobSearchLabels[language] || jobSearchLabels.en}</Link>
-          <Link className="psn-strip-link" to={withLanguage('/business/access', language)}>{chrome.header.contactSales}</Link>
+          <a className="psn-strip-link" href={withLanguage('/careers', language)} target="_blank" rel="noopener noreferrer">{solutionNavCopy[language]?.__jobSearch || jobSearchLabels[language] || jobSearchLabels.en}</a>
+          <a className="psn-strip-link" href={withLanguage('/business/access', language)} target="_blank" rel="noopener noreferrer">{chrome.header.contactSales}</a>
         </div>
       </div>
 
@@ -276,7 +276,7 @@ export default function PublicSiteHeader({ stripStart = null }) {
                 onMouseLeave={() => { if (hasItems) scheduleClose(); }}
               >
                 {group.to ? (
-                  <Link className="psn-trigger" to={withLanguage(group.to, language)} onClick={closeAll}>{chrome.groups[group.id] || group.label}</Link>
+                  <a className="psn-trigger" href={withLanguage(group.to, language)} target="_blank" rel="noopener noreferrer" onClick={closeAll}>{chrome.groups[group.id] || group.label}</a>
                 ) : hasItems ? (
                   <button
                     className={`psn-trigger${isOpen ? ' is-open' : ''}`}
