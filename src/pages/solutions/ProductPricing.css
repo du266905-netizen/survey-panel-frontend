@@ -69,7 +69,7 @@
   color: #141413;
 }
 
-.product-pricing-page .pp-action--primary:hover { border-color: #E8E5E1; background: #E8E5E1; }
+.product-pricing-page .pp-action--primary:hover { border-color: #FFFFFF; background: #FFFFFF; }
 
 .product-pricing-page .pp-action--quiet {
   border-color: rgba(250, 249, 245, .34);

@@ -68,7 +68,7 @@
   color: #141413;
 }
 
-.mixed-methods-page .mm-action--primary:hover { border-color: #E8E5E1; background: #E8E5E1; }
+.mixed-methods-page .mm-action--primary:hover { border-color: #FFFFFF; background: #FFFFFF; }
 
 .mixed-methods-page .mm-action--quiet {
   border-color: rgba(250, 249, 245, .34);
