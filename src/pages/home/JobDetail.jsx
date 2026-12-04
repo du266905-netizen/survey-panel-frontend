@@ -119,7 +119,7 @@ const jobContent = {
   },
 };
 
-export default function JobDetail({ chrome = null }) {
+export default function JobDetail() {
   const { language } = useLanguage();
   const { slug } = useParams();
   const copy = careersCopy[language] || careersCopy['en-US'];
