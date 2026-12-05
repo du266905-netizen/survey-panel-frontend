@@ -112,6 +112,19 @@
   gap: 10px;
 }
 
+.business-tour-skip {
+  border: 0;
+  background: transparent;
+  color: #8d948d;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  padding: 0 2px;
+}
+
+.business-tour-skip:hover { color: #141413; }
+
 .business-tour-back {
   border: 0;
   background: transparent;

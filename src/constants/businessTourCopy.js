@@ -16,6 +16,7 @@ export const businessTourCopy = {
     close: '关闭介绍',
     next: '下一个',
     back: '上一个',
+    skip: '跳过',
     finish: '开始使用',
     progress: '{current}/{total}',
     steps: [
@@ -49,6 +50,7 @@ export const businessTourCopy = {
     close: 'Close tour',
     next: 'Next',
     back: 'Back',
+    skip: 'Skip',
     finish: 'Start using the workspace',
     progress: '{current}/{total}',
     steps: [

@@ -253,6 +253,7 @@ export default function BusinessTour({ open, language, onClose, onFinish }) {
         <footer className="business-tour-footer">
           <span className="business-tour-count" aria-live="polite">{progress}</span>
           <div className="business-tour-actions">
+            <button className="business-tour-skip" type="button" onClick={() => onFinish?.()}>{copy.skip}</button>
             {index > 0 && <button className="business-tour-back" type="button" onClick={goBack}>{copy.back}</button>}
             <button className="business-tour-next" type="button" onClick={goNext}>
               {isLast ? copy.finish : copy.next}

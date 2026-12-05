@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import { getNotifications, markNotificationRead } from '../api/realApi';
+import { useLanguage } from './LanguageContext';
+import { pick } from '../content/projectStatus';
+import { isOnboardingOpen, subscribeOnboarding } from './onboardingGate';
 import './AnnouncementModal.css';
 
 /* 公告弹窗。
@@ -16,7 +19,15 @@ const seenIds = () => {
 };
 
 export default function AnnouncementModal() {
+  const { language } = useLanguage();
   const [items, setItems] = useState([]);
+  const [blocked, setBlocked] = useState(isOnboardingOpen);
+  const closeLabel = pick(language, '关闭', 'Close', '關閉');
+  const dismissLabel = pick(language, '知道了', 'Got it', '知道了');
+
+  /* The questions, welcome card and tour own the first visit. An announcement
+     waits until they are done instead of stacking a second dialog on top. */
+  useEffect(() => subscribeOnboarding(setBlocked), []);
 
   useEffect(() => {
     let alive = true;
@@ -42,11 +53,11 @@ export default function AnnouncementModal() {
     setItems([]);
   };
 
-  if (!items.length) return null;
+  if (!items.length || blocked) return null;
 
   return (
     <div className="ann-layer" role="dialog" aria-modal="true" aria-labelledby="ann-title">
-      <button type="button" className="ann-scrim" onClick={dismiss} aria-label="关闭" />
+      <button type="button" className="ann-scrim" onClick={dismiss} aria-label={closeLabel} />
       <section className="ann-card">
         <button type="button" className="ann-close" onClick={dismiss} aria-label="关闭"><X size={16} /></button>
         <header className="ann-hero">
@@ -56,7 +67,7 @@ export default function AnnouncementModal() {
           {String(items[0].body || '').split(/\n{2,}/).filter(Boolean).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
         <footer className="ann-actions">
-          <button type="button" className="ann-primary" onClick={dismiss}>知道了</button>
+          <button type="button" className="ann-primary" onClick={dismiss}>{dismissLabel}</button>
         </footer>
       </section>
     </div>

@@ -254,7 +254,7 @@ const englishCopy = {
       onboarding: {
         step: 'Step {current} of {total}', titles: ['What brings you to guanyisearch?', 'What are you hoping to understand?', 'Where does your research sit?'], intros: ['Pick whichever is closest. Every service stays open either way.', 'A rough starting point is enough — the detail can go into the brief later.', 'This only shapes how we frame your workspace — not what you can ask for.'],
         individual: ['Researching on my own', 'Following a question of my own, for study, learning, or an independent project.'], organisation: ['Researching for an organisation', 'Planning research for a company, institution, public body, or non-profit.'],
-        intents: [['Understand a question', 'A considered way to learn from people in a place or community.'], ['Understand a market', 'How people, context, or local expression differ across a region.'], ['Prepare a decision', 'Evidence for a product, brand, channel, or market-entry decision.']], organisationTypes: [['Business or commercial', 'A company, brand, agency, retailer, or commercial team.'], ['Research or education', 'A university, school, research centre, or academic project.'], ['Non-profit or public', 'A charity, community organisation, public body, or civic programme.']], back: 'Back', continue: 'Continue', enter: 'Enter workspace', saving: 'Saving preferences…',
+        intents: [['Understand a question', 'A considered way to learn from people in a place or community.'], ['Understand a market', 'How people, context, or local expression differ across a region.'], ['Prepare a decision', 'Evidence for a product, brand, channel, or market-entry decision.']], organisationTypes: [['Business or commercial', 'A company, brand, agency, retailer, or commercial team.'], ['Research or education', 'A university, school, research centre, or academic project.'], ['Non-profit or public', 'A charity, community organisation, public body, or civic programme.']], skip: 'Skip', back: 'Back', continue: 'Continue', enter: 'Enter workspace', saving: 'Saving preferences…',
       },
     },
     dashboard: {
@@ -788,7 +788,7 @@ const businessWorkspaceCopyByLanguage = {
     onboarding: {
       step: '第 {current} 步，共 {total} 步', titles: ['是什么让你来到 guanyisearch？', '你希望了解什么？', '你的研究以什么身份进行？'], intros: ['选最接近的一项就行。无论选哪一项，所有服务都对你开放。', '大概的起点就够，具体信息留到简报里再写。', '这只决定我们如何组织你的工作区，不会限制你能提的问题。'],
       individual: ['我自己在研究', '以个人身份追一个问题，用于学习、研究或独立项目。'], organisation: ['代表组织在做研究', '为企业、机构、公共部门或非营利组织筹备研究。'],
-      intents: [['理解一个问题', '用审慎的方式，了解某地或某个社群中的人。'], ['理解一个市场', '了解一个地区中人群、情境或本地表达的差异。'], ['为决策取证据', '为产品、品牌、渠道或市场进入决策取得依据。']], organisationTypes: [['企业或商业', '公司、品牌、代理机构、零售商或商业团队。'], ['研究或教育', '大学、学校、研究中心或学术项目。'], ['非营利或公共', '公益机构、社群组织、公共部门或社会项目。']], back: '返回', continue: '继续', enter: '进入工作区', saving: '正在保存偏好…',
+      intents: [['理解一个问题', '用审慎的方式，了解某地或某个社群中的人。'], ['理解一个市场', '了解一个地区中人群、情境或本地表达的差异。'], ['为决策取证据', '为产品、品牌、渠道或市场进入决策取得依据。']], organisationTypes: [['企业或商业', '公司、品牌、代理机构、零售商或商业团队。'], ['研究或教育', '大学、学校、研究中心或学术项目。'], ['非营利或公共', '公益机构、社群组织、公共部门或社会项目。']], skip: '跳过', back: '返回', continue: '继续', enter: '进入工作区', saving: '正在保存偏好…',
     },
   },
   'zh-Hant': {
@@ -817,7 +817,7 @@ const businessWorkspaceCopyByLanguage = {
     onboarding: {
       step: '第 {current} 步，共 {total} 步', titles: ['是什麼讓你來到 guanyisearch？', '你希望了解什麼？', '你的研究以什麼身分進行？'], intros: ['選最接近的一項就行。無論選哪一項，所有服務都對你開放。', '大概的起點就夠，具體資訊留到簡報裡再寫。', '這只決定我們如何組織你的工作區，不會限制你能提的問題。'],
       individual: ['我自己在研究', '以個人身分追一個問題，用於學習、研究或獨立專案。'], organisation: ['代表組織在做研究', '為企業、機構、公共部門或非營利組織籌備研究。'],
-      intents: [['理解一個問題', '用審慎的方式，了解某地或某個社群中的人。'], ['理解一個市場', '了解一個地區中人群、情境或本地表達的差異。'], ['為決策取證據', '為產品、品牌、通路或市場進入決策取得依據。']], organisationTypes: [['企業或商業', '公司、品牌、代理機構、零售商或商業團隊。'], ['研究或教育', '大學、學校、研究中心或學術專案。'], ['非營利或公共', '公益機構、社群組織、公共部門或社會專案。']], back: '返回', continue: '繼續', enter: '進入工作區', saving: '正在儲存偏好…',
+      intents: [['理解一個問題', '用審慎的方式，了解某地或某個社群中的人。'], ['理解一個市場', '了解一個地區中人群、情境或本地表達的差異。'], ['為決策取證據', '為產品、品牌、通路或市場進入決策取得依據。']], organisationTypes: [['企業或商業', '公司、品牌、代理機構、零售商或商業團隊。'], ['研究或教育', '大學、學校、研究中心或學術專案。'], ['非營利或公共', '公益機構、社群組織、公共部門或社會專案。']], skip: '跳過', back: '返回', continue: '繼續', enter: '進入工作區', saving: '正在儲存偏好…',
     },
   },
 };

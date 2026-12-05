@@ -39,7 +39,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
-import { completeBusinessResearchOnboarding, createBusinessPayment, createBusinessProject, decideBusinessProjectQuote, deleteBusinessProject, getBusinessOnboarding, getBusinessQuestionnaireDrafts, getBusinessWorkspace, saveBusinessOnboarding, submitBusinessProject, updateBusinessProject } from '../../api/realApi';
+import { completeBusinessResearchOnboarding, createBusinessPayment, createBusinessProject, decideBusinessProjectQuote, deleteBusinessProject, getBusinessOnboarding, getBusinessQuestionnaireDrafts, getBusinessWorkspace, submitBusinessProject, updateBusinessProject } from '../../api/realApi';
 import { useAuth } from '../../components/AuthContext';
 import BusinessBalanceChip, { BUSINESS_BALANCE_REFRESH_EVENT } from '../../components/BusinessBalanceChip';
 import CompletionDialog from '../../components/CompletionDialog';
@@ -59,6 +59,7 @@ import BusinessContactBand from '../../components/BusinessContactBand';
 import BusinessWorkspaceFooter from '../../components/BusinessWorkspaceFooter';
 import AtlasTypewriter from '../../components/AtlasTypewriter';
 import BusinessTour from '../../components/BusinessTour';
+import { setOnboardingOpen } from '../../components/onboardingGate';
 import welcomeMarketImage from '../../assets/business/welcome-market-exploration.jpg';
 import './BusinessWorkspaceTheme.css';
 import './BusinessResearchType.css';
@@ -188,6 +189,23 @@ const BUSINESS_TOUR_ENABLED = true;
 /* 2026-11-20：首访三问向导暂时关闭。新版式下它只剩一层深色模糊遮罩，
    新账号一进来整页被压暗且看不到弹窗；等版式定稿后重做，再把开关打开。 */
 const ONBOARDING_WIZARD_ENABLED = true;
+
+function onboardingSkipKey(user) {
+  const identity = String(user?.id || user?.email || '').trim().toLowerCase();
+  return identity ? `guanyi-business-onboarding-skip:${identity}` : '';
+}
+
+function hasSkippedOnboarding(user) {
+  const key = onboardingSkipKey(user);
+  if (!key || typeof window === 'undefined') return false;
+  return window.localStorage.getItem(key) === 'skipped';
+}
+
+function storeOnboardingSkipped(user) {
+  const key = onboardingSkipKey(user);
+  if (!key || typeof window === 'undefined') return;
+  window.localStorage.setItem(key, 'skipped');
+}
 
 function tourStorageKey(user) {
   const identity = String(user?.id || user?.email || '').trim().toLowerCase();
@@ -451,7 +469,7 @@ export default function BusinessWorkspace() {
           .then((data) => data?.onboarding || null)
           .catch(() => null);
         const savedOnThisDevice = onboardingDraft;
-        const onboarded = Boolean(response.data.profile?.researchOnboardedAt || savedOnThisDevice);
+        const onboarded = Boolean(response.data.profile?.researchOnboardedAt || savedOnThisDevice || hasSkippedOnboarding(user));
         /* A first visit ALWAYS gets the time of day. Someone coming back gets
            "Welcome back" about half the time and the time of day otherwise, so
            the page does not read as a fixed banner. */
@@ -578,31 +596,56 @@ export default function BusinessWorkspace() {
          route's enum with a 400, so every "individual" signup was unable to
          finish onboarding. Keep the local state (the org step needs it), just
          do not put it on the wire. */
+      /* One write, one endpoint: the older fallback to PUT /business/onboarding
+         left two records to keep in step and could report success while the
+         research profile stayed empty. */
       const response = await completeBusinessResearchOnboarding({
         researchRole: onboarding.researchRole,
         researchIntent: onboarding.researchIntent,
         ...(onboarding.researchRole === 'ORGANIZATION' ? { organizationType: onboarding.organizationType } : {}),
       });
       setWorkspace((current) => ({ ...current, profile: response.data.profile }));
-      await saveBusinessOnboarding({ researchRole: onboarding.researchRole, researchIntent: onboarding.researchIntent }).catch(() => {});
       setOnboardingComplete(true);
       if (BUSINESS_TOUR_ENABLED && !hasSeenBusinessTour(user)) setWelcomeOpen(true);
-    } catch (error) {
-      const status = error.response?.status;
-      if (!status || status >= 500 || [404, 405, 501].includes(status)) {
-        await saveBusinessOnboarding({ researchRole: onboarding.researchRole, researchIntent: onboarding.researchIntent }).catch(() => {});
-        setOnboardingComplete(true);
-        if (BUSINESS_TOUR_ENABLED && !hasSeenBusinessTour(user)) setWelcomeOpen(true);
-        setMessage(feedbackCopy.preferencesSaved);
-      } else {
-        /* Inside the dialog: the page-level banner sits behind the dimmed
-           overlay, so a failure used to look like a button that does nothing. */
-        setOnboardingError(feedbackCopy.savePreferencesError);
-      }
+    } catch {
+      /* Inside the dialog: the page-level banner sits behind the dimmed
+         overlay, so a failure used to look like a button that does nothing. */
+      setOnboardingError(feedbackCopy.savePreferencesError);
     } finally {
       setOnboardingSaving(false);
     }
   };
+
+  /* Skipping is a dismissal, not an answer: nothing is written, the questions
+     come back on the next visit, and the tour does not chain straight after. */
+  const skipOnboarding = () => {
+    if (onboardingSaving) return;
+    /* Per account on this device, like the welcome and tour flags: a skip means
+       the questions stay out of the way instead of returning every load. */
+    storeOnboardingSkipped(user);
+    setOnboardingComplete(true);
+    setOnboardingError('');
+  };
+
+  useEffect(() => {
+    if (!wizardOpen) return undefined;
+    const onKey = (event) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      storeOnboardingSkipped(user);
+      setOnboardingComplete(true);
+      setOnboardingError('');
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [wizardOpen]);
+
+  /* The announcement modal lives on the route wrapper, so the workspace tells
+     it when the introduction is on screen. */
+  useEffect(() => {
+    setOnboardingOpen(wizardOpen || welcomeOpen || tourOpen);
+    return () => setOnboardingOpen(false);
+  }, [wizardOpen, welcomeOpen, tourOpen]);
 
   const advanceOnboarding = () => {
     setOnboardingError('');
@@ -1368,7 +1411,10 @@ export default function BusinessWorkspace() {
             </div>}
             {onboardingError && <p className="business-onboarding-error" role="alert">{onboardingError}</p>}
             <footer className="business-onboarding-actions">
-              {onboardingStep > 0 && <button className="business-onboarding-back" type="button" onClick={() => setOnboardingStep((current) => current - 1)}>{copy.onboarding.back}</button>}
+              <div className="business-onboarding-left">
+                {onboardingStep > 0 && <button className="business-onboarding-back" type="button" onClick={() => setOnboardingStep((current) => current - 1)}>{copy.onboarding.back}</button>}
+                <button className="business-onboarding-skip" type="button" onClick={skipOnboarding}>{copy.onboarding.skip || 'Skip'}</button>
+              </div>
               <button className="business-onboarding-next" type="button" disabled={(onboardingStep === 0 && !onboarding.researchRole) || (onboardingStep === 1 && !onboarding.researchIntent) || (onboardingStep === 2 && !onboarding.organizationType) || onboardingSaving} onClick={advanceOnboarding}>
                 {onboardingSaving ? <LoaderCircle className="animate-spin" size={16} /> : onboardingStep === (onboarding.researchRole === 'ORGANIZATION' ? 2 : 1) ? copy.onboarding.enter : copy.onboarding.continue}
                 {!onboardingSaving && <ArrowRight size={15} />}

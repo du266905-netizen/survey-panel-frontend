@@ -1,85 +1,3 @@
-/* Onboarding wizard palette.
- *
- * The wizard sat on a warm cream (#fbf8f0) with green ink and green-tinted
- * cards, while the public site is a cool paper (#fcfdfb) with neutral ink.
- * Side by side the two read as different brands, so the palette is moved onto
- * the public one. Colours only — no structure, no layout, no sizing.
- *
- * A previous revision of this file also rearranged the workspace home. That is
- * reverted: the authenticated workspace could not be verified from here, and a
- * grid restructure risks hiding real content.
- */
-
-/* ---- palette ---- */
-
-.business-onboarding {
-  --proto-ink: #1F1F1F;
-  --proto-soft: #4a544d;
-  --proto-muted: #5f6862;
-  --proto-faint: #8d948d;
-  --proto-line: rgba(20, 26, 23, .11);
-  --proto-line-2: rgba(20, 26, 23, .22);
-  --proto-paper: #fcfdfb;
-
-  background: var(--proto-paper);
-  color: var(--proto-ink);
-}
-
-/* the top rule becomes ink rather than forest, so it matches the public frame */
-.business-onboarding::before {
-  background: var(--proto-ink);
-}
-
-.business-onboarding-chrome {
-  border-bottom: 1px solid var(--proto-line);
-}
-
-.business-onboarding-chrome > div {
-  color: var(--proto-muted);
-}
-
-.business-onboarding-chrome strong {
-  color: var(--proto-ink);
-}
-
-.business-onboarding h1 {
-  color: var(--proto-ink);
-}
-
-.business-onboarding-intro {
-  color: var(--proto-muted);
-}
-
-.business-onboarding-step {
-  color: var(--proto-faint);
-}
-
-/* cards move off the green tint onto paper with a hairline */
-.business-onboarding .business-onboarding-options button {
-  border-color: var(--proto-line);
-  background: var(--proto-paper);
-  color: var(--proto-soft);
-}
-
-.business-onboarding .business-onboarding-options button:hover,
-.business-onboarding .business-onboarding-options button.is-selected {
-  border-color: var(--proto-ink);
-  background: #eef2ec;
-  box-shadow: none;
-}
-
-.business-onboarding .business-onboarding-options strong {
-  color: var(--proto-ink);
-}
-
-.business-onboarding .business-onboarding-options small {
-  color: var(--proto-muted);
-}
-
-.business-onboarding footer > button:not(.business-button) {
-  color: var(--proto-soft);
-}
-
 /* ---- language picker ---------------------------------------------------- */
 
 /* The rail's picker was the last glass surface on the workspace: translucent
@@ -904,40 +822,6 @@
   .business-ai-brief-shell.has-assistant.is-collapsed {
     padding-left: 64px;
   }
-}
-
-/* 4. Wizard typography. Bodoni at 38px with -.046em tracking reads cramped:
-   the face is drawn for very large sizes. The reading serif is warmer at this
-   scale, and the option titles follow it so the two levels agree. */
-.business-onboarding h1 {
-  max-width: 560px;
-  font-family: var(--font-reading);
-  font-size: 38px;
-  font-weight: 600;
-  letter-spacing: -.018em;
-  line-height: 1.16;
-}
-
-.business-onboarding .business-onboarding-options strong {
-  font-family: var(--font-sans);
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -.01em;
-  line-height: 1.25;
-}
-
-.business-onboarding .business-onboarding-options small {
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.business-onboarding-intro {
-  font-size: 14px;
-  line-height: 1.65;
-}
-
-.business-onboarding .business-onboarding-options button {
-  padding: 24px;
 }
 
 /* =====================================================================
@@ -4889,312 +4773,6 @@ main.business-custom-request-page .business-custom-intro-copy > div > button:fir
 .business-avatar-crop-handle.is-se { bottom: -10px; right: -10px; }
 
 /* =====================================================================
-   5. Wizard as a split. The wizard is a fixed, full-screen surface, so the
-   two-column grid lives on the section itself and only the right column
-   scrolls. The left column carries the three questions the wizard asks —
-   the one the right column is currently on is the step marker.
-   ===================================================================== */
-
-.business-onboarding {
-  display: grid;
-  grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
-  grid-template-rows: auto minmax(0, 1fr);
-  background: #fff;
-  overflow: hidden;
-}
-
-/* the 7px ink bar belonged to the old full-width header */
-.business-onboarding::before { display: none; }
-
-.business-onboarding-rail {
-  display: flex;
-  grid-row: 1 / 3;
-  grid-column: 1;
-  min-width: 0;
-  flex-direction: column;
-  background: #e8ede5;
-  padding: clamp(26px, 3.2vw, 46px) clamp(24px, 3.4vw, 56px) clamp(24px, 3vw, 42px);
-}
-
-.business-onboarding-brand { display: flex; align-items: center; gap: 18px; }
-.business-onboarding-brand > img { flex: none; width: auto; height: 24px; }
-
-/* The globe reuses the workspace rail's treatment: globe alone on transparent
-   chrome, paper menu, ink for the current language. The base sheet renders this
-   control as a 44px grid tile with a visible language code. */
-.business-onboarding-brand .business-language-picker > button {
-  display: flex;
-  width: auto;
-  height: auto;
-  align-items: center;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background: transparent;
-  color: #1F1F1F;
-  padding: 6px;
-}
-
-.business-onboarding-brand .business-language-picker > button > span { display: none; }
-.business-onboarding-brand .business-language-picker > button > svg:first-child { width: 21px; height: 21px; }
-.business-onboarding-brand .business-language-picker > button > svg:last-child { width: 11px; height: 11px; }
-.business-onboarding-brand .business-language-picker > button svg { stroke-width: 1.75; }
-
-.business-onboarding-brand .business-language-picker > button:hover,
-.business-onboarding-brand .business-language-picker > button:focus-visible,
-.business-onboarding-brand .business-language-picker > button[aria-expanded='true'] {
-  border-color: rgba(20, 26, 23, .18);
-  background: #fff;
-  color: #1F1F1F;
-}
-
-.business-onboarding-brand .business-language-picker-menu {
-  top: 0;
-  bottom: auto;
-  left: calc(100% + 10px);
-  transform: none;
-  border: 1px solid rgba(20, 26, 23, .12);
-  border-radius: 8px;
-  background: #fff;
-  color: #1F1F1F;
-  box-shadow: 0 18px 40px rgba(20, 26, 23, .16);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-.business-onboarding-brand .business-language-picker-menu > p {
-  border-bottom-color: rgba(20, 26, 23, .11);
-  color: #5f6862;
-  font-size: 11px;
-  letter-spacing: .13em;
-}
-
-.business-onboarding-brand .business-language-picker-menu > div > button {
-  color: #4a544d;
-  font-size: 13px;
-}
-
-.business-onboarding-brand .business-language-picker-menu > div > button:hover,
-.business-onboarding-brand .business-language-picker-menu > div > button:focus-visible {
-  background: #e8ede5;
-  color: #1F1F1F;
-}
-
-.business-onboarding-brand .business-language-picker-menu > div > button.is-selected {
-  background: #1F1F1F;
-  color: #fff;
-}
-.business-onboarding-rail-body { margin: auto 0; padding: clamp(24px, 4vw, 46px) 0; }
-
-.business-onboarding-rail-lead {
-  max-width: 330px;
-  margin: 0 0 clamp(18px, 2.4vw, 28px);
-  color: #1F1F1F;
-  font-family: var(--font-sans);
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: -.016em;
-  line-height: 1.24;
-}
-
-.business-onboarding-rail-list {
-  display: grid;
-  gap: clamp(14px, 1.8vw, 22px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.business-onboarding-rail-list > li {
-  display: grid;
-  grid-template-columns: 26px minmax(0, 1fr);
-  gap: 12px;
-  opacity: .5;
-  transition: opacity .18s ease;
-}
-
-.business-onboarding-rail-list > li.is-done { opacity: .78; }
-.business-onboarding-rail-list > li.is-current { opacity: 1; }
-.business-onboarding-rail-list > li.is-skipped { opacity: .32; }
-
-.business-onboarding-rail-index {
-  padding-top: 3px;
-  color: #6b756d;
-  font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .14em;
-}
-
-.business-onboarding-rail-copy { display: grid; gap: 5px; }
-
-.business-onboarding-rail-copy > strong {
-  color: #1F1F1F;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: -.012em;
-  line-height: 1.32;
-}
-
-.business-onboarding-rail-tag {
-  width: max-content;
-  border: 1px solid rgba(20, 26, 23, .2);
-  border-radius: 999px;
-  color: #4a544d;
-  font-family: var(--font-sans);
-  font-size: 9.5px;
-  font-weight: 800;
-  letter-spacing: .12em;
-  padding: 2px 7px 1px;
-  text-transform: uppercase;
-}
-
-.business-onboarding p.business-onboarding-rail-note {
-  max-width: 310px;
-  margin: clamp(22px, 3vw, 34px) 0 0;
-  border-top: 1px solid rgba(20, 26, 23, .16);
-  color: #5f6862;
-  /* a <p> inside the workspace root is flipped to the reading serif */
-  font-family: var(--font-sans) !important;
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.65;
-  padding-top: 15px;
-}
-
-.business-onboarding-chrome {
-  grid-row: 1;
-  grid-column: 2;
-  /* the same centred box as the shell, so the progress and the sign-in link
-     sit on the title's left and right edges instead of floating mid-column */
-  width: min(100%, 720px);
-  min-height: 0;
-  align-items: center;
-  justify-content: space-between;
-  margin: 0 auto;
-  border-bottom: 0;
-  padding: clamp(24px, 3vw, 42px) clamp(26px, 4vw, 64px) 0;
-}
-
-/* Label plus a separate square-cornered outlined button, the way the reference
-   researcher sign-up frames it — not one rounded pill holding both. The
-   element step matters: `Business.css` styles `.business-onboarding-chrome > div`
-   as an 11px uppercase label for the progress, and this wrapper is also a
-   direct child div. */
-.business-onboarding-signin {
-  display: inline-flex;
-  align-items: center;
-}
-
-.business-onboarding-chrome > .business-onboarding-signin {
-  gap: 14px;
-  color: #5f6862;
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.business-onboarding-signin-button {
-  display: inline-flex;
-  min-width: 104px;
-  min-height: 44px;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(20, 26, 23, .24);
-  border-radius: 3px;
-  background: #fff;
-  color: #1F1F1F;
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1;
-  padding: 0 22px;
-  text-decoration: none;
-  transition: background-color .35s ease, border-color .35s ease, color .35s ease;
-}
-
-/* Filled buttons darken to ink rather than tinting, so every action on both
-   surfaces answers the pointer the same way. */
-.business-onboarding-signin-button:hover { border-color: #1F1F1F; background-color: #e8ede5; }
-.business-onboarding-signin-button:focus-visible { outline: 2px solid #1F1F1F; outline-offset: 2px; }
-
-.business-onboarding-shell {
-  display: flex;
-  grid-row: 2;
-  grid-column: 2;
-  width: min(100%, 720px);
-  flex-direction: column;
-  margin: 0 auto;
-  overflow-y: auto;
-  padding: clamp(28px, 4vw, 56px) clamp(26px, 4vw, 64px) clamp(24px, 3vw, 44px);
-}
-
-/* Back / Continue sit directly under the cards, not on the bottom edge of the
-   column. They carried 'margin-top: auto', which in a column as tall as its grid
-   row poured every spare pixel in above the button: at 1440x900 the gap between
-   the cards and Continue measured 439px, the button top fell at 955 in a 900px
-   viewport, and the page itself scrolled (1075px of content). The wizard is three
-   short questions, so it now fits the viewport instead of scrolling, and the two
-   auto margins centre the block — auto margins never clip an overflowing top the
-   way 'justify-content: center' does on a short viewport. */
-.business-onboarding { height: 100svh; min-height: 0; }
-/* The wizard is an opaque overlay on top of the dashboard, and the dashboard is
-   still mounted underneath it. Left in flow it kept contributing its own 1075px,
-   so the document stayed scrollable behind a page that looks static. Take it out
-   of flow while the wizard is up; React keeps its state either way. */
-.business-workspace:has(> .business-onboarding) > .business-workspace-body { display: none; }
-.business-onboarding-shell > :first-child { margin-top: auto; }
-.business-onboarding footer { margin-top: 30px; padding-top: 0; }
-.business-onboarding-shell > footer { margin-bottom: auto; }
-/* The cards sit on white here, so the selected state borrows the rail's sage
-   rather than a tint of its own. */
-.business-onboarding .business-onboarding-options button {
-  border-color: rgba(20, 26, 23, .16);
-  background: #fff;
-}
-
-.business-onboarding .business-onboarding-options button:hover,
-.business-onboarding .business-onboarding-options button.is-selected {
-  border-color: #1F1F1F;
-  background: #e8ede5;
-}
-
-@media (max-width: 900px) {
-  .business-onboarding {
-    /* a phone stacks rail/chrome/questions, so the page scrolls again */
-    height: auto;
-    min-height: 100svh;
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto;
-    overflow: auto;
-  }
-
-  .business-onboarding-rail { grid-row: 1; grid-column: 1; padding: 24px 22px 26px; }
-  .business-onboarding-rail > img { height: 21px; }
-  .business-onboarding-rail-body { margin: 22px 0 0; padding: 0; }
-  /* the lead is framing; on a phone the numbered questions say it faster */
-  .business-onboarding-rail-lead { display: none; }
-  .business-onboarding-rail-list { gap: 15px; }
-  .business-onboarding-rail-note { margin-top: 22px; }
-  .business-onboarding-chrome { grid-row: 2; grid-column: 1; padding: 20px 22px 0; }
-  /* the pre-existing small-screen rule drops the progress to 9px */
-  .business-onboarding-chrome > div,
-  .business-onboarding-chrome strong { font-size: 11px; }
-  /* one line cannot hold both labels on a phone; the workspace header drops the
-     same word at this width, and the account label goes with it */
-  .business-onboarding-chrome > div > span { display: none; }
-  .business-onboarding-signin > span { display: none; }
-  .business-onboarding-shell { grid-row: 3; grid-column: 1; overflow: visible; padding: 22px 22px 36px; }
-  /* stacked panels scroll, so drop the desktop centring and let Continue follow
-     the cards again */
-  .business-onboarding-shell > :first-child { margin-top: 0; }
-  .business-onboarding footer { margin-top: 22px; }
-  .business-onboarding-shell > footer { margin-bottom: 0; }
-}
-
-/* =====================================================================
    8. The custom-questionnaire intro modal: on the type scale, and with room
    to breathe.
    Measured before: eyebrow 10.5, heading 42, body 12, step text 10.5, step
@@ -5473,9 +5051,9 @@ main.business-custom-request-page .business-workspace-rail {
    视觉照对外问卷模板（外发/成品/questionnaire-demo、线上 /questionnaire-test/）：
      无眉标；问句 Inter 无衬线 24/500；说明与选项 Newsreader 衬线；
      选项与按钮圆角 6px；主按钮高 46；2px 进度条 + 右侧 "Step x of y"；
-     导航上边一条发丝线，Back 在左、主按钮在右。
-   权重：旧向导样式散在 Business.css 180~192、387~404 与本表 4890~5440，
-   这里统一用 .business-onboarding-dialog 三档类名压过它们。
+     导航上边一条发丝线，Back 与跳过在左、主按钮在右。
+   2026-12-05：四代遗留的向导样式（Business.css 的两套、本表的调色板、
+   字号覆盖和左右分栏版）已经删掉；这里现在是唯一一套。
    =========================================================================== */
 
 .business-workspace:has(> .business-onboarding) > .business-workspace-body { display: grid; }
@@ -5572,9 +5150,7 @@ main.business-custom-request-page .business-workspace-rail {
   line-height: 1.55;
 }
 
-.business-onboarding .business-onboarding-dialog .business-onboarding-options,
-.business-onboarding .business-onboarding-dialog .business-onboarding-options--two,
-.business-onboarding .business-onboarding-dialog .business-onboarding-options--three {
+.business-onboarding .business-onboarding-dialog .business-onboarding-options {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 8px;
@@ -5687,6 +5263,26 @@ main.business-custom-request-page .business-workspace-rail {
   padding: 0;
 }
 .business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-back:hover { color: #141413; }
+
+.business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.business-onboarding .business-onboarding-dialog .business-onboarding-actions .business-onboarding-skip {
+  border: 0;
+  background: transparent;
+  color: #8d948d;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  padding: 0;
+}
+
+.business-onboarding .business-onboarding-dialog .business-onboarding-actions .business-onboarding-skip:hover { color: #141413; }
 
 .business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-next {
   display: inline-flex;
