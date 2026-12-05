@@ -3,6 +3,13 @@ import { useEffect, useRef, useState } from 'react';
 const TURNSTILE_SCRIPT_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 const turnstileLoadTimeout = 12000;
 
+/* A Turnstile site key is public: it ships inside every page that renders the
+   widget. The Vercel build had no VITE_TURNSTILE_SITE_KEY, which silently
+   disabled the registration form in production (the widget throws before it
+   can render, so no token is ever produced). Keep the env override, fall back
+   to the project's public key so a missing build variable cannot stop sign-up. */
+const FALLBACK_SITE_KEY = '0x4AAAAAADtx2aPRnTVeOwTH';
+
 let scriptLoadingPromise = null;
 
 function loadTurnstileScript() {
@@ -76,7 +83,7 @@ export default function TurnstileWidget({ onVerify, onExpire, onError, theme = '
       .then(() => {
         if (cancelled || !containerRef.current) return;
 
-        const sitekey = import.meta.env.VITE_TURNSTILE_SITE_KEY;
+        const sitekey = String(import.meta.env.VITE_TURNSTILE_SITE_KEY || '').trim() || FALLBACK_SITE_KEY;
         if (!sitekey) {
           throw new Error('VITE_TURNSTILE_SITE_KEY is not configured');
         }
