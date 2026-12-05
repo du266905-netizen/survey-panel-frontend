@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
-  AlertCircle, Archive, ArrowLeft, Check, CheckCircle2, ChevronDown, Copy, Eye, Gauge, GripVertical, LayoutTemplate, Sparkles, Undo2,
+  AlertCircle, Archive, ArrowLeft, Check, CheckCircle2, ChevronDown, Copy, Eye, Gauge, GripVertical, LayoutTemplate, Undo2,
   ListChecks, LoaderCircle, MoreHorizontal, Plus, Receipt, Rocket, Send, Settings2, Star, Trash2, Users, X,
 } from 'lucide-react';
 import {
@@ -289,7 +289,6 @@ export default function BusinessQuestionnaireStudio() {
   const [quotas, setQuotas] = useState([]);
   const [pageSize, setPageSize] = useState(1);
   const [checksOpen, setChecksOpen] = useState(false);
-  const [assistFor, setAssistFor] = useState('');
   const [assistBusy, setAssistBusy] = useState('');
   const [assistError, setAssistError] = useState('');
   const [assistResults, setAssistResults] = useState([]);
@@ -778,20 +777,6 @@ export default function BusinessQuestionnaireStudio() {
                           <Checkbox checked={question.required} onCheckedChange={(value) => update(question.uid, { required: Boolean(value) })} />
                           <span onClick={() => update(question.uid, { required: !question.required })}>{text.required}</span>
                         </label>
-                        <button
-                          type="button"
-                          className={`sq-tool${assistFor === question.uid ? ' is-on' : ''}`}
-                          title={text.assistTitle}
-                          aria-label={text.assistTitle}
-                          onClick={() => {
-                            setAssistFor((current) => (current === question.uid ? '' : question.uid));
-                            setAssistResults([]);
-                            setAssistError('');
-                            setAssistInstruction('');
-                          }}
-                        >
-                          <Sparkles size={15} aria-hidden="true" />
-                        </button>
                         <button type="button" className="sq-tool" title={text.duplicate} aria-label={text.duplicate} aria-label={text.duplicate} onClick={() => duplicateQuestion(question.uid)}>
                           <Copy size={15} aria-hidden="true" />
                         </button>

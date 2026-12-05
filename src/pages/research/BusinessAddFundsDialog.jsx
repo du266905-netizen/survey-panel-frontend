@@ -1,14 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, CreditCard, Landmark, Link2, Lock } from 'lucide-react';
-import PayPalCheckout from '../../components/PayPalCheckout';
+import { ArrowLeft, Landmark, Link2, Lock } from 'lucide-react';
 import CryptomusMark from '../../components/CryptomusMark';
 import BusinessBillingProfile, { isBillingComplete, useBillingProfile } from '../../components/BusinessBillingProfile';
 import { useLanguage, withLanguage } from '../../components/LanguageContext';
 import { createCryptoRecharge, createPaymentLink, getBusinessAccountBalance } from '../../api/realApi';
-import { loadPaymentChannels } from '../../api/paymentChannels';
 import { MIN_TOP_UP } from '../../constants/fundsLimits';
-import { PAYPAL_COPY } from '../../constants/paypalCheckoutCopy';
 import './BusinessAddFunds.css';
 
 /* The add-funds dialog.
@@ -19,19 +16,10 @@ import './BusinessAddFunds.css';
  * how to pay, but there is one button, and when something is missing it says
  * what and walks them to the field instead of sitting disabled.
  *
- * Card is shown but shut: the row is greyed with the upgrade note and no
- * provider component is mounted. Nothing is credited here — crypto hands off
- * to the hosted cashier, bank transfer continues on its own page, and a link
- * is created server-side and shown in a second, smaller dialog on top. */
+ * Three ways to pay: crypto (hosted cashier), bank transfer (its own page) and
+ * a payment link created server-side and shown in a second, smaller dialog.
+ * The card row is gone: it was PayPal-hosted, and that channel is retired. */
 const QUICK_AMOUNTS = [100, 250, 500, 1000];
-
-const PAYMENT_MARKS = [
-  { src: '/pay/visa.svg', alt: 'Visa' },
-  { src: '/pay/mastercard.png', alt: 'Mastercard' },
-  { src: '/pay/amex.svg', alt: 'American Express' },
-  { src: '/pay/unionpay.webp', alt: 'UnionPay' },
-  { src: '/pay/paypal.svg', alt: 'PayPal' },
-];
 
 const pageCopy = {
   'zh-CN': {
@@ -41,9 +29,6 @@ const pageCopy = {
     customAmount: '自定义金额',
     customPlaceholder: '输入金额',
     methodTitle: '付款方式',
-    methodCard: '银行卡',
-    methodCardOff: '卡通道正在升级中，请使用其他支付方式',
-    methodCardHint: '借记卡或信用卡',
     methodBank: '银行转账',
     methodBankHint: '从您的银行账户汇出，适合较大金额',
     methodLink: '付款链接',
@@ -77,9 +62,6 @@ const pageCopyEn = {
   customAmount: 'Custom amount',
   customPlaceholder: 'Enter an amount',
   methodTitle: 'Payment method',
-  methodCard: 'Card',
-  methodCardOff: 'Card payments are being upgraded — please use another method',
-  methodCardHint: 'Debit or credit card',
   methodBank: 'Bank transfer',
   methodBankHint: 'Paid from your bank account; suits larger amounts',
   methodLink: 'Payment link',
@@ -128,7 +110,6 @@ export default function BusinessAddFundsDialog({ onClose }) {
   const [amount, setAmount] = useState(String(MIN_TOP_UP));
   const [touched, setTouched] = useState(false);
   const [method, setMethod] = useState('bank');
-  const [channels, setChannels] = useState({ card: false, crypto: true, bankTransfer: true });
   const [submitting, setSubmitting] = useState('');
   const [error, setError] = useState('');
   const [balance, setBalance] = useState(null);
@@ -148,11 +129,6 @@ export default function BusinessAddFundsDialog({ onClose }) {
     getBusinessAccountBalance()
       .then((payload) => { if (alive) setBalance(readBalance(payload)); })
       .catch(() => { /* show a dash; the dialog still works */ });
-    loadPaymentChannels().then((methods) => {
-      if (!alive) return;
-      setChannels(methods);
-      if (!methods.card) setMethod((current) => (current === 'card' ? 'bank' : current));
-    });
     return () => { alive = false; };
   }, []);
 
@@ -177,8 +153,7 @@ export default function BusinessAddFundsDialog({ onClose }) {
   const amountLabel = valid ? money.format(numeric) : '—';
   const methodLabel = method === 'bank' ? copy.methodBank
     : method === 'link' ? copy.methodLink
-      : method === 'card' ? copy.methodCard
-        : copy.methodCrypto;
+      : copy.methodCrypto;
 
   /* Once the fields are complete the outlines go away by themselves. */
   useEffect(() => {
@@ -271,10 +246,6 @@ export default function BusinessAddFundsDialog({ onClose }) {
     setError('');
     if (method === 'bank') { goBankTransfer(); return; }
     if (method === 'link') { createLink(); return; }
-    if (method === 'card') {
-      document.querySelector('.business-topup-cardpanel')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
-    }
     startCrypto();
   };
 
@@ -337,26 +308,6 @@ export default function BusinessAddFundsDialog({ onClose }) {
             <section className="business-topup-section">
               <div className="business-topup-label">{copy.methodTitle}</div>
               <div className="business-topup-methods" role="radiogroup" aria-label={copy.methodTitle}>
-                {/* The card row is shown, not hidden, and it does not pretend to
-                    work: no provider component is mounted while the channel is
-                    closed. */}
-                <button
-                  type="button"
-                  role="radio"
-                  aria-checked={method === 'card'}
-                  aria-disabled={!channels.card}
-                  disabled={!channels.card}
-                  className={`business-topup-method${method === 'card' ? ' is-active' : ''}`}
-                  onClick={() => setMethod('card')}
-                >
-                  <span className="business-topup-method-mark" aria-hidden="true"><CreditCard size={17} /></span>
-                  <span className="business-topup-method-copy">
-                    <strong>{copy.methodCard}</strong>
-                    <small>{channels.card ? copy.methodCardHint : copy.methodCardOff}</small>
-                  </span>
-                  <span className="business-topup-radio" aria-hidden="true" />
-                </button>
-
                 <button
                   type="button"
                   role="radio"
@@ -402,18 +353,6 @@ export default function BusinessAddFundsDialog({ onClose }) {
                   <span className="business-topup-radio" aria-hidden="true" />
                 </button>
               </div>
-
-              {method === 'card' && channels.card ? (
-                <div className="business-topup-cardpanel">
-                  <PayPalCheckout
-                    amountUsd={valid ? numeric.toFixed(2) : ''}
-                    disabled={!valid || !billingReady}
-                    copy={PAYPAL_COPY}
-                    onPaid={() => { setError(''); close(); }}
-                    onError={(message) => setError(message)}
-                  />
-                </div>
-              ) : null}
             </section>
 
             <section className="business-topup-section" ref={billingRef}>
@@ -443,11 +382,6 @@ export default function BusinessAddFundsDialog({ onClose }) {
                 <span>{ui.securePaymentBody || ws.funds.secureBody}</span>
               </p>
               <div className="business-topup-marks">
-                {PAYMENT_MARKS.map((mark) => (
-                  <span className="business-topup-mark" key={mark.src}>
-                    <img src={mark.src} alt={mark.alt} loading="lazy" />
-                  </span>
-                ))}
                 <span className="business-topup-mark is-cryptomus" aria-label="Cryptomus">
                   <CryptomusMark size={15} />
                 </span>

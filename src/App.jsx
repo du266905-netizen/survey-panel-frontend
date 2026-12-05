@@ -93,8 +93,6 @@ import BusinessBudget from './pages/research/BusinessBudget';
 import BusinessQuestionnaireStudio from './pages/research/BusinessQuestionnaireStudio';
 import BusinessAudience from './pages/research/BusinessAudience';
 import BusinessQuote from './pages/research/BusinessQuote';
-import BusinessPlans from './pages/research/BusinessPlans';
-import BusinessPlanCheckout from './pages/research/BusinessPlanCheckout';
 import BusinessResultsDashboard from './pages/research/BusinessResultsDashboard';
 import PublicBusinessQuestionnaire from './pages/participant/PublicBusinessQuestionnaire';
 import ChinaMarketInsights from './pages/home/ChinaMarketInsights';
@@ -243,8 +241,6 @@ export default function App() {
           <Route path="/business/billing/invoices/:id" element={<BusinessInvoiceDetail />} />
           <Route path="/business/budget" element={<BusinessBudget />} />
         </Route>
-        <Route path="/business/plans" element={<BusinessRoute><BusinessPlans /></BusinessRoute>} />
-        <Route path="/business/plans/checkout" element={<BusinessRoute><BusinessPlanCheckout /></BusinessRoute>} />
         <Route path="/business/invite" element={<BusinessInvite />} />
         <Route path="/business/team/invitations/:token" element={<BusinessInvite />} />
         <Route path="/business/add-funds" element={<BusinessRoute><BusinessAddFunds /></BusinessRoute>} />

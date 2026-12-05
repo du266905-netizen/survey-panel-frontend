@@ -1,17 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { ArrowRight, Check, Clock, CreditCard, Landmark, X } from 'lucide-react';
-import { loadPaymentChannels } from '../../api/paymentChannels';
-import PayPalCheckout from '../../components/PayPalCheckout';
+import { ArrowRight, Check, Clock, Landmark, X } from 'lucide-react';
 import CryptomusMark from '../../components/CryptomusMark';
-import { PAYPAL_COPY } from '../../constants/paypalCheckoutCopy';
 import {
-  captureLinkPaypalOrder,
   createLinkBankClaim,
   createLinkCryptoPayment,
-  createLinkPaypalOrder,
   getLinkBankAccount,
-  getLinkPaypalConfig,
   getPublicPaymentLink,
 } from '../../api/realApi';
 import './PublicPaymentLink.css';
@@ -23,9 +17,10 @@ import './PublicPaymentLink.css';
  * token-scoped endpoint — the same providers, addressed by link instead of by
  * session.
  *
- * The page never decides that money moved. Card and crypto settle through the
+ * The page never decides that money moved. Crypto settles through the
  * provider's own confirmation; a bank claim only becomes a balance after a
- * human matches it. */
+ * human matches it. Card is not offered: that channel was PayPal-hosted and is
+ * retired. */
 
 const copyByLanguage = {
   'zh-CN': {
@@ -34,7 +29,6 @@ const copyByLanguage = {
     methodLabel: '支付方式',
     expires: '有效期至',
     status: { active: '待付款', paid: '已支付', expired: '已过期', revoked: '已撤销' },
-    card: '信用卡 / 借记卡',
     crypto: '加密货币',
     bank: '银行转账',
     continue: '继续',
@@ -53,7 +47,6 @@ const copyByLanguage = {
     claimDone: '已收到你的申报，核对后入账。',
     claimFailed: '提交失败，请稍后再试。',
     cryptoFailed: '无法开始这笔付款，请稍后再试。',
-    paidByCard: '付款已收到。',
     dialog: {
       processing: { title: '正在确认付款', body: '正在等待支付服务商确认，通常几秒钟。', action: '' },
       processingSlow: { note: '还在确认。完成后会发邮件通知你，可以关掉这个页面。', action: '关闭' },
@@ -70,7 +63,6 @@ const en = {
   methodLabel: 'Payment method',
   expires: 'Valid until',
   status: { active: 'Awaiting payment', paid: 'Paid', expired: 'Expired', revoked: 'Cancelled' },
-  card: 'Credit or debit card',
   crypto: 'Cryptocurrency',
   bank: 'Bank transfer',
   continue: 'Continue',
@@ -89,7 +81,6 @@ const en = {
   claimDone: 'Claim received. It is credited once we match it.',
   claimFailed: 'Could not file the claim. Try again in a moment.',
   cryptoFailed: 'Could not start this payment. Try again in a moment.',
-  paidByCard: 'Payment received.',
   dialog: {
     processing: { title: 'Confirming your payment', body: 'Waiting for the provider to confirm. This usually takes a few seconds.', action: '' },
     processingSlow: { note: 'Still confirming. We will email you when it is done — you can close this page.', action: 'Close' },
@@ -132,17 +123,7 @@ export default function PublicPaymentLink() {
   const [link, setLink] = useState(null);
   const [state, setState] = useState('loading');
   const [channel, setChannel] = useState('');
-  const [cardEnabled, setCardEnabled] = useState(false);
 
-  useEffect(() => {
-    let alive = true;
-    loadPaymentChannels().then((methods) => {
-      if (!alive) return;
-      setCardEnabled(methods.card);
-      if (!methods.card) setChannel('');
-    });
-    return () => { alive = false; };
-  }, []);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [bank, setBank] = useState(null);
@@ -176,12 +157,6 @@ export default function PublicPaymentLink() {
       .catch(() => { if (!cancelled) setState('missing'); });
     return () => { cancelled = true; };
   }, [token]);
-
-  const endpoints = useMemo(() => ({
-    getConfig: () => getLinkPaypalConfig(token),
-    createOrder: (payload) => createLinkPaypalOrder(token, payload),
-    capture: (orderId) => captureLinkPaypalOrder(token, orderId),
-  }), [token]);
 
   const openBank = () => {
     setChannel('bank');
@@ -246,41 +221,6 @@ export default function PublicPaymentLink() {
         <>
         <p className="pay-link-methodlabel">{copy.methodLabel}</p>
         <div className="pay-link-channels">
-          {cardEnabled ? (
-          <button
-            type="button"
-            className={`pay-link-channel${channel === 'card' ? ' is-open' : ''}`}
-            onClick={() => { setChannel(channel === 'card' ? '' : 'card'); setError(''); }}
-          >
-            <span className="pay-link-channel-mark" aria-hidden="true"><CreditCard size={19} /></span>
-            <strong>{copy.card}</strong>
-            <ArrowRight size={15} aria-hidden="true" />
-          </button>
-          ) : null}
-          {cardEnabled && channel === 'card' ? (
-            <div className="pay-link-panel">
-              <PayPalCheckout
-                amountUsd={(link.amountCents / 100).toFixed(2)}
-                disabled={false}
-                copy={PAYPAL_COPY}
-                endpoints={endpoints}
-                onProcessing={() => settle('processing')}
-                onApiError={() => settle('failed')}
-                onPaid={() => {
-                  setLink((current) => ({ ...current, status: 'paid' }));
-                  setChannel('');
-                  settle('success');
-                }}
-                onError={(message) => {
-                  setError(message);
-                  /* Cancel and decline read the same to a payer: nothing was paid. */
-                  settle('failed');
-                }}
-              />
-              {error ? <p className="pay-link-error" role="alert">{error}</p> : null}
-            </div>
-          ) : null}
-
           <button
             type="button"
             className={`pay-link-channel${channel === 'crypto' ? ' is-open' : ''}`}

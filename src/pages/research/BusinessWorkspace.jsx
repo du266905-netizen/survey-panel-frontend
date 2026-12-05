@@ -39,15 +39,14 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
-import { capturePaypalReturn, completeBusinessResearchOnboarding, createBusinessPayment, createBusinessProject, decideBusinessProjectQuote, deleteBusinessProject, getBusinessOnboarding, getBusinessQuestionnaireDrafts, getBusinessWorkspace, saveBusinessOnboarding, submitBusinessProject, updateBusinessProject } from '../../api/realApi';
+import { completeBusinessResearchOnboarding, createBusinessPayment, createBusinessProject, decideBusinessProjectQuote, deleteBusinessProject, getBusinessOnboarding, getBusinessQuestionnaireDrafts, getBusinessWorkspace, saveBusinessOnboarding, submitBusinessProject, updateBusinessProject } from '../../api/realApi';
 import { useAuth } from '../../components/AuthContext';
-import BusinessBalanceChip, { BUSINESS_BALANCE_REFRESH_EVENT } from '../../components/BusinessBalanceChip';
+import BusinessBalanceChip from '../../components/BusinessBalanceChip';
 import BusinessPageLoader from '../../components/BusinessPageLoader';
 import BusinessProjectCategoryTabs from '../../components/BusinessProjectCategoryTabs';
 import { businessProjectStatusDescriptions } from '../../constants/businessProjectStatus';
 import { getNewProjectChooserCopy } from '../../constants/newProjectChooserCopy';
 import { getCustomSubmissionCopy } from '../../constants/customSubmissionCopy';
-import { clearPaypalReturnFromUrl, readPaypalReturnToken } from '../../components/paypalReturn';
 import BusinessLanguagePicker from '../../components/BusinessLanguagePicker';
 import NotificationBell from '../../components/NotificationBell';
 import Logo from '../../components/Logo';
@@ -253,7 +252,6 @@ export default function BusinessWorkspace() {
   const [form, setForm] = useState(emptyProject);
   const [submitting, setSubmitting] = useState(false);
   const [payingProjectId, setPayingProjectId] = useState('');
-  const paypalReturnHandledRef = useRef('');
   const [message, setMessage] = useState('');
   const [detailProjectId, setDetailProjectId] = useState('');
   const [clientBusy, setClientBusy] = useState('');
@@ -473,32 +471,6 @@ export default function BusinessWorkspace() {
       });
     return () => { active = false; };
   }, [feedbackCopy.loadProjects, location.search, user, reloadKey]);
-
-  // PayPal appends ?token=... on return. Send only that token to the API; the
-  // backend resolves it against the signed-in user and captures the order.
-  useEffect(() => {
-    const token = readPaypalReturnToken(location.search);
-    if (!token || paypalReturnHandledRef.current === token) return undefined;
-    paypalReturnHandledRef.current = token;
-    let active = true;
-    capturePaypalReturn(token)
-      .then(() => {
-        if (!active) return;
-        clearPaypalReturnFromUrl();
-        window.dispatchEvent(new Event(BUSINESS_BALANCE_REFRESH_EVENT));
-        /* The capture may have settled a project payment, not only a top-up;
-           without this the client came back from PayPal to an unchanged page
-           and could not tell whether the money had gone through. */
-        setReloadKey((value) => value + 1);
-        toast.success(language.startsWith('zh') ? '付款已收到，正在更新项目状态。' : 'Payment received. Refreshing the project.');
-      })
-      .catch(() => {
-        if (!active) return;
-        clearPaypalReturnFromUrl();
-        showError(ui.paymentFailed || 'We could not start this payment. Please try again.');
-      });
-    return () => { active = false; };
-  }, [location.search, ui.paymentFailed]);
 
   useEffect(() => {
     if (loading) return undefined;
