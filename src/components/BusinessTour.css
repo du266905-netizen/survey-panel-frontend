@@ -1,7 +1,10 @@
-/* First-run tour. Portalled to <body>, so the palette is written out instead of
-   relying on the workspace's scoped custom properties. Values follow the
-   locked 2026-10-21 rules: white card, ink #141413, muted #6F6A5F, 12px
-   eyebrow, 16px reading body, 22/600 panel title, 6px / 42px buttons. */
+/* First-run tour. Portalled to <body>, so colours are written out instead of
+   relying on the workspace's scoped custom properties.
+ *
+ * 2026-12-05: no scrim. The target is marked with a white + ink ring instead of
+ * a spotlight cut out of a dark overlay, so the page behind stays readable.
+ * Type follows the questionnaire template: sans title, serif body, 6px
+ * controls, no eyebrow. */
 
 .business-tour {
   position: fixed;
@@ -11,19 +14,16 @@
   font-family: var(--font-sans);
 }
 
-.business-tour-blocker {
-  position: absolute;
-  z-index: 4000;
-  inset: 0;
-  pointer-events: auto;
-}
-
-.business-tour-spotlight {
+/* The ring: a white halo separated by ink, readable on both the dark top bar
+   and the white page. No page-wide dimming. */
+.business-tour-ring {
   position: fixed;
   z-index: 4001;
-  border-radius: 12px;
-  box-shadow: 0 0 0 9999px rgba(17, 17, 19, .55);
-  outline: 1px solid rgba(255, 255, 255, .35);
+  border: 2px solid #141413;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 2px #ffffff,
+    0 0 0 10px rgba(20, 20, 19, .08);
   pointer-events: none;
   transition: top .22s ease, left .22s ease, width .22s ease, height .22s ease;
 }
@@ -33,11 +33,11 @@
   z-index: 4002;
   box-sizing: border-box;
   width: min(400px, calc(100vw - 32px));
-  padding: 24px;
-  border: 1px solid rgba(20, 20, 19, .12);
+  padding: 22px;
+  border: 1px solid #E8E5E1;
   border-radius: 12px;
   background: #ffffff;
-  box-shadow: 0 2px 6px rgba(11, 11, 12, .04), 0 24px 60px rgba(11, 11, 12, .14);
+  box-shadow: 0 2px 6px rgba(17, 19, 17, .04), 0 18px 48px rgba(17, 19, 17, .16);
   color: #141413;
   opacity: 0;
   pointer-events: auto;
@@ -51,16 +51,16 @@
 
 .business-tour-close {
   position: absolute;
-  top: 14px;
-  right: 14px;
+  top: 12px;
+  right: 12px;
   display: grid;
   width: 30px;
   height: 30px;
   place-items: center;
-  border: 1px solid rgba(20, 20, 19, .14);
+  border: 1px solid #E8E5E1;
   border-radius: 50%;
   background: #ffffff;
-  color: #6f6a5f;
+  color: #5f6862;
   cursor: pointer;
   transition: background .18s ease, color .18s ease;
 }
@@ -68,33 +68,23 @@
 .business-tour-close:hover { background: #F7F7F7; color: #141413; }
 .business-tour-close:focus-visible { outline: 2px solid #141413; outline-offset: 2px; }
 
-.business-tour-kicker {
-  margin: 0;
-  color: #6f6a5f;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-
 .business-tour-card h2 {
-  max-width: 320px;
-  margin: 10px 0 0;
+  margin: 0 30px 0 0;
   color: #141413;
-  font-family: var(--font-reading);
-  font-size: 22px;
+  font-family: var(--font-sans);
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: -.02em;
-  line-height: 1.25;
+  letter-spacing: -.012em;
+  line-height: 1.35;
 }
 
 .business-tour-body {
-  max-width: 352px;
-  margin: 10px 0 0;
-  color: #141413;
-  font-size: 16px;
+  margin: 8px 0 0;
+  color: #5f6862;
+  font-family: var(--font-serif);
+  font-size: 14px;
   font-weight: 400;
-  line-height: 1.7;
+  line-height: 1.55;
 }
 
 .business-tour-footer {
@@ -102,33 +92,54 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 20px;
+  margin-top: 18px;
+  border-top: 1px solid #F7F7F7;
   padding-top: 14px;
-  border-top: 1px solid rgba(20, 20, 19, .1);
 }
 
 .business-tour-count {
-  color: #6f6a5f;
-  font-size: 9.5px;
+  color: #8d948d;
+  font-family: var(--font-sans);
+  font-size: 11px;
   font-variant-numeric: tabular-nums;
   font-weight: 500;
-  letter-spacing: .08em;
+  letter-spacing: 0;
 }
+
+.business-tour-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.business-tour-back {
+  border: 0;
+  background: transparent;
+  color: #5f6862;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  padding: 0 6px;
+}
+
+.business-tour-back:hover { color: #141413; }
 
 .business-tour-next {
   display: inline-flex;
   min-height: 42px;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 7px;
   border: 1px solid #141413;
   border-radius: 6px;
-  background: #000000;
+  background: #141413;
   color: #ffffff;
   cursor: pointer;
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
+  letter-spacing: .005em;
   padding: 0 18px;
   transition: background .18s ease, border-color .18s ease;
 }
@@ -180,11 +191,10 @@
   }
   .business-tour-card.is-center { top: auto; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); left: 12px; transform: none; }
   .business-tour-arrow { display: none; }
-  .business-tour-card h2 { max-width: none; }
-  .business-tour-body { max-width: none; }
+  .business-tour-ring { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .business-tour-card,
-  .business-tour-spotlight { transition: none; }
+  .business-tour-ring { transition: none; }
 }

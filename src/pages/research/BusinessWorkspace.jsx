@@ -59,6 +59,7 @@ import BusinessContactBand from '../../components/BusinessContactBand';
 import BusinessWorkspaceFooter from '../../components/BusinessWorkspaceFooter';
 import AtlasTypewriter from '../../components/AtlasTypewriter';
 import BusinessTour from '../../components/BusinessTour';
+import welcomeMarketImage from '../../assets/business/welcome-market-exploration.jpg';
 import './BusinessWorkspaceTheme.css';
 import './BusinessResearchType.css';
 import './BusinessNewProjectChooser.css';
@@ -183,10 +184,10 @@ function storeWorkspaceWelcome(user) {
    introduction for everyone on that browser (D-15). */
 /* 2026-11-20：布局改版期间停用首访引导。新外壳拿掉了其中几个锚点（`search` 已不存在），
    引导会在首访时把整页压在遮罩下。等版式定稿后重做，再把这个开关打开。 */
-const BUSINESS_TOUR_ENABLED = false;
+const BUSINESS_TOUR_ENABLED = true;
 /* 2026-11-20：首访三问向导暂时关闭。新版式下它只剩一层深色模糊遮罩，
    新账号一进来整页被压暗且看不到弹窗；等版式定稿后重做，再把开关打开。 */
-const ONBOARDING_WIZARD_ENABLED = false;
+const ONBOARDING_WIZARD_ENABLED = true;
 
 function tourStorageKey(user) {
   const identity = String(user?.id || user?.email || '').trim().toLowerCase();
@@ -271,6 +272,7 @@ export default function BusinessWorkspace() {
   const [onboardingError, setOnboardingError] = useState('');
   const [onboardingComplete, setOnboardingComplete] = useState(false);
   const [tourOpen, setTourOpen] = useState(false);
+  const [welcomeOpen, setWelcomeOpen] = useState(false);
   const [pendingDelete, setPendingDelete] = useState(null);
   const [projectPage, setProjectPage] = useState(1);
   const [messageIsError, setMessageIsError] = useState(false);
@@ -350,7 +352,7 @@ export default function BusinessWorkspace() {
   const displayName = String(user?.displayName || user?.email?.split('@')[0] || (ui.displayNameFallback)).trim();
   // True exactly when the wizard below renders. The welcome card can also be up
   // on its own, after the wizard closes.
-  const wizardOpen = ONBOARDING_WIZARD_ENABLED && !loading && Boolean(workspace.profile) && !onboardingComplete && !tourOpen;
+  const wizardOpen = ONBOARDING_WIZARD_ENABLED && !loading && Boolean(workspace.profile) && !onboardingComplete && !tourOpen && !welcomeOpen;
 
   /* Both overlays are full-screen, but the document behind them stays
      scrollable: wheel over the (short) dialog chains to the page, and Space /
@@ -439,12 +441,12 @@ export default function BusinessWorkspace() {
            "Welcome back" about half the time and the time of day otherwise, so
            the page does not read as a fixed banner. */
         setGreetingIsReturning(hasSeenWelcome && Math.random() < 0.5);
-        /* The tour is the introduction now: the old single-card welcome modal
-           was removed. Every account sees it once — existing accounts included —
-           because the flag is per user, not per browser. A first visit still
-           walks the onboarding wizard first; the tour opens from saveOnboarding
-           once that is finished. */
-        if (BUSINESS_TOUR_ENABLED && onboarded && !hasSeenBusinessTour(user)) setTourOpen(true);
+        /* Every account sees the introduction once — existing accounts included —
+           because the flag is per user, not per browser. The order is: onboarding
+           questions → welcome card → tour. A first visit walks the wizard first;
+           the welcome card opens from saveOnboarding once that is finished, and
+           its primary button starts the tour. */
+        if (BUSINESS_TOUR_ENABLED && onboarded && !hasSeenBusinessTour(user)) setWelcomeOpen(true);
         const savedOrganizationType = organizationTypeOptions.some((option) => option.value === response.data.profile?.organizationType)
           ? response.data.profile.organizationType
           : savedOnThisDevice?.organizationType || '';
@@ -595,13 +597,13 @@ export default function BusinessWorkspace() {
       setWorkspace((current) => ({ ...current, profile: response.data.profile }));
       await saveBusinessOnboarding({ researchRole: onboarding.researchRole, researchIntent: onboarding.researchIntent }).catch(() => {});
       setOnboardingComplete(true);
-      if (BUSINESS_TOUR_ENABLED && !hasSeenBusinessTour(user)) setTourOpen(true);
+      if (BUSINESS_TOUR_ENABLED && !hasSeenBusinessTour(user)) setWelcomeOpen(true);
     } catch (error) {
       const status = error.response?.status;
       if (!status || status >= 500 || [404, 405, 501].includes(status)) {
         await saveBusinessOnboarding({ researchRole: onboarding.researchRole, researchIntent: onboarding.researchIntent }).catch(() => {});
         setOnboardingComplete(true);
-        if (BUSINESS_TOUR_ENABLED && !hasSeenBusinessTour(user)) setTourOpen(true);
+        if (BUSINESS_TOUR_ENABLED && !hasSeenBusinessTour(user)) setWelcomeOpen(true);
         setMessage(feedbackCopy.preferencesSaved);
       } else {
         /* Inside the dialog: the page-level banner sits behind the dimmed
@@ -800,21 +802,36 @@ export default function BusinessWorkspace() {
     storeWorkspaceWelcome(user);
     storeBusinessTourSeen(user);
     setTourOpen(false);
-    navigate(withLanguage('/business/ai-brief', language));
   };
 
-  /* Replay from the account menu. Return to the overview first: steps four to
-     nine are anchored to elements that only exist there. */
+  /* The welcome card sits between the three questions and the tour: after the
+     questions are saved the card opens, and its primary button starts the tour.
+     Skipping marks the tour as seen so it does not reappear on the next visit;
+     the account menu can still replay it. */
+  const startWelcomeTour = () => {
+    setWelcomeOpen(false);
+    if (BUSINESS_TOUR_ENABLED && !hasSeenBusinessTour(user)) setTourOpen(true);
+  };
+
+  const skipWelcome = () => {
+    setWelcomeOpen(false);
+    storeWorkspaceWelcome(user);
+    storeBusinessTourSeen(user);
+  };
+
+  /* Replay from the account menu. Return to the overview first: the tour is
+     anchored to elements that only exist there. */
   const replayTour = () => {
     selectWorkspaceView('home');
     setTourOpen(true);
   };
 
-  /* 问号单独拆出来：衬线体在大字号下那个钩很怪（自定义问卷页早就这么处理了，
-     见 .business-custom-request-question-mark）。这里对 ? 和 ？都生效。 */
+  /* 问句用无衬线，字号、行高、字距照对外问卷模板；序号和进度条也照模板。 */
+  const onboardingTotal = onboarding.researchRole === 'ORGANIZATION' ? 3 : 2;
   const onboardingTitle = String(copy.onboarding?.titles?.[onboardingStep] || '');
-  const onboardingTitleText = onboardingTitle.replace(/[?？]\s*$/, '');
-  const onboardingTitleMark = /[?？]\s*$/.test(onboardingTitle) ? onboardingTitle.trim().slice(-1) : '';
+  const onboardingStepLabel = String(copy.onboarding?.step || 'Step {current} of {total}')
+    .replace('{current}', String(onboardingStep + 1))
+    .replace('{total}', String(onboardingTotal));
 
   return (
     <TooltipProvider delayDuration={300}>
@@ -823,7 +840,7 @@ export default function BusinessWorkspace() {
       <div className="business-workspace-body business-workspace-body--topnav">
         {activeView === 'home' ? <section className="business-projects business-workspace-home">
           <header className="business-dashboard-header"><div><p className="business-dashboard-hero-line">{publicCopy.hero.lines.slice(1).join(' ')}</p><h1><span>{workspaceGreeting(language, greetingIsReturning)}</span><strong>{displayName}.</strong></h1><p className="business-dashboard-intro">{workspaceText[0]}</p><button className="business-hero-cta" type="button" data-tour="primary" onClick={() => openNewProject()}>{workspaceText[1]}<ArrowRight size={16} /></button></div></header>
-          <section className="business-overview" aria-label={workspaceText[7]}>
+          <section className="business-overview" aria-label={workspaceText[7]} data-tour="overview">
             <header className="business-overview-head">
               <div>
                 <h2>{workspaceText[7]}</h2>
@@ -1262,74 +1279,91 @@ export default function BusinessWorkspace() {
       {/* 引导：压在模糊工作区上的大弹窗（用户 2026-10-17，参照 YouGov）。
           背景是真工作区，答完这几问才关掉它并弹出欢迎弹窗。
           版式：顶部通栏进度条 → 字标 + 01/03 → 大标题 → 说明 → 卡片（图标砖 + 选中勾）→ 页脚按钮。 */}
+      {welcomeOpen && (
+        <div className="business-welcome" role="dialog" aria-modal="true" aria-labelledby="business-welcome-title">
+          <section className="business-welcome-dialog">
+            <button className="business-welcome-close" type="button" onClick={skipWelcome} aria-label={ui.welcomeDismiss}>
+              <X size={16} />
+            </button>
+            <div className="business-welcome-copy">
+              <header className="business-welcome-head">
+                <Logo size="sm" variant="dark" />
+              </header>
+              <h1 id="business-welcome-title">{String(ui.welcomeHeading || '').replace('{name}', displayName)}</h1>
+              <p className="business-welcome-body">{ui.welcomeBody}</p>
+              <ul className="business-welcome-points">
+                {[ui.welcomePoint1, ui.welcomePoint2, ui.welcomePoint3].map((point) => (
+                  <li key={point}><Check size={15} aria-hidden="true" />{point}</li>
+                ))}
+              </ul>
+              <footer className="business-welcome-actions">
+                <button type="button" className="business-welcome-start" onClick={startWelcomeTour}>
+                  {ui.welcomeStart}
+                  <ArrowRight size={15} />
+                </button>
+              </footer>
+            </div>
+            <figure className="business-welcome-figure">
+              <img src={welcomeMarketImage} alt="" />
+            </figure>
+          </section>
+        </div>
+      )}
       {wizardOpen && (
         <div className="business-onboarding" role="dialog" aria-modal="true" aria-labelledby="business-onboarding-title">
           <section className="business-onboarding-dialog">
-            {/* 字标是品牌，独占顶部一条，不和序号/正文排在一起。 */}
             <header className="business-onboarding-head">
-              <Logo size="lg" variant="dark" />
+              <Logo size="sm" variant="dark" />
             </header>
-            <div className="business-onboarding-meta">
-              <p className="business-onboarding-kicker">{ui.onboardingWorkspace}</p>
-              <span className="business-onboarding-count">
-                <strong>{String(onboardingStep + 1).padStart(2, '0')}</strong>
-                <em>/</em>
-                {String(onboarding.researchRole === 'ORGANIZATION' ? 3 : 2).padStart(2, '0')}
-              </span>
+            {/* 问卷模板的问句版式：细进度条 → 右侧 Step x of y → 问句（无衬线）→ 说明（衬线）→ 选项。无眉标。 */}
+            <div className="business-onboarding-progress" role="progressbar" aria-valuemin="1" aria-valuemax={onboardingTotal} aria-valuenow={onboardingStep + 1} aria-label={onboardingStepLabel}>
+              <span style={{ width: `${((onboardingStep + 1) / onboardingTotal) * 100}%` }} />
             </div>
-            <h1 id="business-onboarding-title">
-              {onboardingTitleText}
-              {onboardingTitleMark && <i className="business-onboarding-question-mark">{onboardingTitleMark}</i>}
-            </h1>
+            <span className="business-onboarding-step">{onboardingStepLabel}</span>
+            <h1 id="business-onboarding-title">{onboardingTitle}</h1>
             <p className="business-onboarding-intro">{copy.onboarding.intros[onboardingStep]}</p>
-            {onboardingStep === 0 && <div className="business-onboarding-options business-onboarding-options--two">
+            {onboardingStep === 0 && <div className="business-onboarding-options">
               <button type="button" className={onboarding.researchRole === 'INDEPENDENT' ? 'is-selected' : ''} onClick={() => setOnboarding((current) => ({ ...current, researchRole: 'INDEPENDENT', organizationType: 'INDEPENDENT_RESEARCHER' }))}>
-                <span className="business-onboarding-option-icon"><UserRound size={21} /></span>
-                <span className="business-onboarding-option-check" aria-hidden="true"><Check size={13} /></span>
                 <strong>{copy.onboarding.individual[0]}</strong>
                 <small>{copy.onboarding.individual[1]}</small>
+                <span className="business-onboarding-option-check" aria-hidden="true"><Check size={16} /></span>
               </button>
               <button type="button" className={onboarding.researchRole === 'ORGANIZATION' ? 'is-selected' : ''} onClick={() => setOnboarding((current) => ({ ...current, researchRole: 'ORGANIZATION', organizationType: current.organizationType === 'INDEPENDENT_RESEARCHER' ? '' : current.organizationType }))}>
-                <span className="business-onboarding-option-icon"><UsersRound size={21} /></span>
-                <span className="business-onboarding-option-check" aria-hidden="true"><Check size={13} /></span>
                 <strong>{copy.onboarding.organisation[0]}</strong>
                 <small>{copy.onboarding.organisation[1]}</small>
+                <span className="business-onboarding-option-check" aria-hidden="true"><Check size={16} /></span>
               </button>
             </div>}
-            {onboardingStep === 1 && <div className="business-onboarding-options business-onboarding-options--three">
+            {onboardingStep === 1 && <div className="business-onboarding-options">
               <button type="button" className={onboarding.researchIntent === 'INDEPENDENT_RESEARCH' ? 'is-selected' : ''} onClick={() => setOnboarding((current) => ({ ...current, researchIntent: 'INDEPENDENT_RESEARCH' }))}>
-                <span className="business-onboarding-option-icon"><ClipboardList size={20} /></span>
-                <span className="business-onboarding-option-check" aria-hidden="true"><Check size={13} /></span>
                 <strong>{copy.onboarding.intents[0][0]}</strong>
                 <small>{copy.onboarding.intents[0][1]}</small>
+                <span className="business-onboarding-option-check" aria-hidden="true"><Check size={16} /></span>
               </button>
               <button type="button" className={onboarding.researchIntent === 'MARKET_EXPLORATION' ? 'is-selected' : ''} onClick={() => setOnboarding((current) => ({ ...current, researchIntent: 'MARKET_EXPLORATION' }))}>
-                <span className="business-onboarding-option-icon"><Sparkles size={20} /></span>
-                <span className="business-onboarding-option-check" aria-hidden="true"><Check size={13} /></span>
                 <strong>{copy.onboarding.intents[1][0]}</strong>
                 <small>{copy.onboarding.intents[1][1]}</small>
+                <span className="business-onboarding-option-check" aria-hidden="true"><Check size={16} /></span>
               </button>
               <button type="button" className={onboarding.researchIntent === 'MARKET_DECISION' ? 'is-selected' : ''} onClick={() => setOnboarding((current) => ({ ...current, researchIntent: 'MARKET_DECISION' }))}>
-                <span className="business-onboarding-option-icon"><BarChart3 size={20} /></span>
-                <span className="business-onboarding-option-check" aria-hidden="true"><Check size={13} /></span>
                 <strong>{copy.onboarding.intents[2][0]}</strong>
                 <small>{copy.onboarding.intents[2][1]}</small>
+                <span className="business-onboarding-option-check" aria-hidden="true"><Check size={16} /></span>
               </button>
             </div>}
-            {onboardingStep === 2 && <div className="business-onboarding-options business-onboarding-options--three">
-              {organizationTypeOptions.map(({ value, icon: Icon }, index) => <button type="button" key={value} className={onboarding.organizationType === value ? 'is-selected' : ''} onClick={() => setOnboarding((current) => ({ ...current, organizationType: value }))}>
-                <span className="business-onboarding-option-icon"><Icon size={20} /></span>
-                <span className="business-onboarding-option-check" aria-hidden="true"><Check size={13} /></span>
+            {onboardingStep === 2 && <div className="business-onboarding-options">
+              {organizationTypeOptions.map(({ value }, index) => <button type="button" key={value} className={onboarding.organizationType === value ? 'is-selected' : ''} onClick={() => setOnboarding((current) => ({ ...current, organizationType: value }))}>
                 <strong>{copy.onboarding.organisationTypes[index][0]}</strong>
                 <small>{copy.onboarding.organisationTypes[index][1]}</small>
+                <span className="business-onboarding-option-check" aria-hidden="true"><Check size={16} /></span>
               </button>)}
             </div>}
             {onboardingError && <p className="business-onboarding-error" role="alert">{onboardingError}</p>}
             <footer className="business-onboarding-actions">
               {onboardingStep > 0 && <button className="business-onboarding-back" type="button" onClick={() => setOnboardingStep((current) => current - 1)}>{copy.onboarding.back}</button>}
               <button className="business-onboarding-next" type="button" disabled={(onboardingStep === 0 && !onboarding.researchRole) || (onboardingStep === 1 && !onboarding.researchIntent) || (onboardingStep === 2 && !onboarding.organizationType) || onboardingSaving} onClick={advanceOnboarding}>
-                {onboardingSaving ? <LoaderCircle className="animate-spin" size={17} /> : onboardingStep === (onboarding.researchRole === 'ORGANIZATION' ? 2 : 1) ? copy.onboarding.enter : copy.onboarding.continue}
-                {!onboardingSaving && <ArrowRight size={17} />}
+                {onboardingSaving ? <LoaderCircle className="animate-spin" size={16} /> : onboardingStep === (onboarding.researchRole === 'ORGANIZATION' ? 2 : 1) ? copy.onboarding.enter : copy.onboarding.continue}
+                {!onboardingSaving && <ArrowRight size={15} />}
               </button>
             </footer>
           </section>

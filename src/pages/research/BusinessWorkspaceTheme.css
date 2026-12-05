@@ -5295,43 +5295,208 @@ main.business-custom-request-page .business-workspace-rail {
 
 
 /* ===========================================================================
-   研究端引导 · 压在模糊工作区上的弹窗（2026-10-17 第五版）
+   欢迎卡 · 三问与引导步骤之间（2026-12-05 重做）
    ---------------------------------------------------------------------------
-   视觉不再自己发明，全部照工作区首页实测的令牌：
-     页面底 #fff／墨 rgb(20,26,23)／次级 rgb(95,104,98)／发丝线 rgba(20,26,23,.12)
-     圆角 3px（hero 和按钮都是这个）／眉标 11px 衬线大写 .14em／标题与正文衬线 w400
-     强调只有主按钮一处 lime #141413（hero CTA 同款：13px/500、高 46）
-   选项改为主页面那种「发丝线清单行」，不再是圆角卡片 + 灰图标砖。
+   照原版恢复两栏：左边文案，右边一张市场探索的图（原图
+   assets/business/welcome-market-exploration.jpg）。文案用语言库里现成的
+   welcomeHeading / welcomeBody / welcomePoint1-3 / welcomeStart / welcomeDismiss。
+   无眉标；标题 Inter、正文与三条衬线；主按钮 6px。
+   =========================================================================== */
 
-   权重说明：Business.css 在 180~192、387~404 还留着一整套旧向导样式
-   （`.business-onboarding-options--two` 两列、`.business-onboarding .business-onboarding-options
-   button` 190px 高、绿底选中），而且它的 style 标签常排在本表之后。所以这里每条
-   都挂上 .business-onboarding-dialog，用三档类名压过它的两档。
+.business-welcome {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  height: 100svh;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: rgba(20, 20, 19, .42);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  padding: clamp(18px, 4vh, 48px) clamp(16px, 4vw, 40px);
+}
+
+.business-welcome-dialog {
+  position: relative;
+  display: grid;
+  width: min(100%, 960px);
+  max-height: calc(100svh - 2 * clamp(18px, 4vh, 48px));
+  grid-template-columns: minmax(0, 1fr) minmax(280px, .78fr);
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid #E8E5E1;
+  border-radius: 12px;
+  background: #FFFFFF;
+  box-shadow: 0 24px 56px rgba(17, 19, 17, .18);
+}
+
+.business-welcome-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 36px 44px 32px;
+}
+
+.business-welcome-figure {
+  position: relative;
+  margin: 0;
+  background: #E8E5E1;
+}
+
+/* The image fills whatever height the copy column sets. Left in flow it brought
+   its own 9:16 intrinsic height and made the dialog 655px tall, leaving a large
+   empty block under the text. */
+.business-welcome-figure img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 50%;
+}
+
+.business-welcome-close {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid rgba(20, 20, 19, .14);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .92);
+  color: #141413;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease;
+}
+
+.business-welcome-close:hover { background: #FFFFFF; color: #000000; }
+
+.business-welcome-head { display: flex; align-items: center; margin: 0; }
+.business-welcome-head > img { display: block; width: auto; height: 26px; }
+
+.business-welcome-dialog h1 {
+  margin: 28px 34px 0 0;
+  color: #141413;
+  font-family: var(--font-sans);
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -.012em;
+  line-height: 1.2;
+}
+
+.business-welcome-body {
+  margin: 12px 0 0;
+  color: #5f6862;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.55;
+}
+
+.business-welcome-points {
+  display: grid;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.business-welcome-points li {
+  display: grid;
+  grid-template-columns: 15px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  color: #141413;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.business-welcome-points svg { margin-top: 3px; }
+
+.business-welcome-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 30px;
+}
+
+.business-welcome-start {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #141413;
+  border-radius: 6px;
+  background: #141413;
+  color: #FFFFFF;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .005em;
+  padding: 0 22px;
+}
+
+.business-welcome-start:hover { border-color: #000000; background: #000000; }
+
+@media (max-width: 900px) {
+  .business-welcome { align-items: start; padding: 14px; }
+  .business-welcome-dialog {
+    max-height: calc(100svh - 28px);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 170px minmax(0, 1fr);
+    overflow: auto;
+  }
+  .business-welcome-copy { grid-row: 2; padding: 22px 20px 20px; }
+  .business-welcome-figure { grid-row: 1; }
+  .business-welcome-dialog h1 { margin-top: 18px; }
+  .business-welcome-actions { margin-top: 22px; padding-top: 0; }
+}
+
+/* ===========================================================================
+   研究端引导 · 压在模糊工作区上的问句弹窗（2026-12-05 重做）
+   ---------------------------------------------------------------------------
+   视觉照对外问卷模板（外发/成品/questionnaire-demo、线上 /questionnaire-test/）：
+     无眉标；问句 Inter 无衬线 24/500；说明与选项 Newsreader 衬线；
+     选项与按钮圆角 6px；主按钮高 46；2px 进度条 + 右侧 "Step x of y"；
+     导航上边一条发丝线，Back 在左、主按钮在右。
+   权重：旧向导样式散在 Business.css 180~192、387~404 与本表 4890~5440，
+   这里统一用 .business-onboarding-dialog 三档类名压过它们。
    =========================================================================== */
 
 .business-workspace:has(> .business-onboarding) > .business-workspace-body { display: grid; }
 
 .business-onboarding {
   position: fixed;
-  /* Above the help chat (launcher 140, panel 150): the launcher is mounted by
-     App outside this route, so at an equal 140 it painted on top and stayed
-     clickable through the scrim. 200 is above every other surface in the app. */
+  /* Above the help chat (launcher 140, panel 150): 200 sits over every other surface. */
   z-index: 200;
   inset: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
   place-items: center;
-  /* 必须是视口高：写成 height:auto 时定高元素会缩到内容高度（实测 1095 > 900），
-     弹窗就居中在这块更高的盒子里，视觉上下移约 98px。 */
+  /* 视口高：写成 auto 时定高元素会缩到内容高度，弹窗视觉下移。 */
   height: 100svh;
   min-height: 0;
   overflow: auto;
-  /* Wheel / touch over the dialog must not chain to the document behind it. */
   overscroll-behavior: contain;
-  background: rgba(20, 22, 26, .5);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: rgba(20, 20, 19, .42);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   padding: clamp(18px, 4vh, 48px) clamp(16px, 4vw, 40px);
 }
 
@@ -5343,98 +5508,213 @@ main.business-custom-request-page .business-workspace-rail {
   box-sizing: border-box;
   flex-direction: column;
   overflow-y: auto;
-  border: 1px solid rgba(20, 26, 23, .14);
-  border-radius: 3px;
-  background: #fff;
-  box-shadow: 0 24px 56px rgba(17, 19, 17, .22);
-  padding: clamp(28px, 3vw, 40px) clamp(28px, 3.4vw, 44px) clamp(24px, 2.6vw, 32px);
+  border: 1px solid #E8E5E1;
+  border-radius: 12px;
+  background: #FFFFFF;
+  box-shadow: 0 24px 56px rgba(17, 19, 17, .18);
+  padding: 34px 44px 34px;
 }
+
+/* 顶部只有字标，单独一条；序号和进度在问句上方。 */
+.business-onboarding .business-onboarding-head { display: flex; align-items: center; margin: 0; }
+.business-onboarding .business-onboarding-head > img { display: block; width: auto; height: 26px; }
 
 .business-onboarding .business-onboarding-progress {
   display: flex;
+  height: 2px;
   overflow: hidden;
-  margin: calc(-1 * clamp(28px, 3vw, 40px)) calc(-1 * clamp(28px, 3.4vw, 44px)) 0;
-  border-radius: 3px 3px 0 0;
+  margin: 26px 0 0;
+  border-radius: 1px;
+  background: #F7F7F7;
 }
-.business-onboarding .business-onboarding-progress > span { height: 2px; flex: 1; background: transparent; }
-.business-onboarding .business-onboarding-progress > span.is-done { background: rgba(20, 26, 23, .28); }
-.business-onboarding .business-onboarding-progress > span.is-current { background: #1F1F1F; }
+.business-onboarding .business-onboarding-progress > span {
+  display: block;
+  height: 2px;
+  border-radius: 1px;
+  background: #1F1F1F;
+  transition: width 420ms cubic-bezier(.22, .61, .36, 1);
+}
 
-/* 顶部只有字标，单独一条；序号挪到眉标那一行的右端。 */
-.business-onboarding .business-onboarding-head { display: flex; align-items: center; justify-content: flex-start; margin-top: 0; }
-.business-onboarding .business-onboarding-head > img { display: block; width: auto; height: 30px; }
-.business-onboarding .business-onboarding-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 40px; }
-.business-onboarding .business-onboarding-count { color: #9a9a97; font-family: var(--font-sans); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: .14em; text-transform: uppercase; }
-.business-onboarding .business-onboarding-count strong { color: #1F1F1F; font-weight: 600; }
-.business-onboarding .business-onboarding-count em { margin: 0 4px; font-style: normal; }
+.business-onboarding .business-onboarding-dialog .business-onboarding-step {
+  position: static;
+  display: block;
+  margin: 8px 0 0;
+  color: #5f6862;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-align: right;
+}
 
-.business-onboarding .business-onboarding-kicker { margin: 0; color: #9a9a97; font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: .14em; line-height: 1; text-transform: uppercase; }
-.business-onboarding .business-onboarding-dialog h1 { max-width: 680px; margin: 12px 0 0; color: #1F1F1F; font-family: var(--font-serif); font-size: clamp(30px, 3vw, 38px); font-weight: 400; letter-spacing: -.028em; line-height: 1.12; }
-/* 问号改小一号、换成无衬线并轻抬：衬线体 38px 那个钩会显得歪且重。
-   和自定义问卷页 .business-custom-request-question-mark 同一套处理。 */
-.business-onboarding .business-onboarding-question-mark { display: inline-block; color: currentColor; font-family: var(--font-sans); font-size: 1em; font-weight: 400; font-style: normal; letter-spacing: 0; line-height: 1; margin-left: .02em; }
-.business-onboarding .business-onboarding-intro { max-width: 560px; margin: 12px 0 0; color: #5f6862; font-family: var(--font-sans); font-size: 14px; font-weight: 400; letter-spacing: -.005em; line-height: 1.6; }
+/* 问句：无衬线，照模板 24/500、1.24、-.025em。 */
+.business-onboarding .business-onboarding-dialog h1 {
+  max-width: 700px;
+  margin: 22px 0 0;
+  color: #141413;
+  font-family: var(--font-sans);
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -.012em;
+  line-height: 1.2;
+}
+
+/* 说明：衬线，照模板 14/1.55。 */
+.business-onboarding .business-onboarding-dialog p.business-onboarding-intro {
+  max-width: 620px;
+  margin: 12px 0 0;
+  color: #5f6862;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.55;
+}
 
 .business-onboarding .business-onboarding-dialog .business-onboarding-options,
 .business-onboarding .business-onboarding-dialog .business-onboarding-options--two,
 .business-onboarding .business-onboarding-dialog .business-onboarding-options--three {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0;
+  gap: 8px;
   max-width: none;
-  margin-top: 28px;
-  border-top: 1px solid rgba(20, 26, 23, .12);
+  margin-top: 24px;
+  border-top: 0;
+  padding-top: 0;
 }
 
 .business-onboarding .business-onboarding-dialog .business-onboarding-options button {
+  position: relative;
   display: grid;
   width: 100%;
-  min-height: 0;
-  grid-template-columns: 22px minmax(0, 1fr) 18px;
+  min-height: 56px;
+  grid-template-columns: minmax(0, 1fr) 16px;
   grid-template-rows: auto auto;
   align-content: center;
-  justify-items: start;
-  column-gap: 16px;
-  row-gap: 3px;
   align-items: center;
-  border: 0;
-  border-bottom: 1px solid rgba(20, 26, 23, .12);
-  border-radius: 0;
-  background: transparent;
+  column-gap: 14px;
+  row-gap: 3px;
+  border: 1px solid #E8E5E1;
+  border-radius: 6px;
+  background: #FFFFFF;
   box-shadow: none;
-  color: #1F1F1F;
+  color: #141413;
   cursor: pointer;
   font: inherit;
-  padding: 17px 10px 17px 4px;
+  padding: 14px 18px;
   text-align: left;
-  transition: background .16s ease;
+  transition: border-color 150ms ease, background 150ms ease;
+  user-select: none;
 }
-.business-onboarding .business-onboarding-dialog .business-onboarding-options button:hover { border-color: rgba(20, 26, 23, .12); background: rgba(20, 26, 23, .022); }
-.business-onboarding .business-onboarding-dialog .business-onboarding-options button.is-selected { border-color: rgba(20, 26, 23, .12); background: rgba(20, 26, 23, .032); box-shadow: none; }
+.business-onboarding .business-onboarding-dialog .business-onboarding-options button:hover {
+  border-color: #141413;
+  background: #FFFFFF;
+}
+.business-onboarding .business-onboarding-dialog .business-onboarding-options button.is-selected {
+  border-color: #141413;
+  background: #F7F7F7;
+  box-shadow: none;
+}
 
-.business-onboarding .business-onboarding-dialog .business-onboarding-option-icon { display: grid; width: 22px; height: 22px; grid-row: 1 / 3; grid-column: 1; place-items: center; background: transparent; color: #2a332d; }
-.business-onboarding .business-onboarding-dialog .business-onboarding-options strong { grid-row: 1; grid-column: 2; margin: 0; color: #1F1F1F; font-family: var(--font-sans); font-size: 16px; font-weight: 400; letter-spacing: -.018em; line-height: 1.35; }
-.business-onboarding .business-onboarding-dialog .business-onboarding-options small { grid-row: 2; grid-column: 2; margin: 0; color: #5f6862; font-family: var(--font-sans); font-size: 13px; font-weight: 400; line-height: 1.5; }
-.business-onboarding .business-onboarding-dialog .business-onboarding-option-check { display: grid; width: 18px; height: 18px; grid-row: 1 / 3; grid-column: 3; place-items: center; color: #1F1F1F; opacity: 0; transition: opacity .16s ease; }
-.business-onboarding .business-onboarding-dialog .business-onboarding-options button.is-selected .business-onboarding-option-check { opacity: 1; }
+.business-onboarding .business-onboarding-dialog .business-onboarding-options strong {
+  grid-row: 1;
+  grid-column: 1;
+  margin: 0;
+  color: #141413;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -.01em;
+  line-height: 1.5;
+}
+
+.business-onboarding .business-onboarding-dialog .business-onboarding-options small {
+  grid-row: 2;
+  grid-column: 1;
+  margin: 0;
+  color: #5f6862;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+
+.business-onboarding .business-onboarding-dialog .business-onboarding-option-check {
+  display: grid;
+  width: 16px;
+  height: 16px;
+  grid-row: 1 / 3;
+  grid-column: 2;
+  place-items: center;
+  color: #141413;
+  opacity: 0;
+  transform: scale(.85);
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+.business-onboarding .business-onboarding-dialog .business-onboarding-options button.is-selected .business-onboarding-option-check {
+  opacity: 1;
+  transform: scale(1);
+}
 
 /* A failed save used to surface only in the page banner behind the scrim, which
    read as "the button does nothing". This one lives in the dialog. */
 .business-onboarding .business-onboarding-error { margin: 18px 0 0; color: #9b4b40; font-family: var(--font-sans); font-size: 13px; font-weight: 500; line-height: 1.5; }
-.business-onboarding .business-onboarding-dialog .business-onboarding-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 26px; padding-top: 0; }
-.business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-back { border: 0; background: transparent; color: #5f6862; cursor: pointer; font-family: var(--font-sans); font-size: 13px; font-weight: 500; padding: 12px 14px; }
-.business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-back:hover { color: #1F1F1F; }
-.business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-next { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 3px; background: #141413; color: #FFFFFF; cursor: pointer; font-family: var(--font-sans); font-size: 13px; font-weight: 500; letter-spacing: -.005em; padding: 0 18px; transition: background .16s ease, color .16s ease; }
-.business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-next:hover:not(:disabled) { background: #000000; color: #FFFFFF; }
-.business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-next:disabled { cursor: not-allowed; background: #f1f2ef; color: #a8adaf; }
+
+/* 导航：一条发丝线，Back 在左、主按钮在右，照问卷模板。 */
+.business-onboarding .business-onboarding-dialog .business-onboarding-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 28px;
+  border-top: 1px solid #F7F7F7;
+  padding-top: 18px;
+}
+
+.business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-back {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  border: 0;
+  background: transparent;
+  color: #5f6862;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  padding: 0;
+}
+.business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-back:hover { color: #141413; }
+
+.business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-next {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-left: auto;
+  border: 1px solid #141413;
+  border-radius: 6px;
+  background: #141413;
+  color: #FFFFFF;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .005em;
+  padding: 0 24px;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-next:hover:not(:disabled) { border-color: #000000; background: #000000; color: #FFFFFF; }
+.business-onboarding .business-onboarding-dialog .business-onboarding-actions > .business-onboarding-next:disabled { border-color: #F1F2EF; background: #F1F2EF; color: #A8ADAF; cursor: not-allowed; }
 
 @media (max-width: 900px) {
   .business-onboarding { align-items: start; padding: 14px; }
-  .business-onboarding .business-onboarding-dialog { max-height: calc(100svh - 28px); padding: 24px 20px 20px; }
-  .business-onboarding .business-onboarding-progress { margin: -24px -20px 0; }
-  .business-onboarding .business-onboarding-meta { margin-top: 28px; }
-  .business-onboarding .business-onboarding-dialog .business-onboarding-options button { padding: 15px 6px 15px 2px; }
-  .business-onboarding .business-onboarding-dialog .business-onboarding-actions { margin-top: 20px; }
+  .business-onboarding .business-onboarding-dialog { max-height: calc(100svh - 28px); padding: 22px 20px 20px; }
+  .business-onboarding .business-onboarding-progress { margin-top: 20px; }
+  .business-onboarding .business-onboarding-dialog h1 { margin-top: 16px; }
   body:has(.business-onboarding) .business-support-chat-launcher,
   body:has(.business-onboarding) .support-chat-widget { display: none; }
 }

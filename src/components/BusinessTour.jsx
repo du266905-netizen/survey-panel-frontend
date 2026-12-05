@@ -6,36 +6,31 @@ import './BusinessTour.css';
 
 /* First-run tour for the research workspace.
  *
- * Nine steps, each anchored to an element that already exists on the page
- * (`data-tour="…"`). It deliberately stays on the overview: a new client
- * should learn where things are before being walked through a real project.
+ * Six steps, each anchored to an element that already exists on the page
+ * (`data-tour="…"`). The first step is a plain card in the middle; the rest
+ * point at the top navigation, the primary action, the overview, the balance
+ * and the account menu.
+ *
+ * 2026-12-05: no scrim. The old version dimmed the whole page and cut a
+ * spotlight hole; that overlay was the layer that read as "the page got dark
+ * and I cannot find anything". The target is highlighted with a white + ink
+ * ring instead, so the page stays legible while the card points at it.
  *
  * The card is portalled to <body> because ancestors with a transform become
  * the containing block for position: fixed (E-33). Anchors are measured with
- * getBoundingClientRect on every step, resize and scroll, so the card follows
- * a sticky rail or a collapsing top bar instead of assuming coordinates.
+ * getBoundingClientRect on every step, resize and scroll.
  */
 
-const STEP_TARGETS = [
-  'rail-nav',
-  'search',
-  'balance',
-  'primary',
-  'rail-ai',
-  'rail-questionnaires',
-  'rail-projects',
-  'rail-results',
-  'rail-account',
-];
+const STEP_TARGETS = [null, 'nav', 'primary', 'overview', 'balance', 'account'];
 
 const GAP = 16;
 const EDGE = 16;
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
 
-/* Pick the side with room. Targets on the left (the rail) open to the right;
-   targets near the top open below; everything else prefers below, then above,
-   then whichever side has the most space. */
+/* Pick the side with room. Targets on the left open to the right; targets near
+   the top open below; everything else prefers below, then above, then whichever
+   side has the most space. */
 function choosePlacement(box, card, viewport) {
   const space = {
     right: viewport.width - (box.left + box.width) - GAP - EDGE,
@@ -87,13 +82,14 @@ export default function BusinessTour({ open, language, onClose, onFinish }) {
   const [position, setPosition] = useState(null);
   const cardRef = useRef(null);
 
-  const targetId = STEP_TARGETS[index] || STEP_TARGETS[0];
-  const isLast = index === steps.length - 1;
+  const targetId = STEP_TARGETS[index] ?? null;
 
   /* Reset to the first step whenever the tour is opened. Position and box are
      cleared too, otherwise a replay would paint the previous step's card at its
-     old coordinates for one frame. */
-  useEffect(() => {
+     old coordinates for one frame. This is a layout effect so it runs before
+     the placement effect below; as a passive effect it wiped the centre
+     position the placement had just set. */
+  useLayoutEffect(() => {
     if (!open) return;
     setIndex(0);
     setPosition(null);
@@ -101,7 +97,7 @@ export default function BusinessTour({ open, language, onClose, onFinish }) {
   }, [open]);
 
   const measure = useCallback(() => {
-    if (!open) return;
+    if (!open || !targetId) { setBox(null); return; }
     const node = document.querySelector(`[data-tour="${targetId}"]`);
     if (!node) { setBox(null); return; }
     const rect = node.getBoundingClientRect();
@@ -153,9 +149,9 @@ export default function BusinessTour({ open, language, onClose, onFinish }) {
   }, [open]);
 
   const goNext = useCallback(() => {
-    if (isLast) { onFinish?.(); return; }
+    if (index >= steps.length - 1) { onFinish?.(); return; }
     setIndex((current) => Math.min(current + 1, steps.length - 1));
-  }, [isLast, onFinish, steps.length]);
+  }, [index, onFinish, steps.length]);
 
   const goBack = useCallback(() => {
     setIndex((current) => Math.max(current - 1, 0));
@@ -193,26 +189,34 @@ export default function BusinessTour({ open, language, onClose, onFinish }) {
   if (!open) return null;
 
   const step = steps[index] || steps[0];
-  const showSpotlight = position && position.side !== 'sheet' && position.side !== 'center' && box;
+  const isLast = index === steps.length - 1;
+  const showRing = position && position.side !== 'sheet' && position.side !== 'center' && box;
+  /* Keep the ring inside the viewport: the top navigation sits on the top edge,
+     so a 7px pad above it would otherwise be clipped. */
+  const ring = showRing ? (() => {
+    const pad = 7;
+    const top = Math.max(0, box.top - pad);
+    const left = Math.max(0, box.left - pad);
+    return {
+      top,
+      left,
+      width: box.width + pad * 2 - (left - (box.left - pad)),
+      height: box.height + pad * 2 - (top - (box.top - pad)),
+    };
+  })() : null;
   const progress = copy.progress.replace('{current}', String(index + 1)).replace('{total}', String(steps.length));
 
   return createPortal(
     <div className="business-tour" role="presentation">
-      <div
-        className="business-tour-blocker"
-        aria-hidden="true"
-        style={{ background: showSpotlight ? 'transparent' : 'rgba(19, 42, 30, .5)' }}
-      />
-
-      {showSpotlight && (
+      {showRing && (
         <div
-          className="business-tour-spotlight"
+          className="business-tour-ring"
           aria-hidden="true"
           style={{
-            top: `${box.top - 8}px`,
-            left: `${box.left - 8}px`,
-            width: `${box.width + 16}px`,
-            height: `${box.height + 16}px`,
+            top: `${ring.top}px`,
+            left: `${ring.left}px`,
+            width: `${ring.width}px`,
+            height: `${ring.height}px`,
           }}
         />
       )}
@@ -222,7 +226,6 @@ export default function BusinessTour({ open, language, onClose, onFinish }) {
         className={`business-tour-card${position ? ' is-ready' : ''}${position?.side === 'center' ? ' is-center' : ''}`}
         data-side={position?.side || 'center'}
         role="dialog"
-        aria-modal="true"
         aria-labelledby="business-tour-title"
         tabIndex={-1}
         style={position && position.side !== 'sheet' && position.side !== 'center'
@@ -241,19 +244,21 @@ export default function BusinessTour({ open, language, onClose, onFinish }) {
         )}
 
         <button className="business-tour-close" type="button" onClick={() => onClose?.()} aria-label={copy.close}>
-          <X size={17} />
+          <X size={16} />
         </button>
 
-        <p className="business-tour-kicker">{copy.eyebrow}</p>
         <h2 id="business-tour-title">{step.title}</h2>
         <p className="business-tour-body">{step.body}</p>
 
         <footer className="business-tour-footer">
           <span className="business-tour-count" aria-live="polite">{progress}</span>
-          <button className="business-tour-next" type="button" onClick={goNext}>
-            {isLast ? copy.finish : copy.next}
-            <ArrowRight size={16} />
-          </button>
+          <div className="business-tour-actions">
+            {index > 0 && <button className="business-tour-back" type="button" onClick={goBack}>{copy.back}</button>}
+            <button className="business-tour-next" type="button" onClick={goNext}>
+              {isLast ? copy.finish : copy.next}
+              <ArrowRight size={15} />
+            </button>
+          </div>
         </footer>
       </section>
     </div>,

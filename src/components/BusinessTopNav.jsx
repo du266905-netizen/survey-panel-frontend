@@ -131,7 +131,7 @@ export default function BusinessTopNav({ activeId, onReplayTour }) {
           <BrandLockup collapsed={condensed} tone="dark" height={25} />
         </button>
 
-        <nav className="business-topnav-links" aria-label={t('工作区导航', 'Workspace navigation')}>
+        <nav className="business-topnav-links" data-tour="nav" aria-label={t('工作区导航', 'Workspace navigation')}>
           <button type="button" className={`business-topnav-link${activeId === 'home' ? ' is-active' : ''}`} onClick={() => go('/business/workspace')}>
             <span>Home</span>
           </button>
@@ -185,7 +185,7 @@ export default function BusinessTopNav({ activeId, onReplayTour }) {
           <BusinessBalanceChip onAddFunds={() => setFundsOpen(true)} />
           <NotificationBell className="business-workspace-notification" />
           <BusinessLanguagePicker />
-          <div className="business-topnav-account">
+          <div className="business-topnav-account" data-tour="account">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button type="button" className="business-topnav-avatar" aria-label={t('账户菜单', 'Account menu')}>
