@@ -1518,3 +1518,62 @@
 /* 2026-12-03：项目页主按钮墨底白字，防止别的规则把文字压回深色。 */
 #root .business-projects-head .business-button,
 #root .business-projects-head .business-button * { color: #FFFFFF !important; }
+
+/* 2026-12-05：研究端登录/注册在窄屏上按参与端的方式降级。
+   2026-11-29 那套两栏是给桌面写的（图 50% + 表单 50%、表单 100svh），
+   它写在文件最后，把 ≤1180 的旧降级全部压掉了：缩窄后照片和表单各占
+   半屏、右半屏只剩白底和字标，像卡住。这里在同一层级改回单栏：
+   顶栏 → 表单 → 照片，顺序与参与端一致。 */
+@media (max-width: 1180px) {
+  .business-login-page { display: block; height: auto; min-height: 100svh; overflow: visible; }
+
+  .business-login-page .business-login-shell {
+    display: flex;
+    height: auto;
+    min-height: 0;
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  /* 顶栏回到正常流，整宽；返回按钮仍贴右上角。 */
+  .business-login-page .auth-topbar {
+    position: relative;
+    right: auto;
+    left: auto;
+    padding: 18px clamp(18px, 5vw, 40px) 0;
+  }
+  .business-login-page .auth-topbar-brand { height: auto; }
+  .business-login-page .auth-topbar-brand img { height: 26px; }
+  .business-login-page .auth-topbar-back { top: 14px; right: clamp(18px, 5vw, 40px); }
+
+  .business-login-page .business-login-form {
+    order: 1;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    min-height: 0;
+    overflow: visible;
+    padding: 18px clamp(18px, 5vw, 40px) 8px;
+    box-shadow: none;
+  }
+  .business-login-page .business-login-form .public-auth-panel { width: min(100%, 440px); margin: 8px auto 0; }
+
+  /* 照片作为页尾的一条，不再是半栏。 */
+  .business-login-page .business-login-intro {
+    order: 2;
+    position: relative !important;
+    top: auto;
+    width: 100%;
+    height: 320px;
+    min-height: 0;
+    margin-top: 24px;
+  }
+  .business-login-page .business-login-intro::after { display: none; }
+  .business-login-page .business-login-intro > div,
+  .business-login-page .business-login-welcome { display: none; }
+  .business-login-page .business-login-intro > img { object-position: center 42%; }
+}
+
+@media (max-width: 700px) {
+  .business-login-page .business-login-intro { height: 240px; }
+}
