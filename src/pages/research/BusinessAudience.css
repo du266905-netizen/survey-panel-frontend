@@ -239,7 +239,10 @@
 
 @media (max-width: 1080px) {
   .aud-selected { border-left: 0; border-top: 1px solid #E8E5E1; }
-  .sq-shell { grid-template-columns: 180px minmax(0, 1fr); }
+  /* Scoped to this page: the plain .sq-shell rule also matched the questionnaire
+     editor, which has its own breakpoints, and made it overflow on narrow
+     screens. */
+  .aud-page .sq-shell { grid-template-columns: 180px minmax(0, 1fr); }
 }
 
 /* ---- the brief, read back at the top of the audience step ---- */

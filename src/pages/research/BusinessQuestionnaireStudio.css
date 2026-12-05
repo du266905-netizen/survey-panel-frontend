@@ -19,11 +19,15 @@
 /* ---- top bar ---- */
 
 .sq-top {
+  position: sticky;
+  z-index: 20;
+  top: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   border-bottom: 1px solid #E8E5E1;
+  background: #FFFFFF;
   padding: 10px clamp(14px, 2.4vw, 26px);
 }
 
@@ -83,7 +87,7 @@
 
 .sq-btn:hover { border-color: #141413; }
 
-.sq-btn.is-primary { border-color: #141413; background: #141413; font-weight: 600; }
+.sq-btn.is-primary { border-color: #141413; background: #141413; color: #FFFFFF; font-weight: 600; }
 
 .sq-btn:disabled { opacity: .5; cursor: not-allowed; }
 

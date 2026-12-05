@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ChevronDown, ListChecks, Receipt, Rocket, Trash2, Users } from 'lucide-react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft, Check, ChevronDown, ListChecks, Receipt, Rocket, Trash2, Users } from 'lucide-react';
 import { getBusinessProject, updateBusinessAudience } from '../../api/realApi';
 import { quoteFor, incidenceFor } from '../../content/rateCard';
 import { useLanguage, withLanguage } from '../../components/LanguageContext';
@@ -93,7 +93,8 @@ const copy = {
     perComplete: '单份成本',
     total: '合计',
     estimateNote: '示意价，按筛选条件与 {minutes} 分钟时长估算，正式报价以项目为准。', notSelfServe: '这个人群太窄，自助不出价，需要人工报价。',
-    next: '下一步：问卷',
+    next: '下一步：问卷', saved: '已保存',
+    leaveConfirm: '受众条件还没保存，离开会丢失。确定离开吗？',
     localOnly: '受众条件会随项目保存，换设备后仍可继续编辑。', save: '保存受众', saving: '保存中…', saveFailed: '受众条件未保存，请重试。',
     notSet: '未选择',
     briefTitle: '项目简报', briefEdit: '编辑简报', briefExpand: '展开全部', briefCollapse: '收起',
@@ -121,7 +122,8 @@ const copy = {
     perComplete: 'Cost per complete',
     total: 'Total',
     estimateNote: 'Indicative only, based on filters and a {minutes}-minute interview; the project quote is the record.', notSelfServe: 'This audience is too narrow for self-serve pricing; it needs a manual quote.',
-    next: 'Next: questionnaire',
+    next: 'Next: questionnaire', saved: 'Saved',
+    leaveConfirm: 'These audience criteria are not saved yet. Leave and lose them?',
     localOnly: 'Audience criteria are saved with this project and stay available on another device.', save: 'Save audience', saving: 'Saving…', saveFailed: 'Audience criteria could not be saved. Try again.',
     notSet: 'Not set',
     briefTitle: 'Project brief', briefEdit: 'Edit brief', briefExpand: 'Show all', briefCollapse: 'Collapse',
@@ -132,6 +134,8 @@ const copy = {
 };
 
 const SIZES = [100, 500, 1000, 1500, 2000];
+
+const audienceSnapshot = (selection, completes, joiner) => JSON.stringify({ selection, completes, logic: joiner });
 
 export default function BusinessAudience() {
   const { projectId } = useParams();
@@ -149,17 +153,47 @@ export default function BusinessAudience() {
   const [briefOpen, setBriefOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState('');
+  const [savedNote, setSavedNote] = useState('');
+  const [baseline, setBaseline] = useState('');
 
   useEffect(() => {
     getBusinessProject(projectId).then((response) => {
       const next = response.data.project;
       const targeting = next.targeting || {};
+      const nextSelection = targeting.filters || {};
+      const nextCompletes = targeting.completes || 1000;
+      const nextLogic = String(targeting.joiner || 'AND').toLowerCase();
       setProject(next);
-      setSelection(targeting.filters || {});
-      setCompletes(targeting.completes || 1000);
-      setLogic(String(targeting.joiner || 'AND').toLowerCase());
+      setSelection(nextSelection);
+      setCompletes(nextCompletes);
+      setLogic(nextLogic);
+      setBaseline(audienceSnapshot(nextSelection, nextCompletes, nextLogic));
     }).catch(() => {});
   }, [projectId]);
+
+  const currentSnapshot = useMemo(() => audienceSnapshot(selection, completes, logic), [selection, completes, logic]);
+  const dirty = Boolean(baseline) && currentSnapshot !== baseline;
+
+  const confirmLeave = (event) => {
+    if (!dirty) return;
+    if (!window.confirm(text.leaveConfirm)) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  };
+
+  useEffect(() => {
+    if (!dirty) return undefined;
+    const handler = (event) => { event.preventDefault(); event.returnValue = ''; };
+    window.addEventListener('beforeunload', handler);
+    return () => window.removeEventListener('beforeunload', handler);
+  }, [dirty]);
+
+  useEffect(() => {
+    if (!savedNote) return undefined;
+    const timer = window.setTimeout(() => setSavedNote(''), 2500);
+    return () => window.clearTimeout(timer);
+  }, [savedNote]);
 
   const label = (value) => (typeof value === 'object' ? value[language] || value.en : value);
 
@@ -214,8 +248,12 @@ export default function BusinessAudience() {
       };
       const response = await updateBusinessAudience(projectId, targeting);
       setProject(response.data.project);
+      setBaseline(audienceSnapshot(selection, completes, logic));
+      setSavedNote(text.saved);
+      return true;
     } catch {
       setSaveError(text.saveFailed);
+      return false;
     } finally {
       setSaving(false);
     }
@@ -224,7 +262,15 @@ export default function BusinessAudience() {
   return (
     <main className="sq-page aud-page">
       <header className="sq-top">
-        <button type="button" className="sq-icon" onClick={() => navigate(withLanguage(`/business/projects/${projectId}`, language))} aria-label={text.back}>
+        <button
+          type="button"
+          className="sq-icon"
+          onClick={() => {
+            if (dirty && !window.confirm(text.leaveConfirm)) return;
+            navigate(withLanguage(`/business/projects/${projectId}`, language));
+          }}
+          aria-label={text.back}
+        >
           <ArrowLeft size={17} aria-hidden="true" />
         </button>
         <div className="sq-title">
@@ -232,12 +278,22 @@ export default function BusinessAudience() {
           <span className="sq-status">{text.title}</span>
         </div>
         <div className="sq-top-actions">
+          {savedNote ? <span className="sq-saved"><Check size={14} aria-hidden="true" /> {savedNote}</span> : null}
           <button type="button" className="sq-btn" disabled={saving} onClick={saveAudience}>
             {saving ? text.saving : text.save}
           </button>
           {/* The label says questionnaire, so it opens the questionnaire. It
               used to jump straight to the price page, before any question existed. */}
-          <button type="button" className="sq-btn is-primary" onClick={() => navigate(withLanguage(`/business/projects/${projectId}`, language))}>
+          <button
+            type="button"
+            className="sq-btn is-primary"
+            disabled={saving}
+            onClick={async () => {
+              /* The next step reads what this page stores; walk through the save
+                 instead of leaving unsaved criteria behind. */
+              if (await saveAudience()) navigate(withLanguage(`/business/projects/${projectId}`, language));
+            }}
+          >
             {text.next}
           </button>
         </div>
@@ -248,9 +304,9 @@ export default function BusinessAudience() {
       <div className="sq-shell">
         <nav className="sq-nav" aria-label={text.flow}>
           <span className="is-active"><Users size={16} aria-hidden="true" /> {text.stepAudience}</span>
-          <a href={withLanguage(`/business/projects/${projectId}`, language)}>
+          <Link to={withLanguage(`/business/projects/${projectId}`, language)} onClick={confirmLeave}>
             <ListChecks size={16} aria-hidden="true" /> {text.stepQuestions}
-          </a>
+          </Link>
           <span className="is-todo"><Receipt size={16} aria-hidden="true" /> {text.stepQuote}</span>
           <span className="is-todo"><Rocket size={16} aria-hidden="true" /> {text.stepLaunch}</span>
         </nav>
@@ -393,13 +449,19 @@ export default function BusinessAudience() {
               <span>{text.custom}</span>
               <input
                 type="number"
-                min="50"
+                min="1"
+                step="1"
+                inputMode="numeric"
                 value={customSize}
                 placeholder={String(completes)}
                 onChange={(event) => {
-                  setCustomSize(event.target.value);
-                  const value = Number(event.target.value);
-                  if (Number.isFinite(value) && value >= 50) setCompletes(value);
+                  /* Whole completes only: a fractional or negative sample is not
+                     something the quote can price. */
+                  const digits = event.target.value.replace(/[^\d]/g, '');
+                  setCustomSize(digits);
+                  if (!digits) return;
+                  const value = Number.parseInt(digits, 10);
+                  if (Number.isInteger(value) && value > 0) setCompletes(value);
                 }}
               />
             </label>

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
-  AlertCircle, Archive, ArrowLeft, Check, CheckCircle2, ChevronDown, Copy, Eye, Gauge, GripVertical, LayoutTemplate, Undo2,
+  AlertCircle, Archive, ArrowDownIcon, ArrowLeft, Check, CheckCircle2, ChevronDown, Copy, Eye, Gauge, GripVertical, LayoutTemplate, Undo2,
   ListChecks, LoaderCircle, MoreHorizontal, Plus, Receipt, Rocket, Send, Settings2, Star, Trash2, Users, X,
 } from 'lucide-react';
 import {
@@ -37,9 +37,18 @@ const TYPES = [
   ['DATE', '日期', 'Date'],
 ];
 const TYPE_LABEL = Object.fromEntries(TYPES.map(([value, zh, en]) => [value, { 'zh-CN': zh, en }]));
-const CHOICE_TYPES = ['SINGLE_CHOICE', 'MULTIPLE_CHOICE', 'RATING', 'RANKING', 'DROPDOWN', 'NPS'];
+const CHOICE_TYPES = ['SINGLE_CHOICE', 'MULTIPLE_CHOICE', 'RATING', 'RANKING', 'DROPDOWN', 'NPS', 'MATRIX'];
 const MATRIX_DEFAULT_COLUMNS = ['非常不同意', '不同意', '一般', '同意', '非常同意'];
 const LOGIC_TYPES = ['SINGLE_CHOICE', 'MULTIPLE_CHOICE', 'RATING'];
+/* Same five patterns the API uses before it refuses a publication without the
+   notice. Keep this list identical to questionnaireContentService.js. */
+const SENSITIVE_PATTERNS = [
+  /\b(race|racial|ethnicity|ethnic origin)\b|种族|民族(?:身份|背景)?/i,
+  /\b(religion|religious belief|faith)\b|宗教|信仰/i,
+  /\b(political opinion|political party|voting intention)\b|政治(?:倾向|观点)?|党派|投票意向/i,
+  /\b(health condition|medical history|diagnosis|disability)\b|健康状况|病史|诊断|残疾/i,
+  /\b(sexual orientation|sex life)\b|性取向|性生活/i,
+];
 const SAVE_SETTINGS = ['allowOther', 'maxSelections', 'randomizeChoices', 'scaleLowLabel', 'scaleHighLabel', 'matrixColumns'];
 const MAX_QUESTIONS = 30;
 const SECTIONS = [
@@ -106,6 +115,7 @@ const copy = {
     minutes: '预计时长', minutesValue: '{n} 分钟', issues: '待处理', noIssues: '没有发现问题',
     issuePrompt: 'Q{n} 还没有题干', issueOptions: 'Q{n} 的选项少于 2 个',
     issueLogic: 'Q{n} 的显示条件指向了不存在的题', issueLogicValue: 'Q{n} 的显示条件取值不在选项里',
+    issueLogicOrder: 'Q{n} 的显示条件指向了它后面的题，保存会被拒绝',
     issueDuplicate: 'Q{n} 和 Q{m} 题干重复',
     addQuestion: '添加题目', addOption: '添加选项', optionPlaceholder: '选项 {n}',
     duplicate: '复制这道题', menu: '更多', required: '必答', logic: '逻辑',
@@ -131,6 +141,7 @@ const copy = {
     sensitiveTitle: '这份问卷会收集敏感信息', sensitiveBody: '包含收入、性别、健康等字段时，发布前需要确认用途与告知已就位。',
     sensitiveConfirm: '确认并发布', sensitiveCancel: '再检查一下', previewTitle: '受访者看到的顺序', close: '关闭',
     next: '下一步', prev: '上一步', finish: '完成',
+    leaveConfirm: '有未保存的改动，离开会丢失。确定离开吗？',
     other: '其他', requiredMark: '必答', optionalMark: '选填',
   },
   en: {
@@ -140,6 +151,7 @@ const copy = {
     minutes: 'Length', minutesValue: '{n} min', issues: 'To fix', noIssues: 'Nothing to fix',
     issuePrompt: 'Q{n} has no prompt', issueOptions: 'Q{n} has fewer than two options',
     issueLogic: 'Q{n} points at a question that no longer exists', issueLogicValue: 'Q{n} uses a value that is not an option',
+    issueLogicOrder: 'Q{n} has a display rule that points at a later question; saving will be rejected',
     issueDuplicate: 'Q{n} and Q{m} ask the same thing',
     addQuestion: 'Add question', addOption: 'Add option', optionPlaceholder: 'Option {n}',
     duplicate: 'Duplicate', menu: 'More', required: 'Required', logic: 'Logic',
@@ -165,6 +177,7 @@ const copy = {
     sensitiveTitle: 'This survey asks for sensitive information', sensitiveBody: 'Income, gender or health fields need a stated purpose and notice before publishing.',
     sensitiveConfirm: 'Confirm and publish', sensitiveCancel: 'Check again', previewTitle: 'What the respondent sees', close: 'Close',
     next: 'Next', prev: 'Back', finish: 'Done',
+    leaveConfirm: 'You have unsaved changes. Leave and lose them?',
     other: 'Other', requiredMark: 'Required', optionalMark: 'Optional',
   },
 };
@@ -206,10 +219,35 @@ const normalize = (question) => ({
     }
     : null,
 });
-const savedSettings = (settings) => SAVE_SETTINGS.reduce((out, key) => {
+/* matrixColumns is only legal on MATRIX: the API rejects the field on every
+   other type, which is what made saving any non-matrix question fail with 400. */
+const savedSettings = (settings, type) => SAVE_SETTINGS.reduce((out, key) => {
+  if (key === 'matrixColumns' && type !== 'MATRIX') return out;
   if (settings && key in settings) out[key] = settings[key];
   return out;
 }, {});
+
+/* Rules and quota cells point at questions by 1-based position. Every insert,
+   delete and move has to rewrite those numbers or they silently point at the
+   wrong question afterwards. */
+const remapPositions = (list, mapPosition) => list.map((question) => (
+  question.logic?.conditions?.length
+    ? {
+      ...question,
+      logic: {
+        ...question.logic,
+        conditions: question.logic.conditions.map((condition) => ({ ...condition, sourcePosition: mapPosition(condition.sourcePosition) })),
+      },
+    }
+    : question
+));
+
+const snapshotOf = (list, coverText, size, quotaList) => JSON.stringify({
+  questions: list.map(({ uid: _uid, ...rest }) => rest),
+  cover: coverText,
+  pageSize: size,
+  quotas: quotaList,
+});
 
 function PreviewAnswer({ question, otherLabel = 'Other', selectLabel = 'Select…' }) {
   if (question.type === 'LONG_TEXT') return <textarea className="sq-preview-input" rows={4} disabled placeholder="…" />;
@@ -276,6 +314,7 @@ export default function BusinessQuestionnaireStudio() {
 
   const [project, setProject] = useState(null);
   const [questions, setQuestions] = useState([]);
+  const [baseline, setBaseline] = useState('');
   const [openMenu, setOpenMenu] = useState(null);
   const [openLogic, setOpenLogic] = useState(null);
   const [dragging, setDragging] = useState(null);
@@ -309,11 +348,16 @@ export default function BusinessQuestionnaireStudio() {
         navigate(withLanguage('/business/workspace', language));
         return;
       }
+      const nextCover = next.questionnaire?.coverDescription || '';
+      const nextQuotas = Array.isArray(next.questionnaire?.quotas) ? next.questionnaire.quotas : [];
+      const nextPageSize = next.questionnaire?.pageSize === undefined || next.questionnaire?.pageSize === null ? 1 : Number(next.questionnaire.pageSize);
+      const nextQuestions = (next.questionnaire?.questions || []).map(normalize);
       setProject(next);
-      setCover(next.questionnaire?.coverDescription || '');
-      setQuotas(Array.isArray(next.questionnaire?.quotas) ? next.questionnaire.quotas : []);
-      setPageSize(next.questionnaire?.pageSize === undefined || next.questionnaire?.pageSize === null ? 1 : Number(next.questionnaire.pageSize));
-      setQuestions((next.questionnaire?.questions || []).map(normalize));
+      setCover(nextCover);
+      setQuotas(nextQuotas);
+      setPageSize(nextPageSize);
+      setQuestions(nextQuestions);
+      setBaseline(snapshotOf(nextQuestions, nextCover, nextPageSize, nextQuotas));
     } catch {
       /* A deleted or mistyped project id used to render an empty editor for a
          project that does not exist. Say so and leave. */
@@ -322,6 +366,26 @@ export default function BusinessQuestionnaireStudio() {
   }, [projectId, text.saveFailed, navigate, language]);
 
   useEffect(() => { load(); }, [load]);
+
+  const currentSnapshot = useMemo(() => snapshotOf(questions, cover, pageSize, quotas), [questions, cover, pageSize, quotas]);
+  const dirty = Boolean(baseline) && currentSnapshot !== baseline;
+
+  /* In-page links and the back arrow leave through the router; browser back and
+     a refresh leave through beforeunload. Both ask before dropping edits. */
+  const confirmLeave = (event) => {
+    if (!dirty) return;
+    if (!window.confirm(text.leaveConfirm)) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  };
+
+  useEffect(() => {
+    if (!dirty) return undefined;
+    const handler = (event) => { event.preventDefault(); event.returnValue = ''; };
+    window.addEventListener('beforeunload', handler);
+    return () => window.removeEventListener('beforeunload', handler);
+  }, [dirty]);
 
   const status = project?.questionnaire?.status || 'DRAFT';
   const readOnly = status !== 'DRAFT' && status !== 'ARCHIVED';
@@ -335,8 +399,15 @@ export default function BusinessQuestionnaireStudio() {
     if (['QUOTE_REQUIRED', 'QUOTE_SENT', 'CLIENT_ACCEPTED', 'CONTRACT_SENT', 'CONTRACT_SIGNED'].includes(value)) return 'quote';
     return 'questions';
   })();
-  const hasSensitive = questions.some((question) => question.section === 'PROFILE'
-    && /(income|salary|gender|sex|ethnic|race|religion|health|disab)/i.test(question.prompt));
+  const hasSensitive = useMemo(() => {
+    const documentText = [
+      project?.questionnaire?.title,
+      project?.title,
+      cover,
+      ...questions.flatMap((question) => [question.prompt, ...(question.choices || [])]),
+    ].filter(Boolean).join('\n');
+    return SENSITIVE_PATTERNS.some((pattern) => pattern.test(documentText));
+  }, [project, cover, questions]);
 
   const typeLabel = (type) => TYPE_LABEL[type]?.[language] || TYPE_LABEL[type]?.en || type;
   const sectionLabel = (section) => {
@@ -421,42 +492,74 @@ export default function BusinessQuestionnaireStudio() {
     setQuestions((current) => {
       const next = [...current];
       next.splice(index + 1, 0, copyQuestion);
-      return next.map((question, position) => (question.logic && question.logic.sourcePosition > index && position > index
-        ? { ...question, logic: { ...question.logic, sourcePosition: question.logic.sourcePosition + 1 } }
-        : question));
+      return remapPositions(next, (position) => (position - 1 > index ? position + 1 : position));
     });
+    setQuotas((current) => current.map((quota) => ({
+      ...quota,
+      conditions: quota.conditions.map((condition) => (condition.position - 1 > index ? { ...condition, position: condition.position + 1 } : condition)),
+    })));
     setOpenMenu(null);
   };
 
   const removeQuestion = (uidValue) => {
     const index = questions.findIndex((question) => question.uid === uidValue);
     if (index < 0) return;
-    setQuestions((current) => current
-      .filter((question) => question.uid !== uidValue)
-      .map((question) => (question.logic && question.logic.sourcePosition > index
-        ? { ...question, logic: { ...question.logic, sourcePosition: question.logic.sourcePosition - 1 } }
-        : question)));
+    setQuestions((current) => remapPositions(
+      current.filter((question) => question.uid !== uidValue),
+      (position) => {
+        if (position - 1 === index) return 0;
+        return position - 1 > index ? position - 1 : position;
+      },
+    ).map((question) => {
+      if (!question.logic) return question;
+      const conditions = question.logic.conditions.filter((condition) => condition.sourcePosition > 0);
+      return conditions.length ? { ...question, logic: { ...question.logic, conditions } } : { ...question, logic: null };
+    }));
+    setQuotas((current) => current.map((quota) => ({
+      ...quota,
+      conditions: quota.conditions
+        .filter((condition) => condition.position - 1 !== index)
+        .map((condition) => (condition.position - 1 > index ? { ...condition, position: condition.position - 1 } : condition)),
+    })).filter((quota) => quota.conditions.length));
     setOpenMenu(null);
   };
 
   const moveQuestion = (fromUid, toUidValue) => {
     if (fromUid === toUidValue) return;
+    const from = questions.findIndex((question) => question.uid === fromUid);
+    const to = questions.findIndex((question) => question.uid === toUidValue);
+    if (from < 0 || to < 0) return;
+    const mapPosition = (position) => {
+      const oldIndex = position - 1;
+      if (oldIndex === from) return to + 1;
+      if (from < to) return oldIndex > from && oldIndex <= to ? position - 1 : position;
+      return oldIndex >= to && oldIndex < from ? position + 1 : position;
+    };
     setQuestions((current) => {
-      const from = current.findIndex((question) => question.uid === fromUid);
-      const to = current.findIndex((question) => question.uid === toUidValue);
-      if (from < 0 || to < 0) return current;
       const next = [...current];
       const [moved] = next.splice(from, 1);
       next.splice(to, 0, moved);
-      return next;
+      return remapPositions(next, mapPosition);
     });
+    setQuotas((current) => current.map((quota) => ({
+      ...quota,
+      conditions: quota.conditions.map((condition) => ({ ...condition, position: mapPosition(condition.position) })),
+    })));
     setDragging(null);
   };
 
   const changeType = (question, type) => {
+    /* NPS is fixed at 0–10 by the API, so switching to it must replace whatever
+       options the question held. MATRIX keeps its rows (its choices) and seeds
+       statement defaults only when there are none. */
+    const choices = type === 'NPS'
+      ? npsChoices()
+      : CHOICE_TYPES.includes(type)
+        ? (question.choices.length ? question.choices : defaultChoices(type))
+        : [];
     update(question.uid, {
       type,
-      choices: CHOICE_TYPES.includes(type) ? (question.choices.length ? question.choices : defaultChoices(type)) : [],
+      choices,
       settings: {
         ...question.settings,
         allowOther: ['SINGLE_CHOICE', 'MULTIPLE_CHOICE'].includes(type) ? question.settings.allowOther : false,
@@ -496,15 +599,19 @@ export default function BusinessQuestionnaireStudio() {
       if (CHOICE_TYPES.includes(question.type) && question.type !== 'RATING' && question.choices.filter((choice) => choice.trim()).length < 2) {
         issues.push(text.issueOptions.replace('{n}', n));
       }
-      if (question.logic?.sourcePosition) {
-        const source = questions[question.logic.sourcePosition - 1];
+      (question.logic?.conditions || []).forEach((condition) => {
+        const sourceIndex = condition.sourcePosition - 1;
+        const source = questions[sourceIndex];
         if (!source) issues.push(text.issueLogic.replace('{n}', n));
-        else if (!source.choices.includes(question.logic.value)) issues.push(text.issueLogicValue.replace('{n}', n));
-      }
+        /* The API rejects a rule that points at the question itself or at a
+           later one; a move can produce that, so it is flagged before saving. */
+        else if (sourceIndex >= index) issues.push(text.issueLogicOrder.replace('{n}', n));
+        else if (!source.choices.includes(condition.value)) issues.push(text.issueLogicValue.replace('{n}', n));
+      });
       const earlier = questions.slice(0, index).findIndex((item) => item.prompt && item.prompt === question.prompt);
       if (question.prompt && earlier >= 0) issues.push(text.issueDuplicate.replace('{n}', n).replace('{m}', earlier + 1));
     });
-    return issues;
+    return [...new Set(issues)];
   }, [questions, text]);
 
   const minutes = Math.max(1, Math.round(questions.length * 0.75));
@@ -540,7 +647,7 @@ export default function BusinessQuestionnaireStudio() {
           prompt: question.prompt || `Question ${index + 1}`,
           required: question.required,
           choices: question.choices,
-          settings: savedSettings(question.settings),
+          settings: savedSettings(question.settings, question.type),
           logic: question.logic,
         })),
       });
@@ -627,7 +734,15 @@ export default function BusinessQuestionnaireStudio() {
   return (
     <main className={`sq-page${readOnly ? ' is-locked' : ''}`}>
       <header className="sq-top">
-        <button type="button" className="sq-icon" onClick={() => navigate(withLanguage('/business/workspace?view=questionnaires', language))} aria-label={text.back}>
+        <button
+          type="button"
+          className="sq-icon"
+          onClick={() => {
+            if (dirty && !window.confirm(text.leaveConfirm)) return;
+            navigate(withLanguage('/business/workspace?view=questionnaires', language));
+          }}
+          aria-label={text.back}
+        >
           <ArrowLeft size={17} aria-hidden="true" />
         </button>
         <div className="sq-title">
@@ -666,7 +781,7 @@ export default function BusinessQuestionnaireStudio() {
             {moreOpen ? (
               <div className="sq-menu">
                 <button type="button" onClick={duplicate}><Copy size={14} aria-hidden="true" /> {text.copyDraft}</button>
-                {['PUBLISHED', 'APPROVED'].includes(status) ? (
+                {['DRAFT', 'PUBLISHED', 'APPROVED'].includes(status) ? (
                   <button type="button" onClick={archive}><Archive size={14} aria-hidden="true" /> {text.archive}</button>
                 ) : null}
                 {status === 'DRAFT' ? (
@@ -684,13 +799,13 @@ export default function BusinessQuestionnaireStudio() {
         {/* The rail is the process, in the same shape as the old section list:
             icon and label, current step filled. */}
         <nav className="sq-nav" aria-label={text.flow}>
-          <a href={withLanguage(`/business/projects/${projectId}/audience`, language)}>
+          <Link to={withLanguage(`/business/projects/${projectId}/audience`, language)} onClick={confirmLeave}>
             <Users size={16} aria-hidden="true" /> {text.stepAudience}
-          </a>
+          </Link>
           <span className={flowStage === 'questions' ? 'is-active' : ''}><ListChecks size={16} aria-hidden="true" /> {text.stepQuestions}</span>
-          <a className={flowStage === 'quote' ? 'is-active' : ''} href={withLanguage(`/business/projects/${projectId}/quote`, language)}>
+          <Link className={flowStage === 'quote' ? 'is-active' : ''} to={withLanguage(`/business/projects/${projectId}/quote`, language)} onClick={confirmLeave}>
             <Receipt size={16} aria-hidden="true" /> {text.stepQuote}
-          </a>
+          </Link>
           <span className={flowStage === 'launch' ? 'is-active' : ''}><Rocket size={16} aria-hidden="true" /> {text.stepLaunch}</span>
         </nav>
 
@@ -739,7 +854,7 @@ export default function BusinessQuestionnaireStudio() {
               <div className="sq-cards">
                 {group.items.map((question) => {
                   const index = questions.findIndex((item) => item.uid === question.uid);
-                  const logicSource = question.logic?.sourcePosition ? questions[question.logic.sourcePosition - 1] : null;
+                  const hasLogic = Boolean(question.logic?.conditions?.length);
                   const isMatrix = question.type === 'MATRIX';
                   const isChoice = (CHOICE_TYPES.includes(question.type) && question.type !== 'NPS') || isMatrix;
                   return (
@@ -775,7 +890,7 @@ export default function BusinessQuestionnaireStudio() {
                         </label>
                         <label className="sq-required" title={text.required}>
                           <Checkbox checked={question.required} onCheckedChange={(value) => update(question.uid, { required: Boolean(value) })} />
-                          <span onClick={() => update(question.uid, { required: !question.required })}>{text.required}</span>
+                          <span>{text.required}</span>
                         </label>
                         <button type="button" className="sq-tool" title={text.duplicate} aria-label={text.duplicate} aria-label={text.duplicate} onClick={() => duplicateQuestion(question.uid)}>
                           <Copy size={15} aria-hidden="true" />
@@ -808,6 +923,17 @@ export default function BusinessQuestionnaireStudio() {
                                 disabled={index === 0}
                               >
                                 <ArrowLeft size={14} aria-hidden="true" className="sq-up" /> {text.moveUp}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const target = questions[index + 1];
+                                  if (target) moveQuestion(question.uid, target.uid);
+                                  setOpenMenu(null);
+                                }}
+                                disabled={index === questions.length - 1}
+                              >
+                                <ArrowDownIcon size={14} aria-hidden="true" /> {text.moveDown}
                               </button>
                             </div>
                           ) : null}
@@ -914,7 +1040,7 @@ export default function BusinessQuestionnaireStudio() {
                         <p className="sq-note">NPS 固定 0–10 分，按推荐者（9–10）/ 被动者（7–8）/ 贬损者（0–6）统计。</p>
                       ) : null}
 
-                      <div className={`sq-logic${logicSource ? ' is-set' : ''}`}>
+                      <div className={`sq-logic${hasLogic ? ' is-set' : ''}`}>
                         <Settings2 size={13} aria-hidden="true" />
                         {question.logic ? (
                           <>
