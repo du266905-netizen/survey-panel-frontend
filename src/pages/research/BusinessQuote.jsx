@@ -9,6 +9,8 @@ import {
   paySelfServeQuote,
 } from '../../api/realApi';
 import { useLanguage, withLanguage } from '../../components/LanguageContext';
+import CompletionDialog from '../../components/CompletionDialog';
+import { BUSINESS_BALANCE_REFRESH_EVENT } from '../../components/BusinessBalanceChip';
 import './BusinessQuote.css';
 import { quoteFor, incidenceFor } from '../../content/rateCard';
 
@@ -43,6 +45,8 @@ const copy = {
     stateChanged: '项目状态已变更，报价不再可支付，请刷新确认。',
     lockLine: '这个价格锁到 {date}，期间不会变。',
     locked: '报价已锁定，不能再改。',
+    paidTitle: '付款成功', paidBody: '款项已从账户余额扣除，问卷现在可以发布了。',
+    goPublish: '立即去发布问卷', later: '稍后', topUpNow: '去充值',
   },
   en: {
     back: 'Back to project', flow: 'Flow',
@@ -62,6 +66,8 @@ const copy = {
     stateChanged: 'This project or quote is no longer payable. Refresh to check its latest status.',
     lockLine: 'This price holds until {date}.',
     locked: 'The quote is locked and cannot change.',
+    paidTitle: 'Payment successful', paidBody: 'The amount was taken from your account balance. The questionnaire can be published now.',
+    goPublish: 'Publish the questionnaire now', later: 'Later', topUpNow: 'Top up',
   },
 };
 
@@ -91,6 +97,8 @@ export default function BusinessQuote() {
   const [payBusy, setPayBusy] = useState(false);
   const [payError, setPayError] = useState('');
   const [loadFailed, setLoadFailed] = useState(false);
+  const [paidOpen, setPaidOpen] = useState(false);
+  const [shortfall, setShortfall] = useState(null);
   const payAttemptKeyRef = useRef('');
 
   useEffect(() => {
@@ -115,6 +123,10 @@ export default function BusinessQuote() {
               if (!alive) return;
               if (err?.response?.data?.code === 'NOT_SELF_SERVE') {
                 setNotSelfServeFromServer(true);
+              } else {
+                /* Do not swallow a failed quote call: the page would show a
+                   self-serve price that the server never agreed to. */
+                setPayError(err?.response?.data?.message || text.payFailed);
               }
             });
         }
@@ -174,16 +186,20 @@ export default function BusinessQuote() {
      Custom non-survey projects keep createBusinessPayment after contract sign-off. */
   const pay = async () => {
     if (payBusy) return;
+    /* A quote that is no longer payable must not look pressable. */
+    if (!['DRAFT', 'QUOTE_REQUIRED'].includes(String(project?.status || 'DRAFT'))) return;
     if (spendingBlocked) {
       setPayError(text.refundHold);
       return;
     }
     if (balance !== null && priced.selfServe && total > balance) {
-      navigate(withLanguage('/business/add-funds', language));
+      setShortfall(Math.max(1, Math.ceil(total - balance)));
+      setPayError(text.notEnough);
       return;
     }
     setPayBusy(true);
     setPayError('');
+    setShortfall(null);
     try {
       const isSurveySelfServe = project?.studyFormat === 'SURVEY'
         && String(project?.serviceCategory || 'SURVEY').toUpperCase() === 'SURVEY';
@@ -199,7 +215,8 @@ export default function BusinessQuote() {
         }
         const paidRes = await paySelfServeQuote(activeQuote.quoteId, payAttemptKeyRef.current);
         if (String(paidRes.data?.status || '').toUpperCase() === 'PAID') {
-          navigate(withLanguage(`/business/projects/${projectId}`, language));
+          window.dispatchEvent(new Event(BUSINESS_BALANCE_REFRESH_EVENT));
+          setPaidOpen(true);
           return;
         }
         setPayError(text.payUnavailable);
@@ -213,6 +230,7 @@ export default function BusinessQuote() {
         return;
       }
       if (['PAID', 'SUCCEEDED', 'COMPLETED', 'CAPTURED'].includes(String(payment?.status || '').toUpperCase())) {
+        window.dispatchEvent(new Event(BUSINESS_BALANCE_REFRESH_EVENT));
         navigate(withLanguage(`/business/projects/${projectId}`, language));
         return;
       }
@@ -221,7 +239,8 @@ export default function BusinessQuote() {
       const statusCode = error?.response?.status;
       const errCode = error?.response?.data?.code;
       if (statusCode === 402 || errCode === 'INSUFFICIENT_BALANCE') {
-        navigate(withLanguage('/business/add-funds', language));
+        setShortfall(Number.isFinite(total) ? Math.max(1, Math.ceil(total - (Number.isFinite(balance) ? balance : 0))) : null);
+        setPayError(text.notEnough);
       } else if (errCode === 'BUSINESS_ACCOUNT_REFUND_HOLD') {
         setSpendingBlocked(true);
         setPayError(text.refundHold);
@@ -333,7 +352,7 @@ export default function BusinessQuote() {
                 type="button"
                 className="sq-btn is-primary bq-pay"
                 onClick={pay}
-                disabled={payBusy}
+                disabled={payBusy || locked}
               >
                 <Wallet size={15} aria-hidden="true" /> {text.pay} <ArrowRight size={15} aria-hidden="true" />
               </button>
@@ -343,6 +362,15 @@ export default function BusinessQuote() {
               </a>
             )}
             {payError ? <p className="bq-error" role="alert">{payError}</p> : null}
+            {shortfall !== null ? (
+              <button
+                type="button"
+                className="sq-btn bq-topup"
+                onClick={() => navigate(withLanguage(`/business/add-funds?amount=${shortfall}&returnTo=${encodeURIComponent(`/business/projects/${projectId}/quote`)}`, language))}
+              >
+                {text.topUpNow}
+              </button>
+            ) : null}
             <p className="bq-note-small">{text.lockLine.replace('{date}', lockDate)}</p>
           </section>
 
@@ -355,6 +383,30 @@ export default function BusinessQuote() {
           </section>
         </aside>
       </div>
+
+      <CompletionDialog
+        open={paidOpen}
+        title={text.paidTitle}
+        label={text.paidTitle}
+        onClose={() => setPaidOpen(false)}
+        actions={(
+          <>
+            <button type="button" onClick={() => setPaidOpen(false)}>{text.later}</button>
+            <button
+              type="button"
+              className="is-primary"
+              onClick={() => {
+                setPaidOpen(false);
+                navigate(withLanguage(`/business/projects/${projectId}`, language));
+              }}
+            >
+              {text.goPublish}
+            </button>
+          </>
+        )}
+      >
+        <p>{text.paidBody}</p>
+      </CompletionDialog>
     </main>
   );
 }

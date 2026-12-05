@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Landmark, Link2, Lock } from 'lucide-react';
 import CryptomusMark from '../../components/CryptomusMark';
 import BusinessBillingProfile, { isBillingComplete, useBillingProfile } from '../../components/BusinessBillingProfile';
@@ -100,6 +100,7 @@ function readBalance(payload) {
 
 export default function BusinessAddFundsDialog({ onClose }) {
   const navigate = useNavigate();
+  const location = useLocation();
   const { language, publicCopy } = useLanguage();
   const uiMap = publicCopy?.workspace?.business?.workspaceUi || {};
   const ui = uiMap[language] || uiMap['en-US'] || {};
@@ -107,7 +108,13 @@ export default function BusinessAddFundsDialog({ onClose }) {
   const ws = workspaceStaticMap[language] || workspaceStaticMap['en-GB'] || {};
   const copy = pageCopy[language] || pageCopyEn;
 
-  const [amount, setAmount] = useState(String(MIN_TOP_UP));
+  /* A quote that ran short links here with ?amount=shortfall so the payer does
+     not have to work the figure out again. Anything below the minimum is
+     replaced by the minimum. */
+  const [amount, setAmount] = useState(() => {
+    const requested = Number(new URLSearchParams(location.search).get('amount'));
+    return Number.isFinite(requested) && requested >= MIN_TOP_UP ? String(requested) : String(MIN_TOP_UP);
+  });
   const [touched, setTouched] = useState(false);
   const [method, setMethod] = useState('bank');
   const [submitting, setSubmitting] = useState('');

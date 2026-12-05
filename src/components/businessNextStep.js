@@ -45,7 +45,10 @@ export function clientNextStep(project, language) {
       hint: t('签署后进入付款。', 'Payment follows the signature.', '簽署後進入付款。'),
     };
   }
-  if (status === 'CLIENT_ACCEPTED') {
+  /* Payment follows a signed contract, not an accepted quote: the quote is
+     accepted first, then the contract is sent and signed, and only then can the
+     client pay. CLIENT_ACCEPTED deliberately has no client action. */
+  if (status === 'CONTRACT_SIGNED') {
     return {
       kind: 'pay',
       label: t('去付款', 'Go to payment', '去付款'),

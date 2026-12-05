@@ -279,6 +279,20 @@ export const publishBusinessQuestionnaire = async (projectId, { sensitiveDataAck
   return { data: response.data };
 };
 
+/* Start a first-party sample dispatch for a published questionnaire. The body
+   is a target count; the server rejects a questionnaire that is not live. */
+export const dispatchQuestionnairePanel = async ({ questionnaireId, totalTarget, expectedIncidenceRate, dailyCap }) => {
+  const response = await apiClient.post(
+    `/api/business/questionnaires/${encodeURIComponent(questionnaireId)}/panel-dispatches`,
+    {
+      totalTarget,
+      ...(expectedIncidenceRate === undefined || expectedIncidenceRate === null ? {} : { expectedIncidenceRate }),
+      ...(dailyCap === undefined || dailyCap === null ? {} : { dailyCap }),
+    },
+  );
+  return response.data;
+};
+
 export const archiveBusinessQuestionnaire = async (projectId) => {
   const response = await apiClient.post(`/api/business/projects/${projectId}/questionnaire/archive`);
   return { data: response.data };

@@ -5,6 +5,7 @@ import Logo from '../../components/Logo';
 import { useLanguage, withLanguage } from '../../components/LanguageContext';
 import { BANK_TRANSFER_ACCOUNT } from '../../constants/bankTransferAccount';
 import { createBankTransferClaim, getBankTransferAccount } from '../../api/realApi';
+import CompletionDialog from '../../components/CompletionDialog';
 import './BusinessBankTransfer.css';
 
 /* Bank transfer is the manual channel: the customer sends the money through
@@ -51,6 +52,9 @@ const copyByLanguage = {
     needBilling: '请先在充值页填好账单信息（公司名称、国家、地址、邮箱），再提交转账申报。',
     submitFailed: '提交失败，请稍后再试。',
     submitted: '已收到你的申报。核对到账后会入账，余额不会在这里变化。',
+    claimTitle: '申报已提交', claimBody: '我们用这些信息在银行流水中找到你的付款；匹配后按实际到账金额入账。',
+    claimRef: '参考号', claimAmount: '转账金额', claimReview: '预计审核', claimReviewValue: '2 个工作日内',
+    backWorkspace: '返回工作区', claimClose: '关闭',
   },
 };
 
@@ -89,6 +93,9 @@ const en = {
   needBilling: 'Add your billing details first (company, country, address, email), then file the claim.',
   submitFailed: 'Could not file the claim. Try again in a moment.',
   submitted: 'Claim received. The balance moves once the transfer is matched.',
+  claimTitle: 'Claim submitted', claimBody: 'We use these details to match the transfer against the bank statement; the balance is credited with the amount that arrives.',
+  claimRef: 'Reference', claimAmount: 'Amount sent', claimReview: 'Expected review', claimReviewValue: 'Within 2 business days',
+  backWorkspace: 'Back to workspace', claimClose: 'Close',
 };
 
 /* The clipboard wants the raw value, not what the eye reads. */
@@ -122,6 +129,7 @@ export default function BusinessBankTransfer() {
   const [copiedKey, setCopiedKey] = useState('');
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [claim, setClaim] = useState(null);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -165,7 +173,7 @@ export default function BusinessBankTransfer() {
 
     setBusy(true);
     try {
-      await createBankTransferClaim({
+      const created = await createBankTransferClaim({
         amountUsd: String(amount).replace(/,/g, ''),
         payerName: payer.trim(),
         transferDate: date,
@@ -173,6 +181,7 @@ export default function BusinessBankTransfer() {
         note: note || undefined,
       }, claimKeyRef.current);
       claimKeyRef.current = '';
+      setClaim(created || null);
       setSubmitted(true);
     } catch (error) {
       const code = error?.response?.data?.code;
@@ -312,6 +321,32 @@ export default function BusinessBankTransfer() {
                 </section>
         </aside>
       </div>
+
+      <CompletionDialog
+        open={Boolean(claim)}
+        title={copy.claimTitle}
+        label={copy.claimTitle}
+        onClose={() => setClaim(null)}
+        actions={(
+          <>
+            <button type="button" onClick={() => setClaim(null)}>{copy.claimClose}</button>
+            <button
+              type="button"
+              className="is-primary"
+              onClick={() => navigate(withLanguage('/business/workspace', language))}
+            >
+              {copy.backWorkspace}
+            </button>
+          </>
+        )}
+      >
+        <p>{copy.claimBody}</p>
+        <dl>
+          <div><dt>{copy.claimRef}</dt><dd>{claim?.id || '—'}</dd></div>
+          <div><dt>{copy.claimAmount}</dt><dd>{claim?.amountUsd ? `$${claim.amountUsd}` : amount || '—'}</dd></div>
+          <div><dt>{copy.claimReview}</dt><dd>{copy.claimReviewValue}</dd></div>
+        </dl>
+      </CompletionDialog>
     </main>
   );
 }

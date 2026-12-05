@@ -5,12 +5,13 @@ import {
   ListChecks, LoaderCircle, MoreHorizontal, Plus, Receipt, Rocket, Send, Settings2, Star, Trash2, Users, X,
 } from 'lucide-react';
 import {
-  archiveBusinessQuestionnaire, deleteBusinessProject, duplicateBusinessQuestionnaire,
+  archiveBusinessQuestionnaire, deleteBusinessProject, dispatchQuestionnairePanel, duplicateBusinessQuestionnaire,
   getBusinessProject, publishBusinessQuestionnaire, saveBusinessQuestionnaire,
 } from '../../api/realApi';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useLanguage, withLanguage } from '../../components/LanguageContext';
 import { assistQuestion } from '../../ai/questionAssistClient';
+import CompletionDialog from '../../components/CompletionDialog';
 import './BusinessQuestionnaireStudio.css';
 
 /* The questionnaire editor.
@@ -134,6 +135,10 @@ const copy = {
     quotaCell: '格子', quotaTarget: '目标份数', quotaAdd: '添加格子', quotaRemove: '删除', quotaEmpty: '还没有配额格子',
     quotaEmptyHint: '先有单选、多选或下拉题，才能按答案划分格子。', quotaTotal: '合计目标', quotaEnforced: '配额会随问卷保存，投放时按此控制样本量。', templatesTitle: '从整卷模板开始', templatesHint: '插入后可以直接改题目和选项。', templatesApply: '插入', templatesFull: '题目数量会超过 30 题上限',
     archived: '已归档', copyDraft: '复制为新草稿', archive: '归档', deleteDraft: '删除草稿',
+    publishedTitle: '问卷已上线', publishedIntro: '把下面的链接发给受访者，或直接启动样本派发。', publicLinkLabel: '公开答题链接',
+    copyLink: '复制链接', copied: '已复制', startDispatch: '启动样本派发', dispatchStarting: '正在启动…',
+    dispatched: '派发已启动', dispatchFailed: '派发没有启动，请重试。', targetMissing: '还没有目标份数，先在受众步骤设定。',
+    viewResponses: '查看回收结果',
     deleteConfirm: '删除这份草稿？删除后不可恢复。',
     locked: '已发布：结构已锁定。如需修改，复制为新草稿。',
     lockedReview: '审核中：内容已提交，暂不可修改。需要改动请复制为新草稿。',
@@ -170,6 +175,10 @@ const copy = {
     quotaCell: 'Cell', quotaTarget: 'Target', quotaAdd: 'Add cell', quotaRemove: 'Remove', quotaEmpty: 'No quota cells yet', 
     quotaEmptyHint: 'Add a single-choice, multiple-choice or dropdown question first.', quotaTotal: 'Total target', quotaEnforced: 'Quotas are saved with the questionnaire and applied when the study goes live.', templatesTitle: 'Start from a whole questionnaire', templatesHint: 'Everything is editable once inserted.', templatesApply: 'Insert', templatesFull: 'This would pass the 30-question limit',
     archived: 'Archived', copyDraft: 'Copy as a new draft', archive: 'Archive', deleteDraft: 'Delete draft',
+    publishedTitle: 'Questionnaire is live', publishedIntro: 'Send the link to respondents, or start the sample dispatch now.', publicLinkLabel: 'Public questionnaire link',
+    copyLink: 'Copy link', copied: 'Copied', startDispatch: 'Start panel dispatch', dispatchStarting: 'Starting…',
+    dispatched: 'Dispatch started', dispatchFailed: 'The dispatch did not start. Try again.', targetMissing: 'Set a target first, on the audience step.',
+    viewResponses: 'View responses',
     deleteConfirm: 'Delete this draft? This cannot be undone.',
     locked: 'Published: the structure is locked. Copy it to a new draft to change it.',
     lockedReview: 'In review: the content is submitted and cannot change. Copy it to a new draft to edit.',
@@ -315,6 +324,9 @@ export default function BusinessQuestionnaireStudio() {
   const [project, setProject] = useState(null);
   const [questions, setQuestions] = useState([]);
   const [baseline, setBaseline] = useState('');
+  const [published, setPublished] = useState(null);
+  const [dispatchState, setDispatchState] = useState('');
+  const [copiedLink, setCopiedLink] = useState(false);
   const [openMenu, setOpenMenu] = useState(null);
   const [openLogic, setOpenLogic] = useState(null);
   const [dragging, setDragging] = useState(null);
@@ -651,9 +663,21 @@ export default function BusinessQuestionnaireStudio() {
           logic: question.logic,
         })),
       });
-      if (publish) await publishBusinessQuestionnaire(projectId, { sensitiveDataAcknowledged: acknowledged });
+      let publishResponse = null;
+      if (publish) publishResponse = await publishBusinessQuestionnaire(projectId, { sensitiveDataAcknowledged: acknowledged });
       await load();
       setMessage(text.saved);
+      const liveQuestionnaire = publishResponse?.data?.questionnaire;
+      const isLive = publish && liveQuestionnaire && String(liveQuestionnaire.status || '') === 'PUBLISHED';
+      if (isLive) {
+        setPublished({
+          id: liveQuestionnaire.id,
+          publicId: liveQuestionnaire.publicId,
+          target: Number(project?.targeting?.completes || project?.targetParticipants || 0),
+        });
+        setDispatchState('');
+        setCopiedLink(false);
+      }
     } catch (failure) {
       setError(failure?.response?.data?.message || text.saveFailed);
     } finally {
@@ -695,6 +719,37 @@ export default function BusinessQuestionnaireStudio() {
     } catch (failure) {
       setError(failure?.response?.data?.message || text.saveFailed);
       setSaving('');
+    }
+  };
+
+  const publicUrl = published?.publicId ? `${window.location.origin}/business/s/${published.publicId}` : '';
+
+  const copyPublicLink = async () => {
+    if (!publicUrl) return;
+    try {
+      await navigator.clipboard.writeText(publicUrl);
+    } catch {
+      const field = document.createElement('textarea');
+      field.value = publicUrl;
+      document.body.appendChild(field);
+      field.select();
+      document.execCommand('copy');
+      field.remove();
+    }
+    setCopiedLink(true);
+    window.setTimeout(() => setCopiedLink(false), 1600);
+  };
+
+  const startDispatch = async () => {
+    if (!published?.id || dispatchState === 'busy') return;
+    const totalTarget = Number(published.target);
+    if (!Number.isInteger(totalTarget) || totalTarget < 1) return;
+    setDispatchState('busy');
+    try {
+      await dispatchQuestionnairePanel({ questionnaireId: published.id, totalTarget });
+      setDispatchState('done');
+    } catch {
+      setDispatchState('error');
     }
   };
 
@@ -1324,6 +1379,40 @@ export default function BusinessQuestionnaireStudio() {
           </section>
         </div>
       ) : null}
+
+      <CompletionDialog
+        open={Boolean(published)}
+        title={text.publishedTitle}
+        onClose={() => setPublished(null)}
+        label={text.publishedTitle}
+        actions={(
+          <>
+            <button type="button" onClick={copyPublicLink}>{copiedLink ? text.copied : text.copyLink}</button>
+            <button
+              type="button"
+              className="is-primary"
+              disabled={dispatchState === 'busy' || !published?.target}
+              onClick={startDispatch}
+            >
+              {dispatchState === 'busy' ? text.dispatchStarting : dispatchState === 'done' ? text.dispatched : text.startDispatch}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setPublished(null);
+                navigate(withLanguage(`/business/projects/${projectId}/results`, language));
+              }}
+            >
+              {text.viewResponses}
+            </button>
+          </>
+        )}
+      >
+        <p>{text.publishedIntro}</p>
+        <code>{publicUrl}</code>
+        {published?.target ? null : <p>{text.targetMissing}</p>}
+        {dispatchState === 'error' ? <p>{text.dispatchFailed}</p> : null}
+      </CompletionDialog>
 
       {sensitiveOpen ? (
         <div className="sq-modal" role="dialog" aria-modal="true" aria-label={text.sensitiveTitle}>

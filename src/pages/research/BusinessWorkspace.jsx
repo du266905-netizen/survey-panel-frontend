@@ -41,7 +41,8 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
 import { completeBusinessResearchOnboarding, createBusinessPayment, createBusinessProject, decideBusinessProjectQuote, deleteBusinessProject, getBusinessOnboarding, getBusinessQuestionnaireDrafts, getBusinessWorkspace, saveBusinessOnboarding, submitBusinessProject, updateBusinessProject } from '../../api/realApi';
 import { useAuth } from '../../components/AuthContext';
-import BusinessBalanceChip from '../../components/BusinessBalanceChip';
+import BusinessBalanceChip, { BUSINESS_BALANCE_REFRESH_EVENT } from '../../components/BusinessBalanceChip';
+import CompletionDialog from '../../components/CompletionDialog';
 import BusinessPageLoader from '../../components/BusinessPageLoader';
 import BusinessProjectCategoryTabs from '../../components/BusinessProjectCategoryTabs';
 import { businessProjectStatusDescriptions } from '../../constants/businessProjectStatus';
@@ -271,6 +272,7 @@ export default function BusinessWorkspace() {
   const [onboardingComplete, setOnboardingComplete] = useState(false);
   const [tourOpen, setTourOpen] = useState(false);
   const [welcomeOpen, setWelcomeOpen] = useState(false);
+  const [cryptoPendingOpen, setCryptoPendingOpen] = useState(false);
   const [pendingDelete, setPendingDelete] = useState(null);
   const [projectPage, setProjectPage] = useState(1);
   const [messageIsError, setMessageIsError] = useState(false);
@@ -421,6 +423,21 @@ export default function BusinessWorkspace() {
     };
     window.addEventListener('keydown', focusSearch);
     return () => window.removeEventListener('keydown', focusSearch);
+  }, []);
+
+  /* Crypto returns to the workspace with ?payment=pending&provider=crypto. The
+     cashier has not confirmed the payment by then, so the only honest message
+     is "confirming": refresh the balance chip and strip the parameters so a
+     reload does not show the dialog again. */
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('payment') !== 'pending' || params.get('provider') !== 'crypto') return;
+    setCryptoPendingOpen(true);
+    window.dispatchEvent(new Event(BUSINESS_BALANCE_REFRESH_EVENT));
+    const url = new URL(window.location.href);
+    url.searchParams.delete('payment');
+    url.searchParams.delete('provider');
+    window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
   }, []);
 
   useEffect(() => {
@@ -751,6 +768,7 @@ export default function BusinessWorkspace() {
          settled. Treating that as "unavailable" told a charged client their
          payment had failed. */
       if (['PAID', 'SUCCEEDED', 'COMPLETED', 'CAPTURED'].includes(String(payment.status || '').toUpperCase())) {
+        window.dispatchEvent(new Event(BUSINESS_BALANCE_REFRESH_EVENT));
         toast.success(language.startsWith('zh') ? '付款已确认，项目继续。' : 'Payment confirmed. The project moves on.');
         setReloadKey((value) => value + 1);
         return;
@@ -1251,6 +1269,24 @@ export default function BusinessWorkspace() {
       {/* 引导：压在模糊工作区上的大弹窗（用户 2026-10-17，参照 YouGov）。
           背景是真工作区，答完这几问才关掉它并弹出欢迎弹窗。
           版式：顶部通栏进度条 → 字标 + 01/03 → 大标题 → 说明 → 卡片（图标砖 + 选中勾）→ 页脚按钮。 */}
+      <CompletionDialog
+        open={cryptoPendingOpen}
+        title={language.startsWith('zh') ? '加密货币支付确认中' : 'Crypto payment confirming'}
+        label={language.startsWith('zh') ? '加密货币支付确认中' : 'Crypto payment confirming'}
+        onClose={() => setCryptoPendingOpen(false)}
+        actions={(
+          <button type="button" className="is-primary" onClick={() => setCryptoPendingOpen(false)}>
+            {language.startsWith('zh') ? '知道了' : 'Got it'}
+          </button>
+        )}
+      >
+        <p>
+          {language.startsWith('zh')
+            ? '付款正在由托管方确认，到账后余额会自动更新，不需要再付一次。'
+            : 'The custodian is confirming the payment. The balance updates automatically once it clears; there is no need to pay again.'}
+        </p>
+      </CompletionDialog>
+
       {welcomeOpen && (
         <div className="business-welcome" role="dialog" aria-modal="true" aria-labelledby="business-welcome-title">
           <section className="business-welcome-dialog">

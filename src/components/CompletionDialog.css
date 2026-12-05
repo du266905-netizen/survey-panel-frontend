@@ -1,0 +1,122 @@
+/* Completion dialog: publication, payment and claim confirmations.
+   Type follows the panel shape: sans title at the 22 step, reading text at 14,
+   6px controls, one ink action. */
+
+.completion-dialog {
+  position: fixed;
+  z-index: 400;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  background: rgba(20, 20, 19, .45);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  padding: clamp(18px, 4vh, 48px) clamp(16px, 4vw, 40px);
+}
+
+.completion-dialog-card {
+  width: min(100%, 520px);
+  box-sizing: border-box;
+  border: 1px solid #E8E5E1;
+  border-radius: 12px;
+  background: #FFFFFF;
+  box-shadow: 0 24px 56px rgba(17, 19, 17, .18);
+  padding: 28px 32px 26px;
+}
+
+.completion-dialog-card h2 {
+  margin: 0;
+  color: #141413;
+  font-family: var(--font-sans);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -.012em;
+  line-height: 1.25;
+}
+
+.completion-dialog-body {
+  margin: 12px 0 0;
+  color: #5F6862;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.completion-dialog-body p { margin: 0; }
+
+.completion-dialog-body p + p { margin-top: 8px; }
+
+.completion-dialog-body dl {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid #F7F7F7;
+}
+
+.completion-dialog-body dl > div {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.completion-dialog-body dt { color: #8D948D; font-family: var(--font-sans); font-size: 11px; line-height: 1.6; }
+
+.completion-dialog-body dd { margin: 0; color: #141413; font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+
+.completion-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.completion-dialog-actions > button,
+.completion-dialog-actions > a {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #E8E5E1;
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: #141413;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 0 16px;
+  text-decoration: none;
+}
+
+.completion-dialog-actions > button:hover,
+.completion-dialog-actions > a:hover { border-color: #141413; }
+
+.completion-dialog-actions > .is-primary {
+  border-color: #141413;
+  background: #141413;
+  color: #FFFFFF;
+}
+
+.completion-dialog-actions > .is-primary:hover { background: #000000; border-color: #000000; }
+
+.completion-dialog-actions > button:disabled { opacity: .5; cursor: not-allowed; }
+
+.completion-dialog-body code {
+  display: block;
+  border: 1px solid #E8E5E1;
+  border-radius: 8px;
+  background: #F7F7F7;
+  color: #141413;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+  padding: 9px 11px;
+}

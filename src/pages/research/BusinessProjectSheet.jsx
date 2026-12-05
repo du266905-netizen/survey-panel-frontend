@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { LoaderCircle } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { getBusinessProject } from '../../api/realApi';
 import { clientNextStep, clientStepConfirm, clientStepNote, submitClientStep } from '../../components/businessNextStep';
@@ -23,6 +23,7 @@ const date = (value, language) => {
 
 export default function BusinessProjectSheet({ projectId, preview, onClose, onClientAction, onChanged }) {
   const { language, publicCopy } = useLanguage();
+  const navigate = useNavigate();
   const zh = String(language).startsWith('zh');
   const t = (cn, en) => (zh ? cn : en);
   const copy = publicCopy.workspace.business.results.detail;
@@ -62,9 +63,12 @@ export default function BusinessProjectSheet({ projectId, preview, onClose, onCl
   const quote = project.latestQuote || null;
   const questionnaire = project.questionnaire || null;
   const responseCount = Number(questionnaire?.responseCount || 0);
-  const target = Number(project.targetParticipants || 0);
+  /* Self-serve projects store the target on targeting.completes; managed ones
+     use targetParticipants. Read both, so the sheet shows a number either way. */
+  const target = Number(project.targetParticipants || project.targeting?.completes || 0);
   const released = isReportReleased(project);
   const nextStep = clientNextStep(project, language);
+  const selfServe = String(project.serviceCategory || '').toUpperCase() === 'SURVEY';
   const questionnaireLabel = !questionnaire ? t('还没建', 'Not created') : ({
     DRAFT: t('草稿', 'Draft'),
     PUBLISHED: t('已发布', 'Published'),
@@ -77,7 +81,9 @@ export default function BusinessProjectSheet({ projectId, preview, onClose, onCl
     QUOTE_REQUIRED: t('我们在准备报价，通常两个工作日内。', 'We are preparing the quote, usually within two working days.'),
     QUOTE_SENT: t('报价已发出，等你确认。', 'The quote is out; it is waiting for your decision.'),
     CLIENT_ACCEPTED: t('报价已确认，等你付款。', 'Quote accepted; waiting for payment.'),
-    FUNDED: t('款项已到，我们开始建卷和质检。', 'Funded. We are building and checking the questionnaire.'),
+    FUNDED: selfServe
+      ? t('已付款，请前往编辑器发布问卷。', 'Paid. Open the editor to publish the questionnaire.')
+      : t('款项已到，我们开始建卷和质检。', 'Funded. We are building and checking the questionnaire.'),
     RECRUITING: t('正在招募参与者。', 'Recruiting participants now.'),
     LIVE: t(`正在回收问卷：已收到 ${responseCount} 份，目标 ${target || '—'} 份。`, `Collecting responses: ${responseCount} of ${target || '—'} received.`),
     COMPLETED: released ? t('研究已完成，报告已发布。', 'Completed. The report has been published.') : t('研究已完成，报告正在整理。', 'Completed. The report is being written up.'),
@@ -95,6 +101,12 @@ export default function BusinessProjectSheet({ projectId, preview, onClose, onCl
 
   const runNext = async () => {
     if (!nextStep) return;
+    /* Publishing is an editor job; the sheet used to call a step the API does
+       not expose, so the button did nothing. */
+    if (nextStep.kind === 'publish') {
+      navigate(withLanguage(`/business/projects/${project.id}`, language));
+      return;
+    }
     if (nextStep.kind === 'quote' || nextStep.kind === 'pay') {
       onClientAction?.(project, nextStep.kind);
       return;
