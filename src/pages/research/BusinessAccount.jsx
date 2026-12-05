@@ -170,8 +170,8 @@ export default function BusinessAccount() {
                   setPasswordNote('请填写旧密码和新密码。');
                   return;
                 }
-                if (passwords.next.length < 8) {
-                  setPasswordNote('新密码至少 8 位。');
+                if (passwords.next.length < 10) {
+                  setPasswordNote('新密码至少 10 位。');
                   return;
                 }
                 if (passwords.next !== passwords.confirm) {

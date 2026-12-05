@@ -28,7 +28,7 @@ export default function HomeAuthForm({ audience = 'participant' }) {
   const handleGoogleCredential = async (credential) => {
     setError('');
     try {
-      const response = await googleLogin({ credential });
+      const response = await googleLogin({ credential, agreedToTermsAt: new Date().toISOString() });
       setUser(response.data.user);
       const role = String(response.data.user?.role || '').toUpperCase();
       navigate(role === 'BUSINESS' ? '/business/workspace' : '/dashboard', { replace: true });

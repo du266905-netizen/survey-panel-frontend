@@ -121,11 +121,11 @@ export default function BusinessInvite() {
           <>
             <Link
               className="bi-button is-primary"
-              to={withLanguage(`/register?role=BUSINESS&invite=${encodeURIComponent(token)}&inviteEmail=${encodeURIComponent(email)}`, language)}
+              to={withLanguage(`/business/register?invite=${encodeURIComponent(token)}`, language)}
             >
               <UserPlus size={16} aria-hidden="true" /> {text.signup}
             </Link>
-            <Link className="bi-button" to={withLanguage(`/login?next=${encodeURIComponent(nextPath)}`, language)}>
+            <Link className="bi-button" to={withLanguage(`/business/login?next=${encodeURIComponent(nextPath)}`, language)}>
               <Mail size={16} aria-hidden="true" /> {text.login} <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </>
