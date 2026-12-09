@@ -146,7 +146,9 @@ export default function AdminMessages() {
     try {
       const { data } = await sendMarketingCampaign({ template, locale, recipientText: recipients, confirmMarketingConsent: consent });
       setResult(`已排队 ${data.queued || 0} 封，失败 ${data.failed || 0} 封（共 ${data.requested || 0} 个地址）。`);
+      loadDeliveries();
     } catch (err) {
+      loadDeliveries();
       const code = err?.response?.data?.code;
       setError(code === 'MARKETING_CONSENT_REQUIRED' ? '要勾选“这些人都同意接收”，这是硬条件。' : (err?.response?.data?.message || '发送失败。'));
     } finally {
