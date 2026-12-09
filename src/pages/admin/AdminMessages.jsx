@@ -18,6 +18,14 @@ import './AdminMessages.css';
 
 const MODE_LABEL = { auto: '自动', manual: '需人工', planned: '预留' };
 
+const DELIVERY_STATUS_LABEL = {
+  QUEUED: '已交服务商',
+  SENDING: '提交中',
+  FAILED: '失败',
+  SKIPPED_UNAUTHORIZED: '未发（无同意记录）',
+  SKIPPED_UNSUBSCRIBED: '未发（已退订）',
+};
+
 const CAMPAIGN_TEMPLATES = [
   { id: 'organization-market-research', label: '机构 · 市场研究服务' },
   { id: 'participant-community', label: '参与端 · 社群招募' },
@@ -107,11 +115,15 @@ export default function AdminMessages() {
       .catch(() => setCustomers([]));
   }, [tab, customers.length]);
 
-  useEffect(() => {
-    if (tab !== 'campaign') return;
+  const loadDeliveries = () => {
     getMarketingDeliveries({ limit: 20 })
       .then(({ data }) => setDeliveries(data?.deliveries || []))
       .catch(() => setDeliveries([]));
+  };
+
+  useEffect(() => {
+    if (tab !== 'campaign') return;
+    loadDeliveries();
   }, [tab]);
 
   const runPreview = async () => {
@@ -225,7 +237,7 @@ export default function AdminMessages() {
                     <tr key={item.id}>
                       <td>{item.recipient}</td>
                       <td>{item.template}</td>
-                      <td><span className="msg-mode">{item.status}</span></td>
+                      <td><span className="msg-mode">{DELIVERY_STATUS_LABEL[item.status] || item.status}</span></td>
                       <td className="is-right">{item.createdAt ? new Date(item.createdAt).toISOString().slice(0, 16).replace('T', ' ') : '—'}</td>
                     </tr>
                   )) : (
