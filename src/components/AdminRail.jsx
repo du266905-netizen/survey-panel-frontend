@@ -26,7 +26,6 @@ export const ADMIN_ENVS = {
         items: [
           { to: '/admin', label: '总览', icon: Gauge, end: true },
           { to: '/admin/panelists', label: '参与者', icon: ListFilter },
-          { to: '/admin/research-opportunities', label: '任务与问卷', icon: Compass },
           { to: '/admin/partners', label: '问卷来源', icon: Users },
           { to: '/admin/support', label: '服务与工单', icon: Inbox },
         ],

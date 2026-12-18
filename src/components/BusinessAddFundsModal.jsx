@@ -3,9 +3,6 @@ import { Lock, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage, withLanguage } from './LanguageContext';
 import { createCryptoRecharge } from '../api/realApi';
-import { loadPaymentChannels } from '../api/paymentChannels';
-import PayPalCheckout from './PayPalCheckout';
-import { PAYPAL_COPY } from '../constants/paypalCheckoutCopy';
 import { MIN_TOP_UP } from '../constants/fundsLimits';
 import CryptomusMark from './CryptomusMark';
 
@@ -37,21 +34,8 @@ export default function BusinessAddFundsModal({ open, onClose }) {
   const [touched, setTouched] = useState(false);
   const [custom, setCustom] = useState(false);
   const [submitting, setSubmitting] = useState('');
-  const [cardOpen, setCardOpen] = useState(false);
-  const [cardEnabled, setCardEnabled] = useState(false);
   const [error, setError] = useState('');
   const inputRef = useRef(null);
-
-  useEffect(() => {
-    if (!open) return undefined;
-    let alive = true;
-    loadPaymentChannels().then((methods) => {
-      if (!alive) return;
-      setCardEnabled(methods.card);
-      if (!methods.card) setCardOpen(false);
-    });
-    return () => { alive = false; };
-  }, [open]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -59,9 +43,6 @@ export default function BusinessAddFundsModal({ open, onClose }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open, onClose]);
-
-  useEffect(() => {
-  }, [open]);
 
   if (!open) return null;
 
@@ -171,28 +152,6 @@ export default function BusinessAddFundsModal({ open, onClose }) {
             </span>
             <span className="business-funds-route-go" aria-hidden="true">›</span>
           </button>
-          {cardEnabled ? (
-          {/* PayPal 不再是独立一行：它的官方组件（Buttons + CardFields）
-              就是“信用卡 / 银行卡”这一条的实现，合并成一行。 */}
-          <button
-            type="button"
-            data-method="card"
-            onClick={() => setCardOpen((value) => !value)}
-            disabled={!valid || Boolean(submitting)}
-            aria-expanded={cardOpen}
-          >
-            <span className="business-funds-route-mark" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="5" width="20" height="14" rx="2" /><path d="M2 10h20" /></svg>
-            </span>
-            <span className="business-funds-route-copy">
-              <strong>{ws.funds.card || 'Credit or debit card'}</strong>
-            </span>
-            <span className="business-funds-route-go" aria-hidden="true">{cardOpen ? '⌃' : '›'}</span>
-          </button>
-          ) : null}
-          {/* Crypto and PayPal are wired: each creates a recharge
-              order and hands off to the provider cashier. Bank transfer and
-              card are still placeholders. */}
           <button
             type="button"
             data-method="crypto"
@@ -210,26 +169,6 @@ export default function BusinessAddFundsModal({ open, onClose }) {
             </span>
           </button>
         </div>
-
-        {cardEnabled && cardOpen && (
-          <div className="business-funds-cardpanel">
-            <PayPalCheckout
-              amountUsd={valid ? numeric.toFixed(2) : ''}
-              disabled={!valid}
-              copy={PAYPAL_COPY}
-              onPaid={() => { setCardOpen(false); setError(''); onClose(); }}
-              onError={(message) => setError(message)}
-            />
-          </div>
-        )}
-
-        {cardEnabled ? null : (
-          <p className="business-funds-note">
-            {String(language).startsWith('zh')
-              ? '卡片通道升级中，期间可使用银行转账或加密货币。'
-              : 'Card payments are being upgraded. Bank transfer and cryptocurrency are available meanwhile.'}
-          </p>
-        )}
 
         {error ? <p className="business-funds-error" role="alert">{error}</p> : null}
 

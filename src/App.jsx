@@ -2,33 +2,10 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import AppLayout from './components/AppLayout';
 import { useAuth } from './components/AuthContext';
-import AdminConsole from './pages/admin/AdminConsole';
-import AdminList from './pages/admin/AdminList';
-import AdminProjects from './pages/admin/AdminProjects';
-import { MODULES } from './pages/admin/modules';
-import AdminSupportTickets from './pages/admin/AdminSupportTickets';
-import AdminChangelog from './pages/admin/AdminChangelog';
-import AdminBroadcast from './pages/admin/AdminBroadcast';
-import AdminCustomers from './pages/admin/AdminCustomers';
-import AdminReviews from './pages/admin/AdminReviews';
-import AdminFinance from './pages/admin/AdminFinance';
-import AdminApprovals from './pages/admin/AdminApprovals';
-import AdminDelivery from './pages/admin/AdminDelivery';
-import AdminMessages from './pages/admin/AdminMessages';
-import AdminAiUsage from './pages/admin/AdminAiUsage';
+import BossConsole from './pages/admin/BossConsole';
 import AnnouncementModal from './components/AnnouncementModal';
-import AdminCustomerDetail from './pages/admin/AdminCustomerDetail';
-import AdminSandbox from './pages/admin/AdminSandbox';
-import AdminBusinessQuestionnaires from './pages/admin/AdminBusinessQuestionnaires';
-import AdminDeliveryCenter from './pages/admin/AdminDeliveryCenter';
-import MarketingAssets from './pages/home/MarketingAssets';
-import AdminPartners from './pages/admin/AdminPartners';
-import AdminPanelists from './pages/admin/AdminPanelists';
-import AdminResearchOpportunities from './pages/admin/AdminResearchOpportunities';
-import AdminRewards from './pages/admin/AdminRewards';
 import ActivityDashboard from './pages/shared/ActivityDashboard';
 import Dashboard from './pages/shared/Dashboard';
-import DatabaseExplorer from './pages/shared/DatabaseExplorer';
 import ForgotPassword from './pages/shared/ForgotPassword';
 import About from './pages/home/About';
 import IconBoard from './pages/shared/IconBoard';
@@ -64,15 +41,9 @@ import PageMotion from './components/PageMotion';
 import PublicSiteLayout from './components/PublicSiteLayout';
 import Terms from './pages/home/Terms';
 import LegalPdfRedirect from './pages/home/LegalPdfRedirect';
-import TrafficConsole from './pages/shared/TrafficConsole';
 import Wallet from './pages/participant/Wallet';
-import WorkerDetail from './pages/shared/WorkerDetail';
-import WorkerMonitor from './pages/shared/WorkerMonitor';
-import AgentPrecheck from './pages/participant/AgentPrecheck';
-import SupportChatWidget from './components/SupportChatWidget';
 import ChatwootWidget from './components/ChatwootWidget';
-import { isAdminRole, isPanelistRole } from './utils/roles';
-import { isBusinessRole } from './utils/roles';
+import { isAdminRole, isBusinessRole } from './utils/roles';
 import BusinessAccess from './pages/research/BusinessAccess';
 import BusinessWorkspace from './pages/research/BusinessWorkspace';
 import BusinessResearch from './pages/research/BusinessResearch';
@@ -314,30 +285,6 @@ export default function App() {
             }
           />
           <Route
-            path="/workers"
-            element={
-              <AdminRoute>
-                <WorkerMonitor />
-              </AdminRoute>
-            }
-          />
-          <Route
-            path="/workers/:workerId"
-            element={
-              <AdminRoute>
-                <WorkerDetail />
-              </AdminRoute>
-            }
-          />
-          <Route
-            path="/traffic"
-            element={
-              <AdminRoute>
-                <TrafficConsole />
-              </AdminRoute>
-            }
-          />
-          <Route
             path="/orbit/settlement"
             element={
               <AdminRoute>
@@ -345,116 +292,31 @@ export default function App() {
               </AdminRoute>
             }
           />
-          <Route
-            path="/agent-precheck"
-            element={
-              <AdminRoute>
-                <AgentPrecheck />
-              </AdminRoute>
-            }
-          />
-          <Route
-            path="/admin/panelists"
-            element={
-              <AdminRoute>
-                <AdminPanelists />
-              </AdminRoute>
-            }
-          />
-          <Route
-            path="/admin/research-opportunities"
-            element={
-              <AdminRoute>
-                <AdminResearchOpportunities />
-              </AdminRoute>
-            }
-          />
-          <Route
-            path="/admin/rewards"
-            element={
-              <AdminRoute>
-                <AdminRewards />
-              </AdminRoute>
-            }
-          />
-          <Route
-            path="/admin/partners"
-            element={
-              <AdminRoute>
-                <AdminPartners />
-              </AdminRoute>
-            }
-          />
-          <Route
-            path="/admin/database"
-            element={
-              <AdminRoute>
-                <DatabaseExplorer />
-              </AdminRoute>
-            }
-          />
-          <Route
-            path="/admin/marketing-assets"
-            element={
-              <AdminRoute>
-                <MarketingAssets />
-              </AdminRoute>
-            }
-          />
-          <Route
-            path="/admin/business-questionnaires"
-            element={<AdminRoute><AdminBusinessQuestionnaires /></AdminRoute>}
-          />
-          <Route path="/admin/customers" element={<AdminRoute><AdminCustomers /></AdminRoute>} />
-          <Route path="/admin/customers/:key" element={<AdminRoute><AdminCustomerDetail /></AdminRoute>} />
-          <Route path="/admin/business-projects" element={<AdminRoute><AdminProjects /></AdminRoute>} />
-          <Route path="/admin/billing" element={<AdminRoute><AdminFinance /></AdminRoute>} />
-          <Route path="/admin/reviews" element={<AdminRoute><AdminReviews /></AdminRoute>} />
-          <Route path="/admin/delivery" element={<AdminRoute><AdminDelivery /></AdminRoute>} />
-          <Route path="/admin/approvals" element={<AdminRoute><AdminApprovals /></AdminRoute>} />
-          <Route path="/admin/roles" element={<AdminRoute><AdminList config={MODULES.roles} /></AdminRoute>} />
-          <Route path="/admin/system" element={<AdminRoute><AdminList config={MODULES.system} /></AdminRoute>} />
-          <Route path="/admin/messages" element={<AdminRoute><AdminMessages /></AdminRoute>} />
-          <Route path="/admin/ai-usage" element={<AdminRoute><AdminAiUsage /></AdminRoute>} />
-          <Route path="/admin/content" element={<AdminRoute><AdminList config={MODULES.content} /></AdminRoute>} />
-          <Route
-            path="/admin/delivery-centre"
-            element={<AdminRoute><AdminDeliveryCenter /></AdminRoute>}
-          />
-          <Route
-            path="/admin/support"
-            element={
-              <AdminRoute>
-                <AdminSupportTickets />
-              </AdminRoute>
-            }
-          />
-          <Route
-            path="/admin/changelog"
-            element={<AdminRoute><AdminChangelog /></AdminRoute>}
-          />
-          <Route
-            path="/admin/broadcast"
-            element={<AdminRoute><AdminBroadcast /></AdminRoute>}
-          />
-          <Route
-            path="/admin/sandbox"
-            element={<AdminRoute><AdminSandbox /></AdminRoute>}
-          />
-          <Route
-            path="/admin"
-            element={
-              <AdminRoute>
-                <AdminConsole />
-              </AdminRoute>
-            }
-          />
         </Route>
+        <Route
+          path="/admin/*"
+          element={
+            <ProtectedRoute>
+              <AdminRoute>
+                <BossConsole />
+              </AdminRoute>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute>
+              <AdminRoute>
+                <BossConsole />
+              </AdminRoute>
+            </ProtectedRoute>
+          }
+        />
         <Route path="/" element={<HomeAtlas />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       </PageMotion>
-      {isPanelistRole(user?.role) && location.pathname !== '/' && <SupportChatWidget />}
       {/* 研究端的客服窗口由 Chatwoot 提供（2026-11-01 替掉自建那套）。
           只属于研究端：/business/* 之外不挂载；气泡挂在 body 上，卸载时自己收。 */}
       {isBusinessRole(user?.role) && location.pathname.startsWith('/business') && <ChatwootWidget />}

@@ -115,6 +115,7 @@ export default function Wallet() {
   const wallet = data?.wallet;
   const exchangeRate = data?.exchangeRate || { coinsPerUsd: 1000, balanceUsd: 0, lockedUsd: 0 };
   const availableCoins = Number(wallet?.balance || 0);
+  const lockedCoins = Number(wallet?.lockedBalance || 0);
   const coinsPerUsd = Number(exchangeRate.coinsPerUsd || 1000);
   const giftCardMinimumRemaining = Math.max(0, giftCardRedemptionMinimum - availableCoins);
   const hasGiftCardRedemptionAccess = giftCardMinimumRemaining === 0;
@@ -239,6 +240,30 @@ export default function Wallet() {
       </section>
 
       {error && <div className="mb-5 rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-semibold text-red-700">{error}</div>}
+      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="rounded-xl border border-neutral-200 bg-white p-5">
+          <p className="text-xs font-medium text-neutral-500">{copy.availableBalance || 'Available balance'}</p>
+          <div className="mt-2 flex items-baseline gap-2.5">
+            <span className="font-mono text-2xl font-semibold tabular-nums text-neutral-900">
+              <CoinAmount value={availableCoins} />
+            </span>
+            <span className="font-mono text-sm tabular-nums text-neutral-500">
+              ({usd(exchangeRate.balanceUsd || availableCoins / coinsPerUsd)})
+            </span>
+          </div>
+        </div>
+        <div className="rounded-xl border border-neutral-200 bg-white p-5">
+          <p className="text-xs font-medium text-neutral-500">{copy.lockedBalance || 'Locked (pending QC)'}</p>
+          <div className="mt-2 flex items-baseline gap-2.5">
+            <span className="font-mono text-2xl font-semibold tabular-nums text-neutral-700">
+              <CoinAmount value={lockedCoins} />
+            </span>
+            <span className="font-mono text-sm tabular-nums text-neutral-500">
+              ({usd(exchangeRate.lockedUsd || lockedCoins / coinsPerUsd)})
+            </span>
+          </div>
+        </div>
+      </div>
       <div>
         <div className="space-y-6">
           <section className="wallet-showcase card p-5">

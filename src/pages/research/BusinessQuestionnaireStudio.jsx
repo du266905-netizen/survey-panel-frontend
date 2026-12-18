@@ -947,14 +947,14 @@ export default function BusinessQuestionnaireStudio() {
                           <Checkbox checked={question.required} onCheckedChange={(value) => update(question.uid, { required: Boolean(value) })} />
                           <span>{text.required}</span>
                         </label>
-                        <button type="button" className="sq-tool" title={text.duplicate} aria-label={text.duplicate} aria-label={text.duplicate} onClick={() => duplicateQuestion(question.uid)}>
+                        <button type="button" className="sq-tool" title={text.duplicate} aria-label={text.duplicate} onClick={() => duplicateQuestion(question.uid)}>
                           <Copy size={15} aria-hidden="true" />
                         </button>
                         <div className="sq-menu-wrap">
                           <button
                             type="button"
                             className="sq-tool"
-                            title={text.menu} aria-label={text.menu} aria-label={text.menu}
+                            title={text.menu} aria-label={text.menu}
                             aria-expanded={openMenu === question.uid}
                             onClick={() => setOpenMenu((current) => (current === question.uid ? null : question.uid))}
                           >
@@ -1054,7 +1054,7 @@ export default function BusinessQuestionnaireStudio() {
                               <button
                                 type="button"
                                 className="sq-tool"
-                                title={text.remove} aria-label={text.remove} aria-label={text.remove}
+                                title={text.remove} aria-label={text.remove}
                                 disabled={(question.settings.matrixColumns || MATRIX_DEFAULT_COLUMNS).length <= 2}
                                 onClick={() => updateSettings(question.uid, {
                                   matrixColumns: (question.settings.matrixColumns || MATRIX_DEFAULT_COLUMNS).filter((_, position) => position !== columnIndex),
@@ -1142,7 +1142,7 @@ export default function BusinessQuestionnaireStudio() {
                                       <button
                                         type="button"
                                         className="sq-tool"
-                                        title={text.remove} aria-label={text.remove} aria-label={text.remove}
+                                        title={text.remove} aria-label={text.remove}
                                         onClick={() => {
                                           const conditions = question.logic.conditions.filter((_, position) => position !== conditionIndex);
                                           update(question.uid, { logic: conditions.length ? { ...question.logic, conditions } : null });
