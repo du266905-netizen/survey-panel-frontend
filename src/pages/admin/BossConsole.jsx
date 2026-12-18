@@ -810,9 +810,8 @@ export default function BossConsole() {
                 <div className="xb-kv">
                   <div className="xb-kv-label">自托管 LimeSurvey 入口</div>
                   <div className="xb-kv-val" style={{ fontSize: 13 }}>
-                    <a href="https://survey.guanyisearch.com/admin" target="_blank" rel="noreferrer" style={{ color: '#2E4980' }}>
-                      https://survey.guanyisearch.com/admin
-                    </a>
+                    <span className="xb-pill xb-pill-warn">LimeSurvey 尚未启用</span>
+                    <span style={{ fontSize: 12, color: '#666' }}>配置 DNS 并启动问卷容器后，此处才会提供入口。</span>
                   </div>
                 </div>
               </div>
