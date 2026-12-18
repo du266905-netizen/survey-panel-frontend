@@ -817,10 +817,20 @@ export default function BossConsole() {
                   <div className="xb-kv-val xb-mono">{partners.length}</div>
                 </div>
                 <div className="xb-kv">
-                  <div className="xb-kv-label">自托管 LimeSurvey 入口</div>
-                  <div className="xb-kv-val" style={{ fontSize: 13 }}>
-                    <span className="xb-pill xb-pill-warn">LimeSurvey 尚未启用</span>
-                    <span style={{ fontSize: 12, color: '#666' }}>配置 DNS 并启动问卷容器后，此处才会提供入口。</span>
+                  <div className="xb-kv-label">GuanyiSearch 问卷引擎</div>
+                  <div className="xb-kv-val" style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', fontSize: 13 }}>
+                    <span className="xb-pill xb-pill-ok">LimeSurvey 已启用</span>
+                    <a
+                      className="xb-btn xb-btn-secondary"
+                      href="https://survey.guanyisearch.com/index.php/admin"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      打开问卷引擎管理
+                    </a>
+                    <a href="https://survey.guanyisearch.com/" target="_blank" rel="noreferrer" style={{ fontSize: 12, color: '#2E4980' }}>
+                      受访者入口
+                    </a>
                   </div>
                 </div>
               </div>

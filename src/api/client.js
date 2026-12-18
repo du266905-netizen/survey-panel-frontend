@@ -11,8 +11,16 @@ const defaultApiBaseUrl = () => {
 
 const configuredApiBaseUrl = String(import.meta.env.VITE_API_URL || '').trim();
 const isSandboxBuild = String(import.meta.env.VITE_DEPLOYMENT_ENV || '').trim().toLowerCase() === 'sandbox';
+const productionHosts = new Set(['guanyisearch.com', 'www.guanyisearch.com', 'admin.guanyisearch.com', 'app.guanyisearch.com']);
 
 const apiBaseUrl = (() => {
+  // The production Vercel environment still has a legacy API hostname set.
+  // Keep every first-party production surface pinned to the current backend;
+  // previews and explicitly isolated sandbox builds continue using their own
+  // configured API URL.
+  if (!isSandboxBuild && typeof window !== 'undefined' && productionHosts.has(window.location.hostname)) {
+    return 'https://api.guanyisearch.com';
+  }
   if (isSandboxBuild && !configuredApiBaseUrl) {
     // A preview must fail closed rather than silently falling back to production.
     return 'https://sandbox-api.invalid';
