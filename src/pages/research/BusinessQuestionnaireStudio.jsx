@@ -673,6 +673,7 @@ export default function BusinessQuestionnaireStudio() {
         setPublished({
           id: liveQuestionnaire.id,
           publicId: liveQuestionnaire.publicId,
+          limeSurvey: liveQuestionnaire.limeSurvey,
           target: Number(project?.targeting?.completes || project?.targetParticipants || 0),
         });
         setDispatchState('');
@@ -722,7 +723,10 @@ export default function BusinessQuestionnaireStudio() {
     }
   };
 
-  const publicUrl = published?.publicId ? `${window.location.origin}/business/s/${published.publicId}` : '';
+  // Respondents always enter the branded LimeSurvey runtime.  The former
+  // in-app renderer is retired; the API only returns this URL after the
+  // project has been synced and activated in the survey engine.
+  const publicUrl = published?.limeSurvey?.publicUrl || '';
 
   const copyPublicLink = async () => {
     if (!publicUrl) return;
