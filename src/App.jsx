@@ -168,6 +168,7 @@ const queryClient = new QueryClient({
 export default function App() {
   const { user } = useAuth();
   const location = useLocation();
+  const isAdminPortalHost = typeof window !== 'undefined' && window.location.hostname === 'admin.guanyisearch.com';
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -313,8 +314,8 @@ export default function App() {
             </ProtectedRoute>
           }
         />
-        <Route path="/" element={<HomeAtlas />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="/" element={isAdminPortalHost ? <Navigate to="/admin" replace /> : <HomeAtlas />} />
+        <Route path="*" element={<Navigate to={isAdminPortalHost ? '/admin' : '/'} replace />} />
       </Routes>
       </PageMotion>
       {/* 研究端的客服窗口由 Chatwoot 提供（2026-11-01 替掉自建那套）。

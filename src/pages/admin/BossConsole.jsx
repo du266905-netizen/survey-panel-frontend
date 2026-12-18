@@ -54,6 +54,15 @@ function fmtDate(val) {
   return d.toISOString().slice(0, 16).replace('T', ' ');
 }
 
+function readableRequestError(error, fallback) {
+  const serverMessage = error?.response?.data?.message;
+  if (serverMessage) return serverMessage;
+  if (error?.message === 'Network Error') {
+    return '管理服务暂时无法连接。请刷新后重试；若仍持续，请检查管理员入口和 API 服务。';
+  }
+  return error?.message || fallback;
+}
+
 export default function BossConsole() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -144,7 +153,7 @@ export default function BossConsole() {
       if (activeMenu === 'finance') await loadFinance();
       if (activeMenu === 'system') await loadPartners();
     } catch (err) {
-      notify('err', err?.response?.data?.message || err?.message || '加载失败，请确认已登录管理员账号');
+      notify('err', readableRequestError(err, '加载失败，请确认已登录管理员账号'));
     } finally {
       setLoading(false);
     }
